@@ -11,6 +11,14 @@ overwritten on the next sync. To promote one into the vision proper, fold it
 into data-seed/docs/fractal_operational_core.md by hand; that is a judgment
 call, which is exactly why nothing does it automatically.
 
+## Thomas Keller's The French Laundry Cookbook operates on modular logic and sub-recipes rather than linear home-cooking instructions.
+
+The French Laundry Cookbook serves as an advanced operating manual for extreme precision and modular execution. Instead of a linear 'Step 1, Step 2' recipe, a single dish is built from five or six entirely separate, self-contained modular components—such as a classical reduction jus alongside the main protein—reflecting the deep modular architecture of fine dining.
+
+## Auguste Escoffier's spirit of systemic culinary codification lives on through modern incarnations like Thomas Keller, Heston Blumenthal, and J. Kenji López-Alt.
+
+Escoffier's spirit persists in figures who capture his methodology: Thomas Keller translates rigorous operational standards and classical technique into modern fine dining; Heston Blumenthal applies empirical science and historical research to deconstruct flavor like a puzzle; J. Kenji López-Alt strips away kitchen mythology to test every technique and prove the why behind every culinary module for the home cook.
+
 ## Auguste Escoffier applied military discipline and industrial efficiency to transform the kitchen into a systematic, modular machine.
 
 Drawing on his experience as a military chef during the Franco-Prussian War, Escoffier observed the chaos of traditional kitchens and reorganized them into the structured brigade de cuisine, creating a standardized operating system for modern gastronomy anchored by the mother sauces.
