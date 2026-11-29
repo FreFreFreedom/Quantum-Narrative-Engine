@@ -11,6 +11,14 @@ overwritten on the next sync. To promote one into the vision proper, fold it
 into data-seed/docs/fractal_operational_core.md by hand; that is a judgment
 call, which is exactly why nothing does it automatically.
 
+## Auguste Escoffier applied military discipline and industrial efficiency to transform the kitchen into a systematic, modular machine.
+
+Drawing on his experience as a military chef during the Franco-Prussian War, Escoffier observed the chaos of traditional kitchens and reorganized them into the structured brigade de cuisine, creating a standardized operating system for modern gastronomy anchored by the mother sauces.
+
+## Marinades, rubs, brines, cures, and glazes are pre-operational modification systems that hack the physical state of meat before it touches heat.
+
+An amateur sees hundreds of recipes, but a modular architect sees distinct operational tools: brines use osmosis and salt to denature protein filaments and trap water for moisture, while acids and enzymes on the surface break down collagen and connective tissue.
+
 ## The Dupe Pattern is the psychological engine where people date each other's surface coping mechanisms instead of their actual unmet needs.
 
 A person splits into a hyper-competent surface persona to survive while harboring a desperate opposite need underneath. Because they attract matches to their wounds, a hyper-independent person attracts someone who wants a caretaker, leading to mutual exhaustion and a return to original trauma when the masks slip.
