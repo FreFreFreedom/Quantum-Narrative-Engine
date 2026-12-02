@@ -4,7 +4,7 @@ Raw transcripts, mirrored automatically for coding agents after at least three u
 
 Curated /note saves live separately in notes/. A conversation can have both a note and a raw transcript; both are kept.
 
-- Modern Culinary Mastery Through Classic Foundations — conversations/modern-culinary-mastery-through-classic-foundations-3efeeead.md
+- Soup as Modular Culinary Architecture — conversations/soup-as-modular-culinary-architecture-3efeeead.md
 - Male‑Dominant Total Power Exchange in Literature — conversations/male-dominant-total-power-exchange-in-literature-bcd72547.md
 - Iron Will Bibliotherapy: Mastering Discipline Through Extreme Endurance Literature — conversations/iron-will-bibliotherapy-mastering-discipline-through-extreme-endurance-literatur-565a6e84.md
 - High‑Adrenaline Film Picks for Intense Bike Sessions — conversations/high-adrenaline-film-picks-for-intense-bike-sessions-f431467c.md
