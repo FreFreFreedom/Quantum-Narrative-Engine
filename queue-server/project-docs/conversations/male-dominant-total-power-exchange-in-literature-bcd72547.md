@@ -1,4 +1,4 @@
-# Childhood Trauma Shaping Mothering Partner Dynamics
+# Male‑Dominant Total Power Exchange in Literature
 
 Thread bcd72547-5d60-4244-bdbb-b0db8fc6ae93 · 13 turns · last said 2026-12-02T11:26:28.834Z
 
