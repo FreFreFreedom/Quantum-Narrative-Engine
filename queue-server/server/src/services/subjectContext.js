@@ -424,6 +424,8 @@ function worldPickBody(pick) {
 // plan would add tens of thousands of tokens to every turn of the thread.
 const PLAN_TITLE_PREFIX = 'Plan: ';
 const FILE_TITLE_PREFIX = 'File: ';
+// How much of an attached text file the Room reads whole (~25k tokens).
+export const FILE_WHOLE_CAP = 100000;
 
 registerSubject('plan', {
   label: 'Plan',
@@ -505,11 +507,26 @@ registerSubject('file', {
     return row?.description || id;
   },
   describe: (subject) => {
-    const summary = String(subject.content || '').replace(/\s+/g, ' ').trim().slice(0, 1500);
+    // A text file he attached is read whole, up to FILE_WHOLE_CAP: the Room's
+    // ordinary turn carries no tools, so an opening plus "use the tool" meant the
+    // model saw 1500 characters and nothing more. A PDF keeps the opening only —
+    // a book rides on the shelf, which quotes it by passage.
+    const raw = String(subject.content || '');
+    const isPdf = /\.pdf\b/i.test(String(subject.description || ''));
+    if (!isPdf && raw.length <= FILE_WHOLE_CAP) {
+      return [
+        `This is a FILE the owner attached to this conversation, given here in full. Read it as the material being discussed.`,
+        `Title: "${subject.title}".`,
+        `--- FILE TEXT ---`,
+        raw.trim(),
+        `--- END OF FILE ---`,
+      ].join('\n');
+    }
+    const summary = raw.replace(/\s+/g, ' ').trim().slice(0, isPdf ? 1500 : FILE_WHOLE_CAP);
     const lines = [];
-    lines.push(`This is a FILE from the project's document backlog.`);
+    lines.push(`This is a FILE the owner attached to this conversation.`);
     lines.push(`Title: "${subject.title}".`);
-    lines.push(`Opening (first ~1500 characters, because the whole document is long):`);
+    lines.push(isPdf ? `Opening (first ~1500 characters, because the whole document is long):` : `Opening (the first ${FILE_WHOLE_CAP} characters; the rest is cut because the file is long):`);
     lines.push(summary);
     lines.push(`The full document is readable with the read_knowledge_doc tool under the title "${FILE_TITLE_PREFIX}${subject.id}", in slices — ask for a specific section rather than pulling the whole file at once.`);
     return lines.join('\n');

@@ -18,7 +18,7 @@ import { randomUUID } from 'node:crypto';
 import { broadcastAll } from '../realtime.js';
 import { runToolLoop } from './anthropicLoop.js';
 import {
-  registerSubject, subjectSpec, buildSubjectContext, parseWorldPickId,
+  registerSubject, subjectSpec, buildSubjectContext, parseWorldPickId, FILE_WHOLE_CAP,
 } from './subjectContext.js';
 import {
   getReport, updatePickInPlace, appendPicks, updatePartFraming, runWorldLookGuarded,
@@ -1069,7 +1069,8 @@ async function convoContext(convo) {
       isPrimary: !!r.is_primary,
       label: spec?.label || r.subject_type,
       title: ctx.title || r.subject_id,
-      text: String(ctx.contextText || '').slice(0, SUBJECT_BLOCK_CAP),
+      // A file he attached is read whole (its own cap lives in subjectContext.js).
+      text: String(ctx.contextText || '').slice(0, r.subject_type === 'file' ? FILE_WHOLE_CAP + 1000 : SUBJECT_BLOCK_CAP),
     });
   }
 
