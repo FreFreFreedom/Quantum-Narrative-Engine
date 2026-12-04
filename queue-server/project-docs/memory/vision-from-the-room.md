@@ -11,6 +11,10 @@ overwritten on the next sync. To promote one into the vision proper, fold it
 into data-seed/docs/fractal_operational_core.md by hand; that is a judgment
 call, which is exactly why nothing does it automatically.
 
+## Total power exchange relationships require the man to act as a 24/7 structural container, holding the perimeter and managing reality.
+
+Male containment in a total power exchange dynamic involves taking over administrative, structural, and emotional leadership of the household, carrying the weight of rules, schedules, and accountability while providing profound psychological relief to the woman.
+
 ## Thomas Keller's The French Laundry Cookbook operates on modular logic and sub-recipes rather than linear home-cooking instructions.
 
 The French Laundry Cookbook serves as an advanced operating manual for extreme precision and modular execution. Instead of a linear 'Step 1, Step 2' recipe, a single dish is built from five or six entirely separate, self-contained modular components—such as a classical reduction jus alongside the main protein—reflecting the deep modular architecture of fine dining.
