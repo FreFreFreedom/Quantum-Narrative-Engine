@@ -4,7 +4,7 @@ Raw transcripts, mirrored automatically for coding agents after at least three u
 
 Curated /note saves live separately in notes/. A conversation can have both a note and a raw transcript; both are kept.
 
-- Dysfunctional LAT as Trauma‑Driven Autonomy — conversations/dysfunctional-lat-as-trauma-driven-autonomy-bcd72547.md
+- Cinematic Depictions of Enmeshed Relationships and Emotional Containment — conversations/cinematic-depictions-of-enmeshed-relationships-and-emotional-containment-bcd72547.md
 - Soup as Modular Culinary Architecture — conversations/soup-as-modular-culinary-architecture-3efeeead.md
 - Iron Will Bibliotherapy: Mastering Discipline Through Extreme Endurance Literature — conversations/iron-will-bibliotherapy-mastering-discipline-through-extreme-endurance-literatur-565a6e84.md
 - High‑Adrenaline Film Picks for Intense Bike Sessions — conversations/high-adrenaline-film-picks-for-intense-bike-sessions-f431467c.md
