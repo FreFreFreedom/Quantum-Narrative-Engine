@@ -11,6 +11,10 @@ overwritten on the next sync. To promote one into the vision proper, fold it
 into data-seed/docs/fractal_operational_core.md by hand; that is a judgment
 call, which is exactly why nothing does it automatically.
 
+## Dysfunctional LAT (Living Apart Together) and hyper-independent lifestyles function as emotional avoidance masked as modern autonomy.
+
+When individuals flee into physical distance, separation, or non-traditional relationship arrangements, it is frequently a trauma defense rather than healthy sovereignty. It operates as an escape hatch to avoid the hard work of deep vulnerability, internal boundary-setting, and real confrontation.
+
 ## Total power exchange relationships require the man to act as a 24/7 structural container, holding the perimeter and managing reality.
 
 Male containment in a total power exchange dynamic involves taking over administrative, structural, and emotional leadership of the household, carrying the weight of rules, schedules, and accountability while providing profound psychological relief to the woman.
