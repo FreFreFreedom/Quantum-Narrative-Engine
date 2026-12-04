@@ -323,8 +323,18 @@ export async function postChatCompletionsStream({ providerId, model, messages, m
     toolAcc.clear();
   }
 
+  // Whether the provider said it was done (a finish_reason or [DONE]). Google can
+  // drop a stream half-way — 503 "high demand", or its per-minute quota — and say
+  // so only in a bare JSON error block, not an SSE line. Reading that as the end
+  // of the answer saved replies that stop mid-sentence (2026-12-04). So a stream
+  // that closes without either signal is reported as interrupted, with whatever
+  // stray text came, and the caller picks the answer back up.
+  let finished = false;
+  let stray = '';
   function parseLine(trimmed) {
-    if (!trimmed || trimmed === 'data: [DONE]' || !trimmed.startsWith('data: ')) return;
+    if (trimmed === 'data: [DONE]') { finished = true; return; }
+    if (trimmed && !trimmed.startsWith('data:') && !trimmed.startsWith(':') && !/^(event|id|retry):/.test(trimmed) && stray.length < 4000) stray += trimmed + ' ';
+    if (!trimmed || !trimmed.startsWith('data: ')) return;
     let parsed;
     try { parsed = JSON.parse(trimmed.slice(6)); } catch { return; }
 
@@ -370,6 +380,7 @@ export async function postChatCompletionsStream({ providerId, model, messages, m
     }
     // finish_reason closes the turn — that is when a tool call is known complete.
     if (choice.finish_reason) {
+      finished = true;
       // 'length' means the output ceiling stopped it mid-word. Emitted as its
       // own event so the caller can ask the model to carry on instead of
       // handing over half a sentence.
@@ -395,6 +406,10 @@ export async function postChatCompletionsStream({ providerId, model, messages, m
               // Belt to finish_reason's braces: a provider that ends the stream
               // without one must not swallow the tool call it already sent.
               flushToolCalls(null);
+              if (!finished) {
+                finished = true;
+                pending.push({ type: 'interrupted', message: stray.replace(/\s+/g, ' ').trim().slice(0, 600) });
+              }
               if (pending.length) return { done: false, value: pending.shift() };
               return { done: true, value: undefined };
             }

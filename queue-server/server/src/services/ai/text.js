@@ -80,6 +80,16 @@ const TOOL_MAX_ROUNDS = 6;
 // stopped. Twice at most: a third would mean the ceiling is simply wrong for
 // what was asked, and that belongs in the ceiling, not in a retry loop.
 const MAX_CONTINUATIONS = 2;
+// A stream the provider dropped half-way (Google: 503 "high demand", or its
+// per-minute quota, sent as a bare error block mid-answer). The words already on
+// the page stay; after a short pause the same model is asked to carry on. Without
+// this the Room saved answers that stop mid-sentence (2026-12-04).
+const MAX_RESUMES = 3;
+const resumePauseMs = (why, n) => {
+  const asked = /retryDelay"?\s*:?\s*"?(\d+(?:\.\d+)?)s/i.exec(String(why || ''));
+  if (asked) return Math.min(40, Math.ceil(Number(asked[1])) + 1) * 1000;
+  return [2000, 5000, 10000][Math.min(n, 3) - 1];
+};
 const CONTINUE_INSTRUCTION = 'Your previous message was cut off by a length limit before you finished — it ends mid-sentence. Carry straight on from the exact word you stopped at, as if you had never paused. Do not repeat anything you already wrote, do not start again, do not summarise what came before, and do not apologise or mention the cut.';
 const TOOL_RESULT_CAP = 8000;
 
@@ -1653,7 +1663,8 @@ export async function generateTextStream({
   let text = '';
   let toolCallsMade = 0;
   let continuations = 0;
-  const rounds = (useTools ? Math.max(1, maxRounds) : 1) + MAX_CONTINUATIONS;
+  let resumes = 0;
+  const rounds = (useTools ? Math.max(1, maxRounds) : 1) + MAX_CONTINUATIONS + MAX_RESUMES;
 
   for (let round = 0; round < rounds; round++) {
     const stream = await mod.postChatCompletionsStream({
@@ -1666,8 +1677,16 @@ export async function generateTextStream({
         router.recordExhaustion({ providerId, model, detectedBy: 'text-stream', errText: stream.message || '' });
       }
       // A failure mid-loop has already streamed real words to the reader. Starting
-      // the whole answer again on the free lane would repeat them, so keep what
-      // arrived and stop.
+      // the whole answer again on the free lane would repeat them. Ask the same
+      // model again after a pause (it is usually a passing 503 or the minute's
+      // quota); only after that keep what arrived and stop.
+      if (text.trim() && resumes < MAX_RESUMES) {
+        resumes += 1;
+        console.warn(`[${label}] ${providerId}/${model} refused the carry-on (${resumes}/${MAX_RESUMES}) — ${String(stream.message || stream.error).slice(0, 200)}`);
+        if (onStatus) { try { onStatus('The model is busy — waiting to finish the answer…'); } catch {} }
+        await new Promise((r) => setTimeout(r, resumePauseMs(stream.message, resumes)));
+        continue;
+      }
       if (text.trim()) {
         console.warn(`[${label}] tool round ${round} failed after ${text.length} chars — ${stream.message || stream.error}`);
         break;
@@ -1685,10 +1704,11 @@ export async function generateTextStream({
     let roundText = '';
     let usage = null;
     let cutOff = false;
+    let interrupted = null;
     const calls = [];
     // After a cut on a clean sentence end, this round's words are held back until
     // they prove to be a real next sentence (see CONTINUE_AFTER_SENTENCE).
-    const holding = continuations > 0 && endsSentence(text);
+    const holding = (continuations + resumes) > 0 && endsSentence(text);
     try {
       for await (const ev of stream) {
         if (ev.type === 'content' && ev.text) {
@@ -1696,6 +1716,8 @@ export async function generateTextStream({
           if (onToken && !holding) onToken(ev.text);
         } else if (ev.type === 'truncated') {
           cutOff = true;
+        } else if (ev.type === 'interrupted') {
+          interrupted = ev.message || 'the stream closed before the answer finished';
         } else if (ev.type === 'usage') {
           usage = ev.usage;
         } else if (ev.type === 'tool_use' && ev.tool?.name) {
@@ -1703,12 +1725,9 @@ export async function generateTextStream({
         }
       }
     } catch (e) {
-      text += roundText;
       // Tokens already delivered are real; only give up entirely if nothing came.
-      if (!text) return fallback(`the paid model's answer was cut off (${e.message}), so this answer came from the free lane instead`);
-      console.warn(`[${label}] stream ended early after ${text.length} chars — ${e.message}`);
-      if (usage && isMeteredProvider(providerId)) { recordSpend({ model, usage, providerId }); if (onUsage) onUsage(usage, { providerId, model }); }
-      break;
+      if (!text && !roundText) return fallback(`the paid model's answer was cut off (${e.message}), so this answer came from the free lane instead`);
+      interrupted = e.message || 'the stream failed';
     }
 
     // Bill EVERY round. Each one is its own API call with its own usage block, so
@@ -1731,6 +1750,25 @@ export async function generateTextStream({
     }
 
     text += roundText;
+
+    // Dropped by the provider, not finished: pause, then ask it to carry on from
+    // the exact word it stopped at. A round that brought no words simply resends
+    // the same request.
+    if (interrupted && !calls.length && text.trim()) {
+      if (resumes >= MAX_RESUMES) {
+        console.warn(`[${label}] ${providerId}/${model} kept dropping the stream — keeping ${text.length} chars — ${interrupted.slice(0, 200)}`);
+        break;
+      }
+      resumes += 1;
+      console.warn(`[${label}] ${providerId}/${model} dropped the stream at ${text.length} chars (${resumes}/${MAX_RESUMES}) — ${interrupted.slice(0, 200)}`);
+      if (onStatus) { try { onStatus('The model stopped half-way — picking the answer back up…'); } catch {} }
+      await new Promise((r) => setTimeout(r, resumePauseMs(interrupted, resumes)));
+      if (roundText) {
+        messages.push({ role: 'assistant', content: roundText });
+        messages.push({ role: 'user', content: endsSentence(text) ? CONTINUE_AFTER_SENTENCE : CONTINUE_INSTRUCTION });
+      }
+      continue;
+    }
 
     // Stopped by the ceiling, not by having finished. Ask it to carry straight
     // on — the words already streamed to the reader stay on the page, and the
