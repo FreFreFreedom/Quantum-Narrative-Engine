@@ -4381,7 +4381,7 @@ a.lib-based:hover b { color:var(--c-kept-echo, var(--c-accent)); }
 @keyframes seTick { to { stroke-dashoffset:0; } }
 @keyframes seSpin { to { transform:rotate(360deg); } }
 .se-like-note { width:260px; max-width:calc(100vw - 40px); border:none; outline:none; background:transparent; color:inherit; font:inherit; font-size:var(--fs-sm); padding:5px 4px; }
-.se-quote-pop { flex-wrap:wrap; width:max-content; max-width:min(760px, calc(100vw - 12px)); padding:0; gap:0; border-radius:12px;
+.se-quote-pop { flex-wrap:wrap; width:max-content; max-width:min(760px, calc(100vw - 12px)); max-height:calc(100vh - 12px); overflow-y:auto; padding:0; gap:0; border-radius:12px;
   background:var(--c-ink-solid); color:var(--c-on-solid); border-color:color-mix(in srgb, var(--c-on-solid) 18%, transparent);
   --pop-gold:var(--c-kept-echo, var(--c-accent)); }
 :root[data-look="creamnavy"] { --pnl:#2c3e5c; }
@@ -34083,9 +34083,23 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
     document.addEventListener('mousemove', wordDragMove, true);
     document.addEventListener('mouseup', wordDragEnd, true);
   }
+  // Whatever the card does — grows with a reply, gets a tab, is asked a question —
+  // its whole body stays on screen (his ask, 2026-12-06: the chat pushed its foot off
+  // the bottom). Too tall for the window, it scrolls inside instead.
+  function keepPopOnScreen(p){
+    if(!p || !p.isConnected) return;
+    var b = p.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    if(b.bottom > vh - 6) p.style.top = Math.max(6, vh - b.height - 6) + 'px';
+    else if(b.top < 6) p.style.top = '6px';
+    if(b.right > vw - 6) p.style.left = Math.max(6, vw - b.width - 6) + 'px';
+    else if(b.left < 6) p.style.left = '6px';
+  }
+  var popRO = window.ResizeObserver ? new ResizeObserver(function(list){ list.forEach(function(x){ keepPopOnScreen(x.target); }); }) : null;
+  window.addEventListener('resize', function(){ keepPopOnScreen(quotePop); keepPopOnScreen(quoteParent); });
   function placeQuotePop(){
     if(!quotePop) return;
-    if(quotePop.classList.contains('is-chatting')) return;
+    if(popRO) popRO.observe(quotePop);
+    if(quotePop.classList.contains('is-chatting')) return keepPopOnScreen(quotePop);
     if(quotePop.classList.contains('se-kept-pop')) return killQuotePop();
     if(quotePop.classList.contains('se-like-pop')) return;
     var sel = window.getSelection && window.getSelection();
@@ -34100,6 +34114,7 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
     var top = r.top > h + 12 ? r.top - h - 6 : r.bottom + 8;
     top = Math.max(6, Math.min(top, window.innerHeight - h - 6));
     quotePop.style.top = top + 'px';
+    keepPopOnScreen(quotePop);
   }
   // The bar's buttons over a selected passage — an answer's, or a card's (his ask,
   // 2026-11-15: Keep, Quote and the rest in a book card too). Chapter needs a message.
