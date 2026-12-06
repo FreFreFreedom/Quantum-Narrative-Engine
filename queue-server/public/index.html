@@ -3668,11 +3668,14 @@ body.qp-open .notice-host { right:var(--qp-w, 420px); }
 .se-tl .tl-b1 { fill:var(--c-surface-2); } .se-tl .tl-b2 { fill:var(--c-surface-3); }
 .se-tl-pending { height:0; padding:0; border-bottom:none; }
 .se-turndel.is-armed { color:var(--c-danger) !important; background:color-mix(in srgb, var(--c-danger) 12%, transparent) !important; }
-.se-turnfork, .se-turnredo, .se-turnrewind, .se-turncopy, .se-turnbring, .se-turndel { background:none; border:none; cursor:pointer; color:var(--c-ink-5);
+.se-turnfork, .se-turnredo, .se-turnrewind, .se-turncopy, .se-turnspeak, .se-turnbring, .se-turndel { background:none; border:none; cursor:pointer; color:var(--c-ink-5);
   font-family:var(--font-ui); font-size:var(--fs-sm); line-height:1; width:24px; height:24px;
   display:inline-flex; align-items:center; justify-content:center; border-radius:var(--r-sm);
   transition:color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
-.se-turnfork:hover, .se-turnredo:hover, .se-turnrewind:hover, .se-turncopy:hover, .se-turnbring:hover, .se-turndel:hover { color:var(--c-ink); background:var(--c-surface-2); }
+.se-turnfork:hover, .se-turnredo:hover, .se-turnrewind:hover, .se-turncopy:hover, .se-turnspeak:hover, .se-turnbring:hover, .se-turndel:hover { color:var(--c-ink); background:var(--c-surface-2); }
+.se-turnspeak svg { width:15px; height:15px; display:block; }
+.se-turnspeak.is-on { color:var(--c-accent); }
+.se-turnspeak.is-off { opacity:.55; }
 /* Which model should answer it again. Same fixed-position treatment as the quote
    popover, and closed by the same page-level mousedown. */
 /* The lane picker and the ⋯ menu are on the shared .umenu now; these four rules were
@@ -9454,6 +9457,113 @@ async function apiWrite(path, method, body) {
   if (!resp.ok) throw new Error(data && data.error ? data.error : `HTTP ${resp.status}`);
   return data;
 }
+
+// Read aloud (2026-12-06): Gemini's own voice, one stretch at a time — the first is
+// short so sound starts in seconds, the next is made while this one plays. Click
+// pauses / resumes, two quick clicks start over. Made audio is kept for the last few
+// messages, so hearing one again spends nothing.
+var QneReader = (function(){
+  var SPK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2h2.3L8 3.4v9.2l-3.2-2.8H2.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.5 5.8a3.2 3.2 0 0 1 0 4.4M12.2 4.1a5.6 5.6 0 0 1 0 7.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  var PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var TITLES = { idle: 'Read aloud', loading: 'Getting the voice…', playing: 'Pause — two clicks start over', paused: 'Resume — two clicks start over',
+    used: 'Gemini’s free voice is used up for today', fail: 'The voice did not come — try again' };
+  var cache = new Map(), states = new Map(), cur = null, lastClick = { key: null, at: 0 };
+
+  function split(text){
+    var paras = String(text || '').split(/\n\s*\n/), sents = [];
+    paras.forEach(function(p, pi){
+      var s = p.replace(/\s*\n\s*/g, ' ').trim();
+      if (!s) return;
+      var parts = s.match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*|$)\s*/g) || [s];
+      parts.forEach(function(x, i){ sents.push({ t: x.trim(), br: i === parts.length - 1 && pi < paras.length - 1 }); });
+    });
+    var chunks = [], buf = '';
+    sents.forEach(function(s){
+      var limit = chunks.length ? 2400 : 320;
+      var piece = s.t + (s.br ? '\n\n' : ' ');
+      if (buf && (buf + piece).length > limit) { chunks.push(buf.trim()); buf = ''; }
+      while (piece.length > 2400) { chunks.push(piece.slice(0, 2400)); piece = piece.slice(2400); }
+      buf += piece;
+    });
+    if (buf.trim()) chunks.push(buf.trim());
+    return chunks;
+  }
+  function fetchChunk(entry, i){
+    if (!entry.urls[i]) {
+      var voice = localStorage.getItem('qne_tts_voice') || undefined;
+      entry.urls[i] = fetch(API_BASE + '/api/convos/speak', { method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOKEN },
+        body: JSON.stringify({ text: entry.chunks[i], voice: voice }) })
+        .then(function(r){
+          if (r.ok) return r.blob().then(function(b){ return URL.createObjectURL(b); });
+          return r.json().catch(function(){ return {}; }).then(function(j){ var e = new Error(j.error || 'HTTP ' + r.status); e.code = j.error; throw e; });
+        });
+      entry.urls[i].catch(function(){ entry.urls[i] = null; });
+    }
+    return entry.urls[i];
+  }
+  function inner(st){ return st === 'loading' ? orbHtml('composing', 20) : st === 'playing' ? PAUSE : st === 'fail' ? '✗' : SPK; }
+  function cls(st){ return 'se-turnspeak' + (st === 'playing' || st === 'paused' || st === 'loading' ? ' is-on' : '') + (st === 'used' || st === 'fail' ? ' is-off' : ''); }
+  function paint(key, st){
+    if (st === 'idle') states.delete(key); else states.set(key, st);
+    document.querySelectorAll('[data-speak-key]').forEach(function(b){
+      if (b.getAttribute('data-speak-key') !== key) return;
+      b.className = cls(st); b.title = TITLES[st]; b.innerHTML = inner(st);
+    });
+    if (st === 'used' || st === 'fail') setTimeout(function(){ if (states.get(key) === st) paint(key, 'idle'); }, st === 'used' ? 5000 : 2500);
+  }
+  function stop(){
+    if (!cur) return;
+    var c = cur; cur = null;
+    if (c.audio) { c.audio.onended = null; c.audio.pause(); }
+    paint(c.key, 'idle');
+  }
+  function playFrom(c, i){
+    if (cur !== c) return;
+    if (i >= c.entry.chunks.length) { stop(); return; }
+    c.audio = null;
+    if (!c.paused) paint(c.key, 'loading');
+    fetchChunk(c.entry, i).then(function(url){
+      if (cur !== c) return;
+      if (i + 1 < c.entry.chunks.length) fetchChunk(c.entry, i + 1).catch(function(){});
+      var a = new Audio(url); c.audio = a;
+      a.onended = function(){ if (cur === c) playFrom(c, i + 1); };
+      if (c.paused) { paint(c.key, 'paused'); return; }
+      a.play().then(function(){ if (cur === c && !c.paused) paint(c.key, 'playing'); }, function(){ if (cur === c) { cur = null; paint(c.key, 'fail'); } });
+    }, function(err){
+      if (cur !== c) return;
+      cur = null; paint(c.key, err && err.code === 'used_up' ? 'used' : 'fail');
+    });
+  }
+  function toggle(key, text){
+    var now = Date.now(), quick = lastClick.key === key && now - lastClick.at < 450;
+    lastClick = { key: key, at: now };
+    if (cur && cur.key === key && !quick) {
+      if (cur.paused) { cur.paused = false; if (cur.audio) { cur.audio.play(); paint(key, 'playing'); } else paint(key, 'loading'); }
+      else { cur.paused = true; if (cur.audio) cur.audio.pause(); paint(key, 'paused'); }
+      return;
+    }
+    stop();
+    var entry = cache.get(key);
+    if (!entry || entry.text !== text) {
+      entry = { text: text, chunks: split(text), urls: [] };
+      cache.delete(key); cache.set(key, entry);
+      while (cache.size > 8) {
+        var oldKey = cache.keys().next().value, old = cache.get(oldKey);
+        cache.delete(oldKey);
+        old.urls.forEach(function(p){ if (p) p.then(function(u){ URL.revokeObjectURL(u); }, function(){}); });
+      }
+    }
+    if (!entry.chunks.length) return;
+    cur = { key: key, entry: entry, paused: false, audio: null };
+    playFrom(cur, 0);
+  }
+  function btnHtml(key, idx){
+    var st = states.get(key) || 'idle';
+    return '<button type="button" class="' + cls(st) + '" data-se-speak="' + idx + '" data-speak-key="' + String(key).replace(/"/g, '&quot;') + '" title="' + TITLES[st] + '">' + inner(st) + '</button>';
+  }
+  return { toggle: toggle, stop: stop, btnHtml: btnHtml, split: split };
+})();
 
 // Local preview bar (plan "local-preview-and-deploy"): runs unconditionally, even
 // before login — GET /api/health needs no auth, and knowing a preview is running
@@ -36063,6 +36173,14 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         } });
       };
     });
+    log.querySelectorAll('[data-se-speak]').forEach(function(b){
+      b.onclick = function(ev){
+        ev.stopPropagation();
+        var m = e.msgs[Number(b.getAttribute('data-se-speak'))];
+        var text = m ? String((m.role === 'user' && m.body) ? m.body : seStripTimelines(m.text || '')) : '';
+        if(text) QneReader.toggle(b.getAttribute('data-speak-key'), text);
+      };
+    });
     log.querySelectorAll('[data-se-copy]').forEach(function(b){
       b.onclick = function(ev){
         ev.stopPropagation();
@@ -37762,6 +37880,8 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
                  // plain text (2026-09-21). First in the row because it is the one
                  // action that changes nothing.
                  + ((m.text || m.body) ? '<button type="button" class="se-turncopy" data-se-copy="' + qEsc(String(idx)) + '" title="Copy the text">\u29c9</button>' : '')
+                 // Read it aloud in Gemini's voice (2026-12-06) — QneReader, near apiWrite.
+                 + ((m.text || m.body) ? QneReader.btnHtml(m.id || ('local-' + idx), idx) : '')
                  // In a side talk: carry this very message into the main thread's box
                  // (his ask, 2026-09-30 — "bring" belongs on what it brings).
                  + (e.type === 'side' && (m.text || m.body) ? '<button type="button" class="se-turnbring" data-se-bring="' + qEsc(String(idx)) + '" title="Bring this into the talk this one stepped out of">\u2191</button>' : '')

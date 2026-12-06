@@ -2,6 +2,7 @@
 // "universal-conversations-core-architecture"). Backed by services/conversations.js
 // and the subject registry in services/subjectContext.js.
 import { transcribe } from '../services/dictation.js';
+import { speak } from '../services/speech.js';
 import { Router } from 'express';
 import { wordRoots } from '../services/wordRoots.js';
 import { isKnownProvider } from '../services/ai/providers.js';
@@ -168,6 +169,14 @@ export function conversationsRoutes() {
   // Dictation: the recording, written out by Whisper (services/dictation.js).
   router.post('/dictate', asyncHandler(async (req, res) => {
     res.json(await transcribe({ audio: req.body?.audio, mime: req.body?.mime, context: req.body?.context }));
+  }));
+
+  // Read aloud: one stretch of text as Gemini's voice, a WAV (services/speech.js).
+  router.post('/speak', asyncHandler(async (req, res) => {
+    const out = await speak({ text: req.body?.text, voice: req.body?.voice });
+    if (out.error) return res.status(out.error === 'used_up' ? 429 : 502).json({ error: out.error });
+    res.set({ 'Content-Type': 'audio/wav', 'Cache-Control': 'no-store', 'X-Speech-Model': out.model });
+    res.send(out.audio);
   }));
 
   // Where a margin cover should go: the book's own Amazon page (its ISBN) or the
