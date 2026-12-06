@@ -18,7 +18,7 @@ export const KINDS = new Set(['real', 'fictional', 'myth']);
 // (v9: places, institutions and archetypes are no longer marked).
 export const PEOPLE_V = 9;
 // Bumped when a card asks for something new, so cards written before it are written again (v2: the whole name).
-const CARD_V = 4;
+const CARD_V = 5;
 // Ten used to be the cap, and a long answer's list stopped there: Astraea and
 // Ma'at, named after ten lawyers, were never marked (2026-09-28).
 const MAX_PEOPLE = 25;
@@ -90,15 +90,17 @@ export async function namedPeople(answer) {
   return out.length ? out : null;
 }
 
-// The paradigm in two lines, kept short on purpose: context, not a method.
-const LENS = 'The lens is his paradigm: every self-maintaining thing — a cell, a person, a family, a nation — holds a boundary against its own dissolution, is split inside itself, and the same inner conflict echoes from one scale to the next; what heals it is integration, what hides it is shadow.';
+// No paradigm lens here (his complaint, 2026-12-06): forcing "split selves" and
+// "integration" onto every chef or judge made the cards say nothing true about the
+// person. The card says what they really did and why the conversation names them.
+const LENS = 'Stay concrete and true to the person: what they actually did, made or are known for, in the subject this conversation is about. Never force a big theory or a metaphor onto them; no "boundary", "split", "integration" or "shadow" unless the person is truly about that.';
 
 // The model sometimes repeats the instruction's own label ("a being of myth: Greek…").
 const bareLife = (t) => String(t || '').replace(/^\s*(a real person|a character|a being of myth)\s*:\s*/i, '');
 
 // What each kind's card asks for.
 const CARD = {
-  real: { what: (w, f) => `${w}${f ? ` (${f})` : ''}`, life: 'birth–death years, or born YEAR', pattern: 'the main pattern this person lives out', screen: 'about this person', works: true },
+  real: { what: (w, f) => `${w}${f ? ` (${f})` : ''}`, life: 'birth–death years, or born YEAR', pattern: 'what this person is known for, in plain words', screen: 'about this person', works: true },
   fictional: { what: (w, f) => `the fictional character ${w}${f ? ` (${f})` : ''}`, life: 'the work it comes from and its year', pattern: 'the main pattern this character lives out' },
   myth: { what: (w, f) => `${w}, a being of myth, religion or folklore${f ? ` (${f})` : ''}`, life: 'the tradition and its oldest source', pattern: 'the main pattern this being carries' },
 };
@@ -120,7 +122,7 @@ export async function personCard(convoId, { name = '', full = '', kind = 'real',
     prompt: [
       `Write a short card about ${what}, for the conversation below.`,
       LENS,
-      'Reply with JSON only: {"whole":"its whole name as the world knows it — the answer may write only a part of it (Sutton -> Jeffrey S. Sutton, Motley -> Constance Baker Motley); repeat the given name unchanged if you are not sure","life":"' + spec.life + '","pattern":"' + spec.pattern + ', 4 to 10 words, no name in it","here":"50 to 70 words: why it matters HERE — which idea of this conversation it shows, and how, read through the lens. Use the conversation\'s own ideas. Plain simple words, no jargon, no preamble, all sentences finished."'
+      'Reply with JSON only: {"whole":"its whole name as the world knows it — the answer may write only a part of it (Sutton -> Jeffrey S. Sutton, Motley -> Constance Baker Motley); repeat the given name unchanged if you are not sure","life":"' + spec.life + '","pattern":"' + spec.pattern + ', 4 to 10 words, no name in it","here":"50 to 70 words: who they are in this subject and why this conversation names them — the real things they did that fit what is being discussed (a technique, a dish, a ruling, a book). Facts first, specific, no theory laid over them. Plain simple words, no jargon, no preamble, all sentences finished."'
         // Films and series about the person or the institution (his ask, 2026-09-28).
         // Named wrongly they are worse than none, so the model is told to leave the
         // list empty unless it is sure the work exists and is really about this.
