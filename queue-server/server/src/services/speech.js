@@ -19,43 +19,18 @@ const MAX_CHARS = 4000;
 
 const restedUntil = new Map(); // model -> ms timestamp
 
-// Google Cloud trial (2026-12-06): the same 3.8 voices through Vertex AI, paid from the
-// trial's $300 credit — a trial account cannot be charged, it just stops. Tried first;
-// the free AI Studio key above is the fallback. GOOGLE_VOICE_SA holds the service
-// account's JSON key (raw or base64); the account needs the "Vertex AI User" role.
-const VERTEX_MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
-let vertexToken = { value: '', until: 0 };
-
-function serviceAccount() {
-  const raw = String(process.env.GOOGLE_VOICE_SA || '').trim();
-  if (!raw) return null;
-  try { return JSON.parse(raw.startsWith('{') ? raw : Buffer.from(raw, 'base64').toString('utf8')); } catch { return null; }
-}
-
-async function vertexAccessToken(sa) {
-  if (vertexToken.value && vertexToken.until > Date.now() + 60_000) return vertexToken.value;
-  const { createSign } = await import('node:crypto');
-  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
-  const now = Math.floor(Date.now() / 1000);
-  const unsigned = b64({ alg: 'RS256', typ: 'JWT' }) + '.' + b64({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/cloud-platform',
-    aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 });
-  const sig = createSign('RSA-SHA256').update(unsigned).sign(sa.private_key).toString('base64url');
-  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: unsigned + '.' + sig }) });
-  const j = await r.json().catch(() => ({}));
-  if (!j.access_token) throw new Error('token refused: ' + (j.error_description || j.error || r.status));
-  vertexToken = { value: j.access_token, until: Date.now() + (j.expires_in || 3600) * 1000 };
-  return vertexToken.value;
-}
+// Google Cloud trial (2026-12-06): Chirp 3 HD — the same voices (Sulafat etc.) through
+// Cloud Text-to-Speech, paid from the trial's credit (a trial account cannot charge; it
+// just stops). Tried first; the free AI Studio key is the fallback. Measured: the Gemini
+// models on Cloud TTS refuse a plain API key (they need aiplatform rights, and Google
+// blocks service-account keys by default), Chirp 3 HD accepts one. 5000 bytes a request.
+const CLOUD_TTS = 'https://texttospeech.googleapis.com/v1/text:synthesize';
 
 // Each lane: where to send the same request body, and how to sign it.
 async function lanes() {
   const out = [];
-  const sa = serviceAccount();
-  if (sa?.client_email && sa?.private_key && sa?.project_id) {
-    for (const m of VERTEX_MODELS) out.push({ model: 'vertex:' + m, url: `https://aiplatform.googleapis.com/v1/projects/${sa.project_id}/locations/global/publishers/google/models/${m}:generateContent`,
-      headers: async () => ({ Authorization: 'Bearer ' + await vertexAccessToken(sa) }) });
-  }
+  const ck = process.env.GOOGLE_CLOUD_TTS_KEY;
+  if (ck) out.push({ kind: 'chirp', model: 'chirp3-hd', url: CLOUD_TTS, headers: async () => ({ 'x-goog-api-key': ck }) });
   const key = process.env.GOOGLE_AI_STUDIO_API_KEY || process.env.GEMINI_API_KEY;
   if (key) for (const m of MODELS) out.push({ model: m, url: BASE + m + ':generateContent', headers: async () => ({ 'x-goog-api-key': key }) });
   return out;
@@ -113,13 +88,17 @@ export async function speak({ text, voice } = {}) {
   const words = speakableText(text).slice(0, MAX_CHARS);
   if (!words) return { error: 'empty' };
   const voiceName = VOICES.has(voice) ? voice : DEFAULT_VOICE;
-  const body = JSON.stringify({
+  const geminiBody = JSON.stringify({
     contents: [{ role: 'user', parts: [{ text: words }] }],
     generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } },
   });
+  const chirpBody = JSON.stringify({ input: { text: words }, voice: { languageCode: 'en-US', name: 'en-US-Chirp3-HD-' + voiceName },
+    audioConfig: { audioEncoding: 'MP3' } });
   let lastError = 'used_up';
-  for (const { model, url, headers } of route) {
+  for (const { kind, model, url, headers } of route) {
     if ((restedUntil.get(model) || 0) > Date.now()) continue;
+    if (kind === 'chirp' && Buffer.byteLength(words) > 4900) continue;
+    const body = kind === 'chirp' ? chirpBody : geminiBody;
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 120_000);
@@ -130,6 +109,10 @@ export async function speak({ text, voice } = {}) {
       const j = await r.json().catch(() => ({}));
       if (r.status === 429) { restFor(model, j.error); lastError = 'used_up'; continue; }
       if (!r.ok) { console.warn('[speech]', model, r.status, String(j.error?.message || '').slice(0, 160)); lastError = 'refused'; continue; }
+      if (kind === 'chirp') {
+        if (!j.audioContent) { lastError = 'refused'; continue; }
+        return { audio: Buffer.from(j.audioContent, 'base64'), mime: 'audio/mpeg', model, voice: voiceName };
+      }
       const part = (j.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
       if (!part) { lastError = 'refused'; continue; }
       const mime = String(part.inlineData.mimeType || '');
@@ -138,7 +121,7 @@ export async function speak({ text, voice } = {}) {
         const rate = Number((mime.match(/rate=(\d+)/) || [])[1]) || 24000;
         audio = wavFromPcm(audio, rate);
       }
-      return { audio, model, voice: voiceName };
+      return { audio, mime: 'audio/wav', model, voice: voiceName };
     } catch (err) {
       console.warn('[speech]', model, err.message);
       lastError = 'unavailable';

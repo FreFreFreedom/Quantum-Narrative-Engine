@@ -175,7 +175,7 @@ export function conversationsRoutes() {
   router.post('/speak', asyncHandler(async (req, res) => {
     const out = await speak({ text: req.body?.text, voice: req.body?.voice });
     if (out.error) return res.status(out.error === 'used_up' ? 429 : 502).json({ error: out.error });
-    res.set({ 'Content-Type': 'audio/wav', 'Cache-Control': 'no-store', 'X-Speech-Model': out.model });
+    res.set({ 'Content-Type': out.mime || 'audio/wav', 'Cache-Control': 'no-store', 'X-Speech-Model': out.model });
     res.send(out.audio);
   }));
 

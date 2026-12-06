@@ -9458,7 +9458,7 @@ async function apiWrite(path, method, body) {
   return data;
 }
 
-// Read aloud (2026-12-06): Gemini's own voice, one stretch at a time — the first is
+// Read aloud (2026-12-06): Google's Chirp 3 HD / Gemini voice, one stretch at a time — the first is
 // short so sound starts in seconds, the next is made while this one plays. Click
 // pauses / resumes, two quick clicks start over. Made audio is kept for the last few
 // messages, so hearing one again spends nothing.
@@ -9479,7 +9479,7 @@ var QneReader = (function(){
     });
     var chunks = [], buf = '';
     sents.forEach(function(s){
-      var limit = chunks.length ? 2400 : 320;
+      var limit = chunks.length === 0 ? 320 : chunks.length === 1 ? 1000 : 2400;
       var piece = s.t + (s.br ? '\n\n' : ' ');
       if (buf && (buf + piece).length > limit) { chunks.push(buf.trim()); buf = ''; }
       while (piece.length > 2400) { chunks.push(piece.slice(0, 2400)); piece = piece.slice(2400); }
@@ -9523,9 +9523,11 @@ var QneReader = (function(){
     if (i >= c.entry.chunks.length) { stop(); return; }
     c.audio = null;
     if (!c.paused) paint(c.key, 'loading');
+    // The next stretch is asked for now, not when this one starts playing: it takes
+    // longer to make than the short first one takes to hear.
+    if (i + 1 < c.entry.chunks.length) fetchChunk(c.entry, i + 1).catch(function(){});
     fetchChunk(c.entry, i).then(function(url){
       if (cur !== c) return;
-      if (i + 1 < c.entry.chunks.length) fetchChunk(c.entry, i + 1).catch(function(){});
       var a = new Audio(url); c.audio = a;
       a.onended = function(){ if (cur === c) playFrom(c, i + 1); };
       if (c.paused) { paint(c.key, 'paused'); return; }
