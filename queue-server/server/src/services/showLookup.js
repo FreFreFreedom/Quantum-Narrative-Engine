@@ -58,11 +58,19 @@ const FAST_LANES = [
 // its whole timeout before the second is even tried, and he sits in front of a paused
 // episode waiting. Asked all at once, the answer arrives as fast as the quickest of
 // them — three free calls instead of one, which costs nothing but a little quota.
-async function raceLanes(prompt, { maxTokens, label, claudeLastResort = false, fallbackMs = 20_000, prefer = '' }) {
+// A show is read only by Gemini (2026-12-07): gpt-oss, asked about The Bear, called a
+// character's name a dish and the kitchen's trainees its prep stations, every run. Two
+// Gemini models, each with its own free allowance; past them, a click goes to Claude and
+// an unasked reading is simply not made — no meaning beats a wrong one.
+const SHOW_LANES = [
+  { provider: 'google-ai-studio', model: 'gemini-flash-lite-latest', ms: 7000 },
+  { provider: 'google-ai-studio', model: 'gemini-3.1-flash-lite', ms: 7000 },
+];
+async function raceLanes(prompt, { maxTokens, label, claudeLastResort = false, fallbackMs = 20_000, prefer = '', lanes = FAST_LANES }) {
   // One lane at a time, each given a few seconds. Racing two answered no faster in
   // practice — the first lane almost always wins — and spent twice the free quota,
   // which is the thing that runs out and makes everything slow later.
-  const live = FAST_LANES.filter((l) => !router.isExhausted(l.provider, l.model))
+  const live = lanes.filter((l) => !router.isExhausted(l.provider, l.model))
     .sort((a, b) => (b.provider === prefer) - (a.provider === prefer));
   for (const l of live) {
     const out = await generateTextDirect({
@@ -83,8 +91,8 @@ async function raceLanes(prompt, { maxTokens, label, claudeLastResort = false, f
 // library" in a juvenile hall came back as a stash room; Gemini read the scene both
 // times, in under a second. Shows too since 2026-10-30: gpt-oss called Happy Valley's
 // Clare "the small girl in the kitchen"; Gemini knew she is Catherine's sister.
-async function quickText(prompt) {
-  return raceLanes(prompt, { maxTokens: 800, label: 'screen:define', claudeLastResort: true, fallbackMs: 20_000, prefer: 'google-ai-studio' });
+async function quickText(prompt, { show = false } = {}) {
+  return raceLanes(prompt, { maxTokens: 800, label: 'screen:define', claudeLastResort: true, fallbackMs: 20_000, prefer: 'google-ai-studio', lanes: show ? SHOW_LANES : FAST_LANES });
 }
 
 const COMMON = `English is his second language — plain words, no jargon explained with more jargon.
@@ -151,7 +159,13 @@ places — never as an American or a dictionary would read it. A rank, a title o
 is that country's own, with what it does there. If he selected the name of a character or
 a place, answer who or what it is in this show, from what you know of the show — their
 place in the story and who they are to the main characters, by name — not what they are
-doing in this one line. Only as far as the story has gone; never what happens later.`;
+doing in this one line. Only as far as the story has gone; never what happens later.
+A character's name used as a common noun or in the plural ("a couple of X", "more Xs") is
+not that person: it means people like them, so say what that person is or does there that
+the speaker means. A trade's own words — often borrowed from another language and used in
+its own sense — mean what that trade means by them, in this conversation: put the meaning
+back into the line and the lines around it, and drop it if it does not fit what they are
+deciding or doing.`;
 
 function context({ show, line, reading = false, opening = '' }) {
   const s = String(show || '').replace(/\s+/g, ' ').trim().slice(0, 200);
@@ -205,6 +219,8 @@ function firstSentences(raw, n) {
 
 // The cache key is the show and the term, not the line: the same word in the same
 // series means the same thing two episodes later, and a second ask should be free.
+// Shows carry a version (2026-12-07) so readings made under older prompts are made again.
+const WATCH = 'watch4: ';
 function cacheKey(show, term) {
   return [String(show || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 120),
     String(term || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 400)];
@@ -288,7 +304,7 @@ export async function lookupOnScreen({ show = '', term = '', line = '', reading 
   const acronym = words === 1 && isAcronym(raw);
   // Reading: the passage is part of the key, so a word met in two senses is read twice,
   // and a word with no passage is never kept (those readings were guesses).
-  const [showKey, termKey] = cacheKey((reading ? (/^[\d\s.,/#-]+$/.test(raw) ? 'read8n3: ' : 'read8: ') : '') + show, raw);
+  const [showKey, termKey] = cacheKey((reading ? (/^[\d\s.,/#-]+$/.test(raw) ? 'read8n3: ' : 'read8: ') : WATCH) + show, raw);
   const lineKey = reading ? createHash('sha1').update(String(line || '')).digest('hex').slice(0, 10) : '';
   const keepIt = !reading || String(line || '').trim();
 
@@ -302,7 +318,7 @@ export async function lookupOnScreen({ show = '', term = '', line = '', reading 
   const earlier = reading ? correctionFor(show, raw) : '';
   const prompt = lookupPrompt({ base, raw, show, line, reading, opening, worldFirst, earlier })
     + (/^[\d\s.,/#-]+$/.test(raw) ? NUMBER_HINT : '');
-  const out = await quickText(prompt);
+  const out = await quickText(prompt, { show: !reading });
   if (out.error || !out.text) return { error: out.error || 'generation_failed' };
 
   let text = '';
@@ -346,6 +362,13 @@ game", "on the corner", "catch a charge"). Keep an expression whole, as it was s
 cut it down to one of its words. When a hard word sits inside an expression ("catching
 bodies", "you come at the king"), the expression is the term, not the word. Assume he knows none of it.
 
+Settle what you know of this show first — its trade or institution and its recurring
+characters by name — and read every word from inside it. A character's name used as a
+common noun or in the plural means "someone like that person". A trade's borrowed words
+mean what that trade means by them. Put each meaning back into the line it was said in and
+the lines around it: if it does not fit what these people are deciding or doing, it is
+wrong. Never guess a meaning from the sound of a word; leave out a term you are unsure of.
+
 Take the ONE or TWO hardest terms in the lines. Keep each one in the words it was
 actually said in, and say straight after it what it means FOR THESE PEOPLE, IN THIS
 SCENE — not a dictionary meaning. "re-up means he is buying a new supply of drugs to sell"
@@ -368,7 +391,7 @@ An empty term list is a fine answer.`;
 
 // Bumped when the prompts change, so a reading made under the old ones is made again
 // rather than served from the cache (2026-10-14: the first prompts only knew hospitals).
-const READING_VERSION = 'v3';
+const READING_VERSION = 'v4';
 
 export async function glossaryOnScreen({ show = '', lines = '' } = {}) {
   const text = String(lines || '').replace(/\s+/g, ' ').trim().slice(0, 1600);
@@ -405,7 +428,7 @@ export async function glossaryOnScreen({ show = '', lines = '' } = {}) {
     terms.push(expansion ? { term, expansion, text: t } : { term, text: t });
     if (db) {
       db.prepare('INSERT OR REPLACE INTO show_lookups (show, term, line, text, expansion) VALUES (?,?,?,?,?)')
-        .run(showKey, term.toLowerCase(), text.slice(0, 1200), t, expansion);
+        .run(...cacheKey(WATCH + show, term), text.slice(0, 1200), t, expansion);
     }
     if (terms.length >= 4) break;
   }
@@ -415,8 +438,9 @@ export async function glossaryOnScreen({ show = '', lines = '' } = {}) {
 
 // The glossary asks for several readings at once, so it needs more room than a single
 // lookup — but the same lanes, raced the same way.
-async function quickTextLong(prompt) {
-  return raceLanes(prompt, { maxTokens: 700, label: 'screen:glossary' });
+// Shows only — see SHOW_LANES.
+async function quickTextLong(prompt, maxTokens = 700) {
+  return raceLanes(prompt, { maxTokens, label: 'screen:glossary', lanes: SHOW_LANES });
 }
 
 // ---------------------------------------------------------------------------
@@ -425,22 +449,40 @@ async function quickTextLong(prompt) {
 // term in the episode, and from then on the card answers with no call at all. The
 // extension only ever shows a term once it has actually been said, so knowing the
 // whole episode never spoils any of it.
+// 2026-12-07, The Bear: "a couple Lucas up front" came back as kitchen knives and a
+// hundred-dollar bill, "stages" as phases of service. The reader knew nothing of the show
+// before reading, guessed words from their sound, and never checked a meaning against the
+// talk around it. Now it settles the show's world and cast first, ties every term to the
+// line it was said in, and drops what it is only guessing.
 const EPISODE_PROMPT = `Below is part of the subtitles of one episode. Find the words and phrases an ordinary
-viewer would NOT understand — the language only the people on screen share. Read the
-show's world first — its country, region, era — and look for ITS language: a hospital's procedures, drugs and codes; a
-police unit's or a court's terms; a street crew's slang and code words for drugs, money,
-guns, police and selling; a dialect, a trade, a military rank. An ordinary English word
-used in a special sense counts. So does a whole EXPRESSION — slang phrases and idioms
-whose words are plain but whose meaning is not; keep it whole, as it was said, never cut
-down to one of its words. Ignore plain English, names of people and places, and
+viewer would NOT understand — the language only the people on screen share.
+
+First, in "world", settle what you know of this show before reading a word: its country,
+city, era and milieu; the trade or institution it lives in; and its recurring characters
+by first name, with who they are. Everything after is read from inside that world.
+
+Look for ITS language: a trade's own words (a kitchen's, a hospital's, a police unit's, a
+court's — trades often borrow foreign words and use them in their own sense), a street
+crew's slang, a dialect, a rank. An ordinary English word used in a special sense counts.
+So does a whole EXPRESSION whose words are plain but whose meaning is not; keep it whole,
+as it was said, never cut down to one of its words. A character's name used as a common
+noun or in the plural counts too: it means "someone like that person", so say what that
+person is or does that the speaker means. Ignore plain English, names used as names, and
 anything a viewer plainly understands.
-For each, write what it means here — what the people on screen are doing or referring to
-when they say it. Plain words, English is the reader's second language, no jargon
-explained with more jargon. ONE sentence of about 14 words, never more than 18. Do not
-begin with the term itself. When it is an acronym, also give what its letters stand for
-as "expansion" — leave it empty for any other word. "text" is always the meaning, never
-the line it was said in.
-Answer with JSON only, no markdown fence: {"terms":[{"term":"…","expansion":"…","text":"…"}]}
+
+For each term, copy the exact subtitle "line" it was said in. Then read the lines around
+it: what are these people talking about, what problem are they solving? The meaning must
+fit that conversation — put it back into the line and check it makes sense there. A sense
+from another trade or another show, or a guess made from the sound of the word, is wrong.
+Write what it means here — what the people on screen are doing or referring to when they
+say it. Plain words, English is the reader's second language, no jargon explained with
+more jargon. ONE sentence of about 14 words, never more than 18. Do not begin with the
+term itself. When it is an acronym, also give what its letters stand for as "expansion" —
+leave it empty for any other word. "text" is always the meaning, never the line.
+"sure": true only when the show's world and the lines around it settle the meaning. When
+you are guessing, false. A wrong meaning is far worse than none.
+Answer with JSON only, no markdown fence:
+{"world":"…","terms":[{"term":"…","line":"…","expansion":"…","text":"…","sure":true}]}
 An empty list is a fine answer.`;
 
 const CHUNK = 5000;
@@ -471,7 +513,7 @@ export async function episodeGlossary({ key = '', show = '', transcript = '' } =
   const showLine = String(show || '').slice(0, 200) || '(unknown)';
   const chunks = chunkTranscript(text);
   const results = await Promise.all(chunks.map((c) => quickTextLong(
-    `${EPISODE_PROMPT}\n\n=== WHAT HE IS WATCHING ===\n${showLine}\n\n=== THE SUBTITLES ===\n${c}`,
+    `${EPISODE_PROMPT}\n\n=== WHAT HE IS WATCHING ===\n${showLine}\n\n=== THE SUBTITLES ===\n${c}`, 2000,
   ).catch(() => null)));
 
   const byTerm = new Map();
@@ -480,6 +522,7 @@ export async function episodeGlossary({ key = '', show = '', transcript = '' } =
     let parsed = null;
     try { parsed = JSON.parse(out.text.replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch { continue; }
     for (const it of (parsed && parsed.terms) || []) {
+      if (it?.sure === false) continue;
       const term = String(it?.term || '').replace(/\s+/g, ' ').trim().slice(0, 80);
       const t = firstSentence(it?.text);
       if (!term || t.split(/\s+/).length < 5) continue;
@@ -497,7 +540,7 @@ export async function episodeGlossary({ key = '', show = '', transcript = '' } =
     db.prepare('INSERT OR REPLACE INTO show_episodes (episode_key, show, json) VALUES (?,?,?)').run(episodeKey, showKey, JSON.stringify(terms));
     // Each one also goes in the ordinary cache, so clicking it later costs nothing.
     const ins = db.prepare('INSERT OR REPLACE INTO show_lookups (show, term, line, text, expansion) VALUES (?,?,?,?,?)');
-    for (const t of terms) ins.run(showKey, t.term.toLowerCase(), '', t.text, t.expansion || '');
+    for (const t of terms) ins.run(...cacheKey(WATCH + show, t.term), '', t.text, t.expansion || '');
   }
   return { ok: true, terms };
 }
