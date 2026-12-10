@@ -11,6 +11,10 @@ overwritten on the next sync. To promote one into the vision proper, fold it
 into data-seed/docs/fractal_operational_core.md by hand; that is a judgment
 call, which is exactly why nothing does it automatically.
 
+## Social media character analysis functions as a digital theater of the self where public personas act as survival mechanisms and externalized ego regulation.
+
+The evolution of character analysis across digital spaces reflects deep cultural psychology, serving as a modern coping architecture and performative vulnerability loop that regulates unhealed internal states through quantified validation.
+
 ## Childhood conditioning and conditional worth wire the nervous system to unconsciously seek out adult relational dynamics that replicate foundational trauma.
 
 When love and safety are conditional on perfection and status, a child constructs a False Self to survive. Because ordinary, healthy emotional attunement feels unfamiliar and unsafe to this nervous system, adults raised under this pressure compulsively select partners who recreate the original intensity, hierarchy, and lack of unconditional safety.

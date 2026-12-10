@@ -4,9 +4,9 @@ Raw transcripts, mirrored automatically for coding agents after at least three u
 
 Curated /note saves live separately in notes/. A conversation can have both a note and a raw transcript; both are kept.
 
+- Digital Personas as Therapeutic Mirrors of Relational Trauma — conversations/digital-personas-as-therapeutic-mirrors-of-relational-trauma-bcd72547.md
 - Trauma‑Rooted Relational Archetype in Elizabeth Holmes’ Partnerships — conversations/trauma-rooted-relational-archetype-in-elizabeth-holmes-partnerships-3c816286.md
 - Stand Mixer as a Modular Pastry Engine — conversations/stand-mixer-as-a-modular-pastry-engine-3efeeead.md
-- Cinematic Depictions of Enmeshed Relationships and Emotional Containment — conversations/cinematic-depictions-of-enmeshed-relationships-and-emotional-containment-bcd72547.md
 - Iron Will Bibliotherapy: Mastering Discipline Through Extreme Endurance Literature — conversations/iron-will-bibliotherapy-mastering-discipline-through-extreme-endurance-literatur-565a6e84.md
 - High‑Adrenaline Film Picks for Intense Bike Sessions — conversations/high-adrenaline-film-picks-for-intense-bike-sessions-f431467c.md
 - Technological anxiety and paternal withdrawal — conversations/technological-anxiety-and-paternal-withdrawal-74ec82e7.md
