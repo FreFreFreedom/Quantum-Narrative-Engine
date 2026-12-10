@@ -3676,6 +3676,21 @@ body.qp-open .notice-host { right:var(--qp-w, 420px); }
 .se-turnspeak svg { width:15px; height:15px; display:block; }
 .se-turnspeak.is-on { color:var(--c-accent); }
 .se-turnspeak.is-off { opacity:.55; }
+/* The voice's own controls, floating wherever he is in the thread (2026-12-09). */
+::highlight(qne-read) { background-color:color-mix(in srgb, var(--c-accent) 26%, transparent); }
+.qne-readbar { position:fixed; right:16px; top:50%; transform:translate(8px,-50%); z-index:9000; opacity:0; pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 4px; border-radius:999px;
+  background:var(--c-surface); border:1px solid var(--c-line, var(--c-surface-3)); box-shadow:0 6px 24px rgba(0,0,0,.18);
+  transition:opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.qne-readbar.is-on { opacity:1; pointer-events:auto; transform:translate(0,-50%); }
+body.qp-open .qne-readbar { right:calc(var(--qp-w, 420px) + 16px); }
+.qne-readbar button { background:none; border:none; cursor:pointer; color:var(--c-ink-4, var(--c-ink-5)); width:30px; height:30px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center; font-family:var(--font-ui); font-size:17px; line-height:1;
+  transition:color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.qne-readbar button:hover { color:var(--c-ink); background:var(--c-surface-2); }
+.qne-readbar button[data-rb="toggle"] { color:var(--c-accent); }
+.qne-readbar button svg { width:15px; height:15px; display:block; }
+.qne-readbar-rate { font-family:var(--font-ui); font-size:var(--fs-xs, 11px); color:var(--c-ink-5); font-variant-numeric:tabular-nums; padding:1px 0; }
 /* Which model should answer it again. Same fixed-position treatment as the quote
    popover, and closed by the same page-level mousedown. */
 /* The lane picker and the ⋯ menu are on the shared .umenu now; these four rules were
@@ -9465,28 +9480,39 @@ async function apiWrite(path, method, body) {
 var QneReader = (function(){
   var SPK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2h2.3L8 3.4v9.2l-3.2-2.8H2.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.5 5.8a3.2 3.2 0 0 1 0 4.4M12.2 4.1a5.6 5.6 0 0 1 0 7.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
   var PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.5-4.8z" fill="currentColor"/></svg>';
+  var STOP = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.2" fill="currentColor"/></svg>';
+  var FIND = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>';
   var TITLES = { idle: 'Read aloud', loading: 'Getting the voice…', playing: 'Pause — two clicks start over', paused: 'Resume — two clicks start over',
     used: 'Gemini’s free voice is used up for today', fail: 'The voice did not come — try again' };
-  var cache = new Map(), states = new Map(), cur = null, lastClick = { key: null, at: 0 };
+  var RATES = [0.75, 0.85, 1, 1.15, 1.3, 1.5, 1.75, 2];
+  var rate = Number(localStorage.getItem('qne_tts_rate')) || 1;
+  var cache = new Map(), states = new Map(), cur = null, lastClick = { key: null, at: 0 }, bar = null;
+  var canMark = typeof CSS !== 'undefined' && CSS.highlights && typeof Highlight === 'function';
 
+  // Chunks for the voice, and the sentences inside each chunk for the highlight.
+  // A line break is a sentence edge too, so a list lights up item by item.
   function split(text){
     var paras = String(text || '').split(/\n\s*\n/), sents = [];
     paras.forEach(function(p, pi){
-      var s = p.replace(/\s*\n\s*/g, ' ').trim();
-      if (!s) return;
-      var parts = s.match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*|$)\s*/g) || [s];
-      parts.forEach(function(x, i){ sents.push({ t: x.trim(), br: i === parts.length - 1 && pi < paras.length - 1 }); });
+      var lines = p.split(/\s*\n\s*/).filter(function(l){ return l.trim(); });
+      lines.forEach(function(l, li){
+        var parts = l.trim().match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*|$)\s*/g) || [l.trim()];
+        parts = parts.filter(function(x){ return x.trim(); });
+        parts.forEach(function(x, i){ sents.push({ t: x.trim(), br: li === lines.length - 1 && i === parts.length - 1 && pi < paras.length - 1 }); });
+      });
     });
-    var chunks = [], buf = '';
+    var chunks = [], groups = [], buf = '', group = [];
+    function flush(){ if (buf.trim()) { chunks.push(buf.trim()); groups.push(group); } buf = ''; group = []; }
     sents.forEach(function(s){
-      var limit = chunks.length === 0 ? 320 : chunks.length === 1 ? 1000 : 2400;
+      var limit = chunks.length ? 2400 : 320;
       var piece = s.t + (s.br ? '\n\n' : ' ');
-      if (buf && (buf + piece).length > limit) { chunks.push(buf.trim()); buf = ''; }
-      while (piece.length > 2400) { chunks.push(piece.slice(0, 2400)); piece = piece.slice(2400); }
-      buf += piece;
+      if (buf && (buf + piece).length > limit) flush();
+      while (piece.length > 2400) { buf += piece.slice(0, 2400); group.push(piece.slice(0, 2400)); flush(); piece = piece.slice(2400); }
+      buf += piece; group.push(s.t);
     });
-    if (buf.trim()) chunks.push(buf.trim());
-    return chunks;
+    flush();
+    return { chunks: chunks, sents: groups };
   }
   function fetchChunk(entry, i){
     if (!entry.urls[i]) {
@@ -9502,6 +9528,116 @@ var QneReader = (function(){
     }
     return entry.urls[i];
   }
+
+  // ── The highlight: the sentence being spoken, lit in place on the page ──
+  // Matched on letters and digits only, so markdown marks and the page's own
+  // wrapping never break the match. Rebuilt whenever the thread redraws.
+  var LETTER = /[\p{L}\p{N}]/u;
+  function squash(s){ var o = ''; for (var ch of String(s)) if (LETTER.test(ch)) o += ch.toLowerCase(); return o; }
+  function bodyFor(key){
+    var btns = document.querySelectorAll('[data-speak-key]');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('data-speak-key') !== key || !btns[i].offsetParent) continue;
+      var turn = btns[i].closest('.se-turn'), body = turn && turn.querySelector('.se-body');
+      if (body) return body;
+    }
+    return null;
+  }
+  function textMap(el){
+    var flat = '', pos = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = walker.nextNode())) {
+      var s = n.nodeValue, off = 0;
+      for (var ch of s) { if (LETTER.test(ch)) { flat += ch.toLowerCase(); pos.push([n, off]); } off += ch.length; }
+    }
+    return { el: el, flat: flat, pos: pos, found: {} };
+  }
+  function rangeFor(c, ci, si){
+    var el = bodyFor(c.key);
+    if (!el) return null;
+    if (!c.map || c.map.el !== el || !el.isConnected) c.map = textMap(el);
+    var m = c.map, id = ci + ':' + si;
+    if (!(id in m.found)) {
+      var want = squash(c.entry.sents[ci][si]);
+      var from = m.lastEnd || 0, at = want ? m.flat.indexOf(want, from) : -1;
+      if (at < 0 && want.length > 24) at = m.flat.indexOf(want.slice(0, 24), from);
+      if (at < 0 && want) at = m.flat.indexOf(want);
+      m.found[id] = at < 0 ? null : [at, Math.min(m.flat.length, at + want.length) - 1];
+      if (at >= 0) m.lastEnd = at + 1;
+    }
+    var hit = m.found[id];
+    if (!hit) return null;
+    var a = m.pos[hit[0]], b = m.pos[hit[1]], r = document.createRange();
+    r.setStart(a[0], a[1]);
+    r.setEnd(b[0], Math.min(b[0].nodeValue.length, b[1] + (b[0].nodeValue.codePointAt(b[1]) > 0xffff ? 2 : 1)));
+    return r;
+  }
+  function mark(c){
+    if (!canMark || !c || !c.audio) return;
+    var ci = c.chunk, sents = c.entry.sents[ci] || [], a = c.audio;
+    if (!sents.length) return;
+    var total = 0; sents.forEach(function(s){ total += s.length + 2; });
+    var frac = a.duration && isFinite(a.duration) ? a.currentTime / a.duration : 0, acc = 0, si = 0;
+    for (; si < sents.length - 1; si++) { acc += sents[si].length + 2; if (acc / total > frac) break; }
+    var r = rangeFor(c, ci, si);
+    if (!r) return;
+    var was = c.lastRange, seen = function(rr){ var b = rr.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
+    CSS.highlights.set('qne-read', new Highlight(r));
+    c.lastRange = r;
+    // Follow along only while he is: the page scrolls when the voice walks off the
+    // screen from a sentence he could see, never when he has scrolled elsewhere.
+    if (was && c.lastId !== ci + ':' + si && was.startContainer.isConnected && seen(was) && !seen(r)) {
+      var el = r.startContainer.parentElement; if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    c.lastId = ci + ':' + si;
+  }
+  function unmark(){ if (canMark) CSS.highlights.delete('qne-read'); }
+
+  // ── The floating bar: on screen wherever he is in the thread, only while a voice is going ──
+  function rateLabel(){ return (Math.round(rate * 100) / 100).toString().replace(/^0\./, '.') + '×'; }
+  function ensureBar(){
+    if (bar) return bar;
+    bar = document.createElement('div');
+    bar.className = 'qne-readbar';
+    bar.innerHTML = '<button type="button" data-rb="toggle"></button>'
+      + '<button type="button" data-rb="slower" title="Slower">−</button>'
+      + '<span class="qne-readbar-rate"></span>'
+      + '<button type="button" data-rb="faster" title="Faster">+</button>'
+      + '<button type="button" data-rb="find" title="Where the voice is">' + FIND + '</button>'
+      + '<button type="button" data-rb="stop" title="Stop">' + STOP + '</button>';
+    bar.addEventListener('mousedown', function(ev){ ev.preventDefault(); ev.stopPropagation(); });
+    bar.addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-rb]'); if (!b || !cur) return;
+      ev.stopPropagation();
+      var k = b.getAttribute('data-rb');
+      if (k === 'toggle') pauseResume();
+      else if (k === 'stop') stop();
+      else if (k === 'slower' || k === 'faster') setRate(k === 'faster' ? 1 : -1);
+      else if (k === 'find') {
+        var r = cur.lastRange && cur.lastRange.startContainer.isConnected ? cur.lastRange : null;
+        var el = r ? r.startContainer.parentElement : bodyFor(cur.key);
+        if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    });
+    document.body.appendChild(bar);
+    return bar;
+  }
+  function paintBar(st){
+    if (!cur) { if (bar) bar.classList.remove('is-on'); return; }
+    ensureBar().classList.add('is-on');
+    var t = bar.querySelector('[data-rb="toggle"]');
+    var going = st === 'playing' || (st === 'loading' && !cur.paused);
+    t.innerHTML = st === 'loading' && !cur.paused ? orbHtml('composing', 18) : going ? PAUSE : PLAY;
+    t.title = going ? 'Pause' : 'Resume';
+    bar.querySelector('.qne-readbar-rate').textContent = rateLabel();
+  }
+  function setRate(dir){
+    var i = RATES.indexOf(rate); if (i < 0) i = RATES.indexOf(1);
+    rate = RATES[Math.max(0, Math.min(RATES.length - 1, i + dir))];
+    localStorage.setItem('qne_tts_rate', String(rate));
+    if (cur && cur.audio) cur.audio.playbackRate = rate;
+    if (bar) bar.querySelector('.qne-readbar-rate').textContent = rateLabel();
+  }
+
   function inner(st){ return st === 'loading' ? orbHtml('composing', 20) : st === 'playing' ? PAUSE : st === 'fail' ? '✗' : SPK; }
   function cls(st){ return 'se-turnspeak' + (st === 'playing' || st === 'paused' || st === 'loading' ? ' is-on' : '') + (st === 'used' || st === 'fail' ? ' is-off' : ''); }
   function paint(key, st){
@@ -9511,44 +9647,48 @@ var QneReader = (function(){
       b.className = cls(st); b.title = TITLES[st]; b.innerHTML = inner(st);
     });
     if (st === 'used' || st === 'fail') setTimeout(function(){ if (states.get(key) === st) paint(key, 'idle'); }, st === 'used' ? 5000 : 2500);
+    paintBar(st);
   }
   function stop(){
     if (!cur) return;
     var c = cur; cur = null;
-    if (c.audio) { c.audio.onended = null; c.audio.pause(); }
+    if (c.audio) { c.audio.onended = null; c.audio.ontimeupdate = null; c.audio.pause(); }
+    unmark();
     paint(c.key, 'idle');
+  }
+  function pauseResume(){
+    var c = cur; if (!c) return;
+    if (c.paused) { c.paused = false; if (c.audio) { c.audio.play(); paint(c.key, 'playing'); } else paint(c.key, 'loading'); }
+    else { c.paused = true; if (c.audio) c.audio.pause(); paint(c.key, 'paused'); }
   }
   function playFrom(c, i){
     if (cur !== c) return;
     if (i >= c.entry.chunks.length) { stop(); return; }
-    c.audio = null;
+    c.audio = null; c.chunk = i;
     if (!c.paused) paint(c.key, 'loading');
-    // The next stretch is asked for now, not when this one starts playing: it takes
-    // longer to make than the short first one takes to hear.
-    if (i + 1 < c.entry.chunks.length) fetchChunk(c.entry, i + 1).catch(function(){});
     fetchChunk(c.entry, i).then(function(url){
       if (cur !== c) return;
+      if (i + 1 < c.entry.chunks.length) fetchChunk(c.entry, i + 1).catch(function(){});
       var a = new Audio(url); c.audio = a;
+      a.playbackRate = rate;
       a.onended = function(){ if (cur === c) playFrom(c, i + 1); };
-      if (c.paused) { paint(c.key, 'paused'); return; }
-      a.play().then(function(){ if (cur === c && !c.paused) paint(c.key, 'playing'); }, function(){ if (cur === c) { cur = null; paint(c.key, 'fail'); } });
+      a.ontimeupdate = function(){ if (cur === c) mark(c); };
+      if (c.paused) { paint(c.key, 'paused'); mark(c); return; }
+      a.play().then(function(){ if (cur === c && !c.paused) { paint(c.key, 'playing'); mark(c); } }, function(){ if (cur === c) { cur = null; unmark(); paint(c.key, 'fail'); } });
     }, function(err){
       if (cur !== c) return;
-      cur = null; paint(c.key, err && err.code === 'used_up' ? 'used' : 'fail');
+      cur = null; unmark(); paint(c.key, err && err.code === 'used_up' ? 'used' : 'fail');
     });
   }
   function toggle(key, text){
     var now = Date.now(), quick = lastClick.key === key && now - lastClick.at < 450;
     lastClick = { key: key, at: now };
-    if (cur && cur.key === key && !quick) {
-      if (cur.paused) { cur.paused = false; if (cur.audio) { cur.audio.play(); paint(key, 'playing'); } else paint(key, 'loading'); }
-      else { cur.paused = true; if (cur.audio) cur.audio.pause(); paint(key, 'paused'); }
-      return;
-    }
+    if (cur && cur.key === key && !quick) { pauseResume(); return; }
     stop();
     var entry = cache.get(key);
     if (!entry || entry.text !== text) {
-      entry = { text: text, chunks: split(text), urls: [] };
+      var sp = split(text);
+      entry = { text: text, chunks: sp.chunks, sents: sp.sents, urls: [] };
       cache.delete(key); cache.set(key, entry);
       while (cache.size > 8) {
         var oldKey = cache.keys().next().value, old = cache.get(oldKey);
@@ -9557,7 +9697,7 @@ var QneReader = (function(){
       }
     }
     if (!entry.chunks.length) return;
-    cur = { key: key, entry: entry, paused: false, audio: null };
+    cur = { key: key, entry: entry, paused: false, audio: null, chunk: 0 };
     playFrom(cur, 0);
   }
   function btnHtml(key, idx){
