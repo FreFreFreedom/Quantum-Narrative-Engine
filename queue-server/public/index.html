@@ -9624,12 +9624,22 @@ var QneReader = (function(){
   function paintBar(st){
     if (!cur) { if (bar) bar.classList.remove('is-on'); return; }
     ensureBar().classList.add('is-on');
+    place();
     var t = bar.querySelector('[data-rb="toggle"]');
     var going = st === 'playing' || (st === 'loading' && !cur.paused);
     t.innerHTML = st === 'loading' && !cur.paused ? orbHtml('composing', 18) : going ? PAUSE : PLAY;
     t.title = going ? 'Pause' : 'Resume';
     bar.querySelector('.qne-readbar-rate').textContent = rateLabel();
   }
+  // Sits on the right edge of the thread being read, never over the panels beside it.
+  function place(){
+    if (!bar || !cur) return;
+    var body = bodyFor(cur.key), log = body && body.closest('.se-log');
+    var r = log && log.getBoundingClientRect();
+    if (r && r.width) { bar.style.left = Math.round(r.right - bar.offsetWidth - 14) + 'px'; bar.style.right = 'auto'; }
+    else { bar.style.left = ''; bar.style.right = ''; }
+  }
+  window.addEventListener('resize', place);
   function setRate(dir){
     var i = RATES.indexOf(rate); if (i < 0) i = RATES.indexOf(1);
     rate = RATES[Math.max(0, Math.min(RATES.length - 1, i + dir))];
