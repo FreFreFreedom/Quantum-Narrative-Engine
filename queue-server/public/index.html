@@ -9663,7 +9663,9 @@ var QneReader = (function(){
   function skip(dir){
     var c = cur; if (!c) return;
     var ci = c.chunk, a = c.audio, st = starts(c, ci);
-    if (!a || !a.duration || !isFinite(a.duration) || !st.length) return;
+    // Pressed while the next stretch is still coming: done the moment it can be.
+    if (!a || !a.duration || !isFinite(a.duration)) { c.pendingSkip = (c.pendingSkip || 0) + dir; return; }
+    if (!st.length) return;
     var si = sentNow(c), target = si + dir;
     if (dir < 0 && a.currentTime - st[si] * a.duration > 1.5 * rate) target = si;
     if (target >= st.length || target < 0) {
@@ -9720,9 +9722,12 @@ var QneReader = (function(){
       a.playbackRate = rate;
       a.onended = function(){ if (cur === c) playFrom(c, i + 1); };
       a.ontimeupdate = function(){ if (cur === c) mark(c); };
-      if (fromSent) a.addEventListener('loadedmetadata', function(){
-        var st = starts(c, i), k = fromSent < 0 ? st.length - 1 : Math.min(fromSent, st.length - 1);
-        if (cur === c && c.audio === a && st.length && isFinite(a.duration)) { a.currentTime = st[k] * a.duration; mark(c); }
+      a.addEventListener('loadedmetadata', function(){
+        if (cur !== c || c.audio !== a || !isFinite(a.duration)) return;
+        var st = starts(c, i);
+        if (fromSent && st.length) { a.currentTime = st[fromSent < 0 ? st.length - 1 : Math.min(fromSent, st.length - 1)] * a.duration; mark(c); }
+        var n = c.pendingSkip || 0; c.pendingSkip = 0;
+        while (n && cur === c && c.audio === a) { skip(n > 0 ? 1 : -1); n += n > 0 ? -1 : 1; }
       }, { once: true });
       if (c.paused) { paint(c.key, 'paused'); mark(c); return; }
       a.play().then(function(){ if (cur === c && !c.paused) { paint(c.key, 'playing'); mark(c); } }, function(){ if (cur === c) { cur = null; unmark(); paint(c.key, 'fail'); } });
