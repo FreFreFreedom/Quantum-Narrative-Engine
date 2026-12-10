@@ -9501,6 +9501,8 @@ var QneReader = (function(){
       lines.forEach(function(l, li){
         var parts = l.trim().match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*|$)\s*/g) || [l.trim()];
         parts = parts.filter(function(x){ return x.trim(); });
+        // A list number ("1.") or a lone abbreviation is not a sentence of its own.
+        for (var k = parts.length - 2; k >= 0; k--) if (parts[k].replace(/[^\p{L}\p{N}]/gu, '').length < 4) { parts[k + 1] = parts[k] + parts[k + 1]; parts.splice(k, 1); }
         parts.forEach(function(x, i){ sents.push({ t: x.trim(), br: li === lines.length - 1 && i === parts.length - 1 && pi < paras.length - 1 }); });
       });
     });
