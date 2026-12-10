@@ -1828,6 +1828,9 @@ export function initConversationsSchema(db) {
   // fast lookup back to the parent — reading it out of subject_id would work too,
   // but this is what conversations.js#assemble reads on every turn.
   try { db.exec(`ALTER TABLE convos ADD COLUMN parent_convo_id TEXT`); } catch {}
+  // Moved in as a side talk at a chosen moment (2026-12-09): it sees the parent only
+  // up to and including this message. NULL = the whole parent, as every aside did.
+  try { db.exec(`ALTER TABLE convos ADD COLUMN parent_upto_msg_id TEXT`); } catch {}
 
   // The board wall's watermark (plan "room-mood-board"): how many of this
   // conversation's turns the flowing wall has already searched for, so it only

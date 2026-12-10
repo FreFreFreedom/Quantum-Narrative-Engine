@@ -2806,6 +2806,7 @@ body.qp-open .app-shell { margin-right: var(--qp-w, 420px); }
 .room-mergepick input { flex:none; }
 .room-mergepick span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .room-mergeacts { display:flex; justify-content:flex-end; gap:6px; }
+.room-move-n { display:inline-block; min-width:1.6em; margin-right:6px; color:var(--c-ink-5); font-variant-numeric:tabular-nums; text-align:right; }
 [data-room-link-open] { min-width:0; border:0; padding:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
 [data-room-link-open]:disabled { cursor:default; color:var(--c-ink-5); }
 /* The name hugs its text, so something has to take the slack and hold the attached
@@ -16818,6 +16819,7 @@ function openRoomRowMenu(btn, id) {
     { label: 'Rename', icon: 'pencil', on: () => { roomSelect(id); roomBeginRename(); } },
     { label: 'Auto-title', icon: 'spark', hover: (row) => openTitlePeek(row, id), on: () => roomRetitleThread(id) },
     { label: Number(t.starred) ? 'Unstar' : 'Star', icon: 'bookmark', on: () => roomToggleStar(id) },
+    { label: 'Move into…', icon: 'up', title: 'Make this a side talk of another conversation', on: () => openRoomMovePicker(id) },
     { sep: true },
     { label: 'Delete this thread', danger: true, on: () => roomDeleteThread(id) },
   ]);
@@ -17160,6 +17162,8 @@ function openRoomMoreMenu(btn) {
       on: () => roomForkThread(roomSel) } : null,
     { label: 'Merge…', icon: 'layers', title: 'Create a new thread from this one and other conversations',
       on: openRoomMergePicker },
+    { label: 'Move into…', icon: 'up', title: 'Make this a side talk of another conversation',
+      on: () => openRoomMovePicker(roomSel) },
     turns >= 4 ? { label: 'Compact', icon: 'refresh', title: 'What was said is folded into a short recap and the thread carries on',
       on: roomStartFresh } : null,
     { sep: true },
@@ -17291,6 +17295,102 @@ let roomMergeBox = null;
 function closeRoomMergePicker() {
   if (roomMergeBox?.parentNode) roomMergeBox.parentNode.removeChild(roomMergeBox);
   roomMergeBox = null;
+}
+
+// Move a whole conversation in beside another one, as its side talk (his ask,
+// 2026-12-09). Two steps in one box: which conversation, then from which moment
+// of it — the moved talk reads that conversation up to there and no further.
+async function openRoomMovePicker(movingId) {
+  if (!movingId) return;
+  closeRoomMergePicker();
+  let sources = [];
+  try { sources = (await api('/api/convos/' + encodeURIComponent(movingId) + '/link-sources')).convos || []; }
+  catch (e) { roomThreadsNote = 'Could not load the conversations.'; renderRoomThreads(); return; }
+  // Never into itself or one of its own asides.
+  const byId = new Map(sources.map(s => [s.id, s]));
+  const under = (s) => { for (let c = s, i = 0; c && i < 50; i++) { if (c.parent_convo_id === movingId) return true; c = byId.get(c.parent_convo_id); } return false; };
+  sources = sources.filter(s => !under(s));
+  const moving = roomThreads.find(t => t.id === movingId) || roomSides.find(t => t.id === movingId) || {};
+  const box = document.createElement('div');
+  roomMergeBox = box;
+  box.className = 'room-mergebox';
+  const head = (title, back) => '<div class="room-mergehead">'
+    + (back ? '<button type="button" class="uicon" data-move-back aria-label="Back"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#ic-chevron-left"/></svg></button>' : '')
+    + '<span>' + qEsc(title) + '</span>'
+    + '<button type="button" class="uicon" data-move-close aria-label="Close"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#ic-x"/></svg></button></div>';
+  const wire = () => {
+    box.querySelector('[data-move-close]').onclick = closeRoomMergePicker;
+    const b = box.querySelector('[data-move-back]'); if (b) b.onclick = stepOne;
+  };
+  const place = () => {
+    const anchor = document.getElementById('roomTitleBtn')?.getBoundingClientRect();
+    box.style.left = Math.max(10, Math.min(window.innerWidth - box.offsetWidth - 10, anchor?.left || 10)) + 'px';
+    box.style.top = Math.max(10, Math.min(window.innerHeight - box.offsetHeight - 10, (anchor?.bottom || 40) + 5)) + 'px';
+  };
+  let q = '';
+  function stepOne() {
+    box.innerHTML = head('Move “' + (moving.title || roomSideName?.(moving) || 'this conversation') + '” into…')
+      + '<div class="room-search"><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg><input type="search" placeholder="Find a conversation" data-move-search></div>'
+      + '<div class="room-mergelist"></div>';
+    wire();
+    const list = box.querySelector('.room-mergelist'), search = box.querySelector('[data-move-search]');
+    search.value = q;
+    const paint = () => {
+      q = search.value;
+      const k = String(q || '').trim().toLowerCase();
+      const shown = sources.filter(s => !k || String(s.title || '').toLowerCase().includes(k) || String(s.parent_title || '').toLowerCase().includes(k)).slice(0, 120);
+      list.innerHTML = shown.length ? shown.map(s => '<button type="button" class="room-mergepick" data-move-to="' + qEscAttr(s.id) + '"><span>'
+        + qEsc(s.title || 'Open conversation') + (s.subject_type === 'side' && s.parent_title ? ' · ' + qEsc(s.parent_title) : '') + '</span></button>').join('')
+        : '<div class="room-note">Nothing by that name.</div>';
+      list.querySelectorAll('[data-move-to]').forEach(b => { b.onclick = () => stepTwo(byId.get(b.getAttribute('data-move-to'))); });
+    };
+    search.oninput = paint;
+    paint(); place();
+    setTimeout(() => search.focus(), 0);
+  }
+  async function stepTwo(target) {
+    if (!target) return;
+    box.innerHTML = head(target.title || 'Open conversation', true) + '<div class="room-mergelist"><div class="room-note">…</div></div>';
+    wire();
+    let msgs = [];
+    try { msgs = (await api('/api/convos/' + encodeURIComponent(target.id))).messages || []; } catch (e) {}
+    if (roomMergeBox !== box) return;
+    const said = msgs.filter(m => m.kind === 'chat' && m.text && (m.role === 'user' || m.role === 'assistant') && !/"failed":true/.test(m.meta || ''));
+    // One moment per question of his: the talk sees up to and including its answer.
+    const moments = [];
+    said.forEach((m, i) => {
+      if (m.role !== 'user') return;
+      let end = i; while (end + 1 < said.length && said[end + 1].role !== 'user') end++;
+      const t = String(m.text), cut = t.lastIndexOf('\n\nMY MESSAGE:\n');
+      moments.push({ upto: said[end].id, text: (cut >= 0 ? t.slice(cut + 14) : t).replace(/\s+/g, ' ').trim() });
+    });
+    const list = box.querySelector('.room-mergelist');
+    list.innerHTML = '<button type="button" class="room-mergepick" data-move-at=""><span><b>All of it</b></span></button>'
+      + moments.map((mo, i) => '<button type="button" class="room-mergepick" data-move-at="' + qEscAttr(mo.upto) + '" title="' + qEscAttr(mo.text.slice(0, 400)) + '"><span>'
+        + '<span class="room-move-n">' + (i + 1) + '</span>' + qEsc(mo.text.slice(0, 140)) + '</span></button>').join('');
+    list.querySelectorAll('[data-move-at]').forEach(b => { b.onclick = () => go(target, b.getAttribute('data-move-at') || null, b); });
+    place();
+  }
+  async function go(target, upto, btn) {
+    box.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    try {
+      const out = await apiWrite('/api/convos/' + encodeURIComponent(movingId) + '/move', 'POST', { parentId: target.id, uptoMsgId: upto });
+      closeRoomMergePicker();
+      roomPickConvos = null;
+      await loadRoom();
+      const rootId = out.rootId || target.id;
+      if (rootId !== roomSel) roomSelect(rootId);
+      await loadRoomSides();
+      if (roomSides.some(x => x.id === movingId)) roomSideOpen(movingId);
+    } catch (e) {
+      box.querySelectorAll('button').forEach(b => { b.disabled = false; });
+      roomThreadsNote = String(e?.message || '') === 'move_cycle' ? 'A conversation cannot go inside one of its own side talks.' : 'Could not move that conversation.';
+      renderRoomThreads();
+    }
+  }
+  stepOne();
+  document.body.appendChild(box);
+  place();
 }
 
 async function roomConversationSources() {
@@ -18506,6 +18606,7 @@ function openRoomSideMenu(anchor) {
         try { await apiWrite('/api/convos/' + encodeURIComponent(open.id) + '/retitle', 'POST', {}); } catch (e) {}
         loadRoomSides();
       } },
+      { label: 'Move into…', icon: 'up', title: 'Make this a side talk of another conversation', on: () => openRoomMovePicker(open.id) },
       { label: 'Compact', icon: 'refresh', title: 'What was said is folded into a short recap and the aside carries on', on: () => {
         const reset = document.querySelector('#roomSideEmbed [data-se-act="reset"]');
         if (reset) reset.click();

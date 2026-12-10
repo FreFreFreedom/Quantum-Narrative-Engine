@@ -547,6 +547,14 @@ export function conversationsRoutes() {
     res.json({ sides: convos.listSideTalks(req.params.id, { deep: req.query.deep === '1' }) });
   });
 
+  // POST /api/convos/:id/move — body: { parentId, uptoMsgId? }. Hangs this whole
+  // conversation in as a side talk of parentId, at uptoMsgId if given.
+  router.post('/:id/move', (req, res) => {
+    const out = convos.moveConvoInto(req.params.id, { parentId: req.body?.parentId, uptoMsgId: req.body?.uptoMsgId || null });
+    if (out.error) return res.status(out.error === 'not_found' ? 404 : 400).json(out);
+    res.json(out);
+  });
+
   // POST /api/convos/:id/sides — body: { mode: 'empty'|'fork', throughMessageId?,
   // title?, text?, quotes?, body? }. 'empty' opens a fresh aside — if `text` is
   // given (the from-quotes door), it is sent as the aside's first message,

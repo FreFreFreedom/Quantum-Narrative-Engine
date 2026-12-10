@@ -1208,6 +1208,37 @@ export function createSideTalk(parentConvoId, { title = null, createdBy = 'antoi
   return { ok: true, convo: getConvo(made.convo.id) };
 }
 
+// Move a whole conversation — a main thread or an aside — in beside another one, as
+// its side talk (his ask, 2026-12-09). `uptoMsgId` hangs it at a moment of that
+// conversation: from then on it reads the other one only up to there. Its own
+// asides come along under it. Nothing is copied; only where it hangs changes.
+export function moveConvoInto(id, { parentId, uptoMsgId = null } = {}) {
+  if (!db) return { error: 'no_db' };
+  const convo = getConvo(id);
+  const parent = getConvo(parentId);
+  if (!convo || !parent || convo.deleted_at || parent.deleted_at) return { error: 'not_found' };
+  if (convo.subject_type !== 'open' && convo.subject_type !== 'side') return { error: 'not_movable' };
+  if (parent.subject_type !== 'open' && parent.subject_type !== 'side') return { error: 'not_movable' };
+  if (id === parentId) return { error: 'move_cycle' };
+  // Never under itself or under one of its own asides.
+  let root = parent;
+  for (let i = 0; i < 50 && root; i += 1) {
+    if (root.id === id) return { error: 'move_cycle' };
+    if (root.subject_type !== 'side' || !root.parent_convo_id) break;
+    root = getConvo(root.parent_convo_id);
+  }
+  if (!root) return { error: 'not_found' };
+  if (uptoMsgId && !db.prepare(`SELECT 1 FROM convo_messages WHERE id=? AND convo_id=?`).get(uptoMsgId, parentId)) {
+    return { error: 'bad_message' };
+  }
+  const was = convo.parent_convo_id || null;
+  const subjectId = sideSubjectId(parentId);
+  db.prepare(`UPDATE convos SET subject_type='side', subject_id=?, parent_convo_id=?, parent_upto_msg_id=? WHERE id=?`)
+    .run(subjectId, parentId, uptoMsgId || null, id);
+  broadcastAll('convos:updated', { convoId: id, subjectType: 'side', subjectId, movedFrom: was });
+  return { ok: true, convo: getConvo(id), rootId: root.id };
+}
+
 export function renameConvo(id, title) {
   if (!db) return { error: 'no_db' };
   const convo = getConvo(id);
@@ -2253,7 +2284,11 @@ function parentTranscriptFor(convo) {
   for (let step = 0; step < SIDE_ANCESTOR_LIMIT; step += 1) {
     const parent = getConvo(child.parent_convo_id);
     if (!parent) break;
-    out += parentTranscriptBlock(child, parent, threadMessages(parent.id),
+    // Hung at a moment (moveConvoInto): the parent only up to there.
+    let parentMsgs = threadMessages(parent.id);
+    const upto = child.parent_upto_msg_id ? parentMsgs.findIndex((m) => m.id === child.parent_upto_msg_id) : -1;
+    if (upto >= 0) parentMsgs = parentMsgs.slice(0, upto + 1);
+    out += parentTranscriptBlock(child, parent, parentMsgs,
       { heading: step === 0 ? null : 'AND THE CONVERSATION THAT ONE STEPPED OUT OF, FURTHER BACK' });
     if (parent.subject_type !== 'side' || !parent.parent_convo_id) break;
     child = parent;
