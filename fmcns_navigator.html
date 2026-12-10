@@ -4901,6 +4901,20 @@ ul > .se-chap, ol > .se-chap { list-style:none; margin-left:calc(12% - 1.5em); }
 .se-attach:hover:not(:disabled) { color:var(--c-ink); background:var(--c-hover-wash); }
 .se-attach:disabled { opacity:.35; cursor:default; }
 .se-attach .ic { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.5; }
+.se-kw { position:relative; flex:none; align-self:center; width:28px; height:28px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+  border:0; background:transparent; color:var(--c-ink-5); border-radius:var(--r-sm); cursor:pointer; }
+.se-kw:hover { color:var(--c-ink); background:var(--c-hover-wash); }
+.se-kw.is-on { color:var(--c-accent); }
+.se-kw .ic { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+.se-kw[data-n]:not([data-n=""])::after { content:attr(data-n); position:absolute; top:-2px; right:-3px; min-width:14px; height:14px; padding:0 3px; border-radius:7px;
+  background:var(--c-accent); color:var(--c-bg); font:600 9.5px/14px var(--font-ui); text-align:center; }
+.se-turn.is-kw .se-body li.se-kwli { cursor:pointer; border-radius:var(--r-sm); transition:background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.se-turn.is-kw .se-body li.se-kwli:hover { background:var(--c-hover-wash); }
+.se-turn.is-kw .se-body li.se-kwli.is-picked { color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 14%, transparent); }
+.se-turn.is-kw .se-body li.se-kwli.is-picked::marker { content:'\2713  '; color:var(--c-accent); }
+.se-turn.is-kw .se-body li.is-wild { font-style:italic; }
+.se-kwpicks { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; margin:0 0 5px; }
+.se-kwpicks span { padding:2px 8px; border-radius:var(--r-pill); font-size:var(--fs-xs); color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 12%, transparent); }
 .se-filebar { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
 .se-filebar:empty { display:none; }
 .se-attachment-summary { display:none !important; }
@@ -32244,6 +32258,10 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         if (Array.isArray(meta.attachments)) { out.attachments = meta.attachments; if (meta.body && !out.body) out.body = meta.body; }
         // A pasted link: the page the app read rides in `text` for the models; he sees his own words.
         if (meta.links && typeof meta.body === 'string' && !out.body) out.body = meta.body;
+        // Keyword mode: the ask and his picks ride in `text` for the model; he sees his words.
+        if (meta.keywords) out.keywords = true;
+        if (Array.isArray(meta.picks) && meta.picks.length) out.picks = meta.picks;
+        if ((meta.keywords || meta.picks) && typeof meta.body === 'string' && !out.body) out.body = meta.body;
         if (Array.isArray(meta.works) && meta.works.length) out.works = meta.works;
         // 2 since 2026-09-28: answers whose titles were written in a shape the old
         // reader passed over are read again, so their books get their covers.
@@ -32341,7 +32359,10 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
     var carriedAttachments = carried && carried.attachments && carried.attachments.length ? carried.attachments.slice() : null;
     if(carriedQuotes?.some(q=>q.reference))e.referenceFlight={body:typed,quotes:carriedQuotes};
     var attachmentMeta = carriedAttachments ? carriedAttachments.map(function(a){ return { name: a.name, mimeType: a.mimeType || '' }; }) : null;
+    var kwOn = !!e.kw, kwPicks = (e.kwPicks || []).slice();
+    e.kwPicks = [];
     e.msgs.push({ role: 'user', kind: 'chat', text: text,
+      keywords: kwOn || undefined, picks: kwPicks.length ? kwPicks : undefined,
       body: carriedQuotes ? typed : undefined,
       quotes: carriedQuotes || undefined,
       attachments: attachmentMeta || undefined,
@@ -32383,6 +32404,8 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
       body: JSON.stringify((function(){
         var payload = { text: text };
         if(carriedQuotes){ payload.quotes = carriedQuotes; payload.body = typed; }
+        if(kwOn) payload.keywords = true;
+        if(kwPicks.length) payload.picks = kwPicks;
         if(carriedAttachments){
           payload.attachments = attachmentMeta;
           payload.images = carriedAttachments.filter(function(a){ return a.kind === 'image' && a.dataUrl; })
@@ -33379,6 +33402,9 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         +     ((opts.type === 'open' || opts.type === 'side')
               ? '<button type="button" class="se-attach" title="Add an image, PDF or text file" aria-label="Add an image, PDF or text file"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#ic-upload"/></svg></button><input type="file" class="se-file-input" hidden multiple accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.md,.txt,.csv,.json,.js,.mjs,.cjs,.ts,.tsx,.jsx,.html,.css,.xml,.yaml,.yml,.log,.srt">'
               : '')
+        +     ((opts.type === 'open' || opts.type === 'side')
+              ? '<button type="button" class="se-kw" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h6M2.5 8h9M2.5 12h4.5M12.5 10.5l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z"/></svg></button>'
+              : '')
         +     '<textarea class="se-input" rows="1" placeholder="…"></textarea><span class="se-quill" aria-hidden="true"></span>'
         +     '<button type="button" class="se-fold" title="Shrink the box" aria-label="Shrink the box" aria-expanded="true"></button>'
         +     '<span class="se-spend" hidden></span>'
@@ -33705,6 +33731,14 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
     // Room's existing extracted-text attachment path; images ride with the next
     // message so the vision lane can actually see them. Nothing is sent merely
     // because it was picked.
+    // Keyword mode, per conversation (his ask, 2026-12-09): answers come as keyword
+    // phrases, and a click on any phrase marks it as a direction he leans toward.
+    var kwBtn = host.querySelector('.se-kw');
+    if(kwBtn) kwBtn.onclick = function(){
+      e.kw = !e.kw;
+      try { if(e.kw) localStorage.setItem('qne.kw.' + e.subjectId, '1'); else localStorage.removeItem('qne.kw.' + e.subjectId); } catch(_){}
+      repaint();
+    };
     var attachBtn = host.querySelector('.se-attach');
     var fileInput = host.querySelector('.se-file-input');
     var addFiles = function(files){
@@ -36472,6 +36506,26 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         } });
       };
     });
+    // Keyword answers: every phrase is a toggle. Picks wait on e until the next send.
+    log.querySelectorAll('.se-turn.is-kw .se-body li').forEach(function(li){
+      var phrase = li.textContent.replace(/^\s*\u2726\s*/, '').replace(/\s+/g, ' ').trim();
+      if(!phrase || phrase.length > 160) return;
+      li.classList.add('se-kwli');
+      if(/^\s*\u2726/.test(li.textContent)) li.classList.add('is-wild');
+      var on = (e.kwPicks || []).indexOf(phrase) >= 0;
+      li.classList.toggle('is-picked', on);
+      li.onclick = function(ev){
+        if(ev.target.closest('a, button')) return;
+        if(String(window.getSelection && window.getSelection()) ) return;   // selecting text, not picking
+        ev.stopPropagation();
+        e.kwPicks = e.kwPicks || [];
+        var at = e.kwPicks.indexOf(phrase);
+        if(at >= 0) e.kwPicks.splice(at, 1); else e.kwPicks.push(phrase);
+        li.classList.toggle('is-picked', at < 0);
+        var kb = host.querySelector('.se-kw');
+        if(kb){ var n = e.kwPicks.length; kb.setAttribute('data-n', n ? String(n) : ''); }
+      };
+    });
     log.querySelectorAll('[data-se-speak]').forEach(function(b){
       b.onclick = function(ev){
         ev.stopPropagation();
@@ -36868,6 +36922,15 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
     sendBtn.classList.toggle('is-stop', !!e.busy);
     var attachBtn = host.querySelector('.se-attach');
     if(attachBtn) attachBtn.disabled = !e.convoId || !!e.busy;
+    var kwBtnF = host.querySelector('.se-kw');
+    if(kwBtnF){
+      if(e.kw === undefined){ try { e.kw = localStorage.getItem('qne.kw.' + e.subjectId) === '1'; } catch(_){ e.kw = false; } }
+      var nPick = (e.kwPicks || []).length;
+      kwBtnF.classList.toggle('is-on', !!e.kw);
+      kwBtnF.setAttribute('aria-pressed', e.kw ? 'true' : 'false');
+      kwBtnF.title = (e.kw ? 'Keywords on — answers come as keyword phrases' : 'Keywords — answers as keyword phrases') + (nPick ? ' · ' + nPick + ' picked for the next message' : '');
+      kwBtnF.setAttribute('data-n', nPick ? String(nPick) : '');
+    }
 
     var cmds = host.querySelector('.se-cmds');
     cmds.innerHTML = '';
@@ -38263,9 +38326,15 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
       var inlineAnswerNow = (!you && e.clarify === 'interview' && idx === e.msgs.length - 1 && !e.busy)
         ? '<button type="button" class="se-cmd se-answer-now-inline" data-se-answer-now="1">Answer now</button>'
         : '';
-      var turnHtml = '<div class="se-turn' + (you ? ' you' : '') + (plan ? ' plan' : '') + '"' + (m.id ? ' data-msg-id="' + qEsc(m.id) + '"' : '') + (m.intent === 'implement' ? ' data-implement="1"' : '') + (idx === e.freshMsgIdx ? ' data-fresh="1"' : '') + '>'
+      // An answer to a keyword-mode question: its phrases can be picked.
+      var kwAns = false;
+      if(!you && !plan){ for(var kj = idx - 1; kj >= 0; kj--){ if(e.msgs[kj].role === 'user'){ kwAns = !!e.msgs[kj].keywords; break; } } }
+      var picksHtml = (you && m.picks && m.picks.length)
+        ? '<div class="se-kwpicks" title="The phrases you picked, sent with this message">' + m.picks.map(function(p){ return '<span>' + qEsc(p) + '</span>'; }).join('') + '</div>' : '';
+      var turnHtml = '<div class="se-turn' + (you ? ' you' : '') + (plan ? ' plan' : '') + (kwAns ? ' is-kw' : '') + '"' + (m.id ? ' data-msg-id="' + qEsc(m.id) + '"' : '') + (m.intent === 'implement' ? ' data-implement="1"' : '') + (idx === e.freshMsgIdx ? ' data-fresh="1"' : '') + '>'
            +  ((who || tagHtml || keepHtml) ? '<div class="se-who">' + who + tagHtml + keepHtml + '</div>' : '')
            +  foldHtml
+           +  picksHtml
            +  filesHtml
            +  (plan ? '<pre class="se-plan">' + renderedBody + '</pre>'
                     : '<div class="se-body' + (you ? '' : ' md') + '">' + renderedBody + '</div>')

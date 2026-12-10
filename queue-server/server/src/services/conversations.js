@@ -3708,7 +3708,7 @@ Respond with ONLY this JSON object and nothing else:
 // onToken, when supplied by the route, turns the ordinary text turn into a
 // streamed one. Slash commands stay non-streamed: they are structured actions
 // (plan, handoff, fold) whose value is the finished artefact, not the typing.
-export async function sendMessage(convoId, { text, userId = 'antoine', onToken = null, onStatus = null, override = undefined, overrideB = undefined, signal = null, quotes = null, body = null, images = null, attachments = null } = {}) {
+export async function sendMessage(convoId, { text, userId = 'antoine', onToken = null, onStatus = null, override = undefined, overrideB = undefined, signal = null, quotes = null, body = null, images = null, attachments = null, keywords = false, picks = null } = {}) {
   if (!db) return { error: 'no_db' };
   const convo = getConvo(convoId);
   if (!convo) return { error: 'not_found' };
@@ -3828,6 +3828,12 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
     sendText += linkBlock;
     if (signal?.aborted) return { error: 'cancelled' };
   }
+  // Keyword mode (his ask, 2026-12-09): the answer as a series of keyword phrases,
+  // his own wording. The phrases he ticked on the last such answer ride with this
+  // message only — a lean, never a fence — and one wildcard keeps the edge open.
+  const pickList = Array.isArray(picks) ? picks.map((p) => String(p || '').replace(/\s+/g, ' ').trim().slice(0, 140)).filter(Boolean).slice(0, 30) : [];
+  if (pickList.length) sendText += `\n\n[The phrases I picked from your last answer — directions I lean toward, not a fence: ${pickList.join(' · ')}]`;
+  if (keywords) sendText += `\n\n[Answer only in keyword phrases — a series of keyword phrases whose whole, taken together, reflects what you think. Not phrases that are synonymous: each one a different idea. One per line, as a list, nothing else. The last one starts with ✦ and deliberately steps outside the directions I lean toward.]`;
   const mid = randomUUID();
   // `text` keeps the carried passages folded in, so the model and every later
   // reader of the transcript see what the question was about. `meta` keeps the
@@ -3858,6 +3864,9 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
   else if (imageList.length || linkBlock) meta.body = shownText;
   if (linkBlock) meta.links = linksIn(trimmed);
   if (attachmentMeta.length) meta.attachments = attachmentMeta;
+  if (keywords) meta.keywords = true;
+  if (pickList.length) meta.picks = pickList;
+  if ((keywords || pickList.length) && typeof meta.body !== 'string') meta.body = shownText;
   const userMeta = Object.keys(meta).length ? JSON.stringify(meta) : null;
   db.prepare(`INSERT INTO convo_messages (id, convo_id, role, kind, text, meta) VALUES (?,?,?,?,?,?)`)
     .run(mid, convoId, 'user', 'chat', sendText, userMeta);
