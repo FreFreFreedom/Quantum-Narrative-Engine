@@ -11,6 +11,30 @@ overwritten on the next sync. To promote one into the vision proper, fold it
 into data-seed/docs/fractal_operational_core.md by hand; that is a judgment
 call, which is exactly why nothing does it automatically.
 
+## Childhood conditioning and conditional worth wire the nervous system to unconsciously seek out adult relational dynamics that replicate foundational trauma.
+
+When love and safety are conditional on perfection and status, a child constructs a False Self to survive. Because ordinary, healthy emotional attunement feels unfamiliar and unsafe to this nervous system, adults raised under this pressure compulsively select partners who recreate the original intensity, hierarchy, and lack of unconditional safety.
+
+## Intimate romantic relationships and family dynamics serve as the truest baseline for deducing the inner split and psychological nature of a person.
+
+When evaluating public figures beneath corporate branding or media narratives, examining how they bond, attach, and love—specifically through romantic partnerships and parental relationships—reveals their true internal architecture rather than cinematic framing or surface PR.
+
+## Awkwardness-based entertainment and public pranks rely on an energetic exchange driven by a subconscious need to project discomfort onto others for amusement.
+
+Performers like Nathan Fielder construct an aesthetic and energetic ecosystem around discomfort, using deadpan unreadability to make subjects feel stranded and annoyed. This dynamic taps into a subconscious need in the audience to project something onto vulnerable participants, similar to how prank culture extracts humor from making others uncomfortable.
+
+## Manipulative documentaries use selective editing, framing, and camera angles to execute character assassinations disguised as objective truth.
+
+Documentary creators deliberately select reactions, awkward moments, and out-of-context framing to strip subjects of human nuance and context, manufacturing a black-and-white narrative—such as psychopath versus normal audience—that robs them of their accomplishments and invites viewers to judge from a distance.
+
+## Thermal and textural contrast is the apex of plating architecture.
+
+Pairing hot elements like brownies with cold elements like ice cream creates an intentional sensory friction that elevates the dish beyond sweetness into structural contrast.
+
+## Frozen desserts operate as a colloidal emulsion governed by fat, sugar, and air.
+
+Ice cream is not merely frozen dairy but an unstable colloidal system of fat droplets, air cells, ice crystals, and unfrozen sugar syrup. Controlling these pillars constitutes the source code of frozen desserts.
+
 ## Dysfunctional LAT (Living Apart Together) and hyper-independent lifestyles function as emotional avoidance masked as modern autonomy.
 
 When individuals flee into physical distance, separation, or non-traditional relationship arrangements, it is frequently a trauma defense rather than healthy sovereignty. It operates as an escape hatch to avoid the hard work of deep vulnerability, internal boundary-setting, and real confrontation.
@@ -198,10 +222,6 @@ When a terrified, powerless child experiences deep terror and humiliation, the u
 ## Street gangs and motorcycle clubs operate as dark familial mirrors, offering coercive survival, hierarchy, and protection to children abandoned by broken civic containers.
 
 When the original protective container—family, community, or stable housing—collapses around a child, a vacuum opens. Gangs, sets, and militant units step in to provide an artificial family, uniform, and identity, functioning as structural equivalents to the military units that conscript child soldiers.
-
-## A parental ontology is the foundational, pre-conscious operating system installed by parents that defines threats, rules of relation, and reality itself before a child can evaluate it.
-
-Before a child can read or reason, reality is mediated entirely through the somatic and behavioral nervous systems of the parents, serving as a survival heuristic masquerading as baseline reality.
 
 ## Terrence Malick's The Tree of Life maps intimate family friction directly onto cosmic evolution.
 

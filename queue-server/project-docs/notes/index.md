@@ -52,6 +52,7 @@ Saved conversations, mirrored automatically for the coding agent.
 - Note: Side talk — side talk of Baking as Umbrella Term Over Pastry Explained — notes/side-talk-side-talk-of-baking-as-umbrella-term-over-pastry-explained.md
 - Note: Software's ontology: grammar as being — notes/software-s-ontology-grammar-as-being.md
 - Note: State Experiments in Constitutional Decision‑Making — notes/state-experiments-in-constitutional-decision-making.md
+- Note: Stationary Bike Ritual: Selecting a Survival Film — side talk of Discipline Strategies: Selecting Books for Operational Mastery — notes/stationary-bike-ritual-selecting-a-survival-film-side-talk-of-discipline-strateg.md
 - Note: Suits law firm loyalty betrayals — side talk of Comparative politics across structural scales — notes/suits-law-firm-loyalty-betrayals-side-talk-of-comparative-politics-across-struct.md
 - Note: Suits: Law as Adversarial Sport — notes/suits-law-as-adversarial-sport.md
 - Note: The Core of Fractal Resonance Navigation — notes/the-core-of-fractal-resonance-navigation.md
