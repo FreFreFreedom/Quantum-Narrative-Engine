@@ -4905,9 +4905,16 @@ ul > .se-chap, ol > .se-chap { list-style:none; margin-left:calc(12% - 1.5em); }
   border:0; background:transparent; color:var(--c-ink-5); border-radius:var(--r-sm); cursor:pointer; }
 .se-kw:hover { color:var(--c-ink); background:var(--c-hover-wash); }
 .se-kw.is-on { color:var(--c-accent); }
+/* On is unmistakable (his ask, 2026-12-09): a filled pill that names itself. Off is the bare icon. */
+.se-compose .se-kw.is-on { width:auto; padding:0 10px 0 8px; gap:5px; border-radius:var(--r-pill);
+  background:var(--c-accent); color:var(--c-bg); box-shadow:0 0 0 1px var(--c-accent); }
+.se-compose .se-kw.is-on:hover { background:color-mix(in srgb, var(--c-accent) 85%, var(--c-ink)); color:var(--c-bg); }
+.se-compose .se-kw.is-on::before { content:'Keywords'; order:2; font:600 11px/1 var(--font-ui); letter-spacing:.02em; }
+.se-compose .se-kw:not(.is-on) { opacity:.7; }
+.se-compose .se-kw:not(.is-on):hover { opacity:1; }
 .se-kw .ic { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
-.se-kw[data-n]:not([data-n=""])::after { content:attr(data-n); position:absolute; top:-2px; right:-3px; min-width:14px; height:14px; padding:0 3px; border-radius:7px;
-  background:var(--c-accent); color:var(--c-bg); font:600 9.5px/14px var(--font-ui); text-align:center; }
+.se-kw[data-n]:not([data-n=""])::after { content:attr(data-n); position:absolute; top:-4px; right:-4px; min-width:14px; height:14px; padding:0 3px; border-radius:7px;
+  background:var(--c-ink); color:var(--c-bg); font:600 9.5px/14px var(--font-ui); text-align:center; }
 .se-turn.is-kw .se-body li.se-kwli { cursor:pointer; border-radius:var(--r-sm); transition:background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .se-turn.is-kw .se-body li.se-kwli:hover { background:var(--c-hover-wash); }
 .se-turn.is-kw .se-body li.se-kwli.is-picked { color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 14%, transparent); }
