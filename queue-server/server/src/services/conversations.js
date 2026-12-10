@@ -3833,7 +3833,7 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
   // message only — a lean, never a fence — and one wildcard keeps the edge open.
   const pickList = Array.isArray(picks) ? picks.map((p) => String(p || '').replace(/\s+/g, ' ').trim().slice(0, 140)).filter(Boolean).slice(0, 30) : [];
   if (pickList.length) sendText += `\n\n[The phrases I picked from your last answer — directions I lean toward, not a fence: ${pickList.join(' · ')}]`;
-  if (keywords) sendText += `\n\n[Answer only in keyword phrases — a series of keyword phrases whose whole, taken together, reflects what you think. Not phrases that are synonymous: each one a different idea. One per line, as a list, nothing else. The last one starts with ✦ and deliberately steps outside the directions I lean toward.]`;
+  if (keywords) sendText += `\n\n[Answer only in keyword phrases — a series of keyword phrases whose whole, taken together, reflects what you think. Not phrases that are synonymous: each one a different idea. One per line, each line starting with "- ", nothing else. The last one starts with ✦ and deliberately steps outside the directions I lean toward.]`;
   const mid = randomUUID();
   // `text` keeps the carried passages folded in, so the model and every later
   // reader of the transcript see what the question was about. `meta` keeps the

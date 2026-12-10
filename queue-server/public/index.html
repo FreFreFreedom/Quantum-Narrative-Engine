@@ -38308,6 +38308,14 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         }).join('') + '</div>';
       }
       var shown = (you && (m.body || m.quotes)) ? (m.body || '') : m.text;
+      // An answer to a keyword-mode question: its phrases can be picked. Every
+      // line becomes a list item, whatever shape the model wrote it in.
+      var kwAns = false;
+      if(!you && !plan){ for(var kj = idx - 1; kj >= 0; kj--){ if(e.msgs[kj].role === 'user'){ kwAns = !!e.msgs[kj].keywords; break; } } }
+      if(kwAns) shown = String(shown || '').split('\n').map(function(l){
+        var t = l.trim();
+        return t && !/^([-*\u2022]|\d+[.)])\s/.test(t) && !/^#/.test(t) ? '- ' + t : l;
+      }).join('\n');
       var renderedBody = plan ? qEsc(m.text) : fmtBody(you ? shown : seProseFromList(shown), !you, m.id || null);
       if(!you && !plan) renderedBody = srcStripHtml(renderedBody);
       if(!you && !plan && m.works && m.works.length) renderedBody = seHangCovers(renderedBody, m.works, e.convoId);
@@ -38326,9 +38334,6 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
       var inlineAnswerNow = (!you && e.clarify === 'interview' && idx === e.msgs.length - 1 && !e.busy)
         ? '<button type="button" class="se-cmd se-answer-now-inline" data-se-answer-now="1">Answer now</button>'
         : '';
-      // An answer to a keyword-mode question: its phrases can be picked.
-      var kwAns = false;
-      if(!you && !plan){ for(var kj = idx - 1; kj >= 0; kj--){ if(e.msgs[kj].role === 'user'){ kwAns = !!e.msgs[kj].keywords; break; } } }
       var picksHtml = (you && m.picks && m.picks.length)
         ? '<div class="se-kwpicks" title="The phrases you picked, sent with this message">' + m.picks.map(function(p){ return '<span>' + qEsc(p) + '</span>'; }).join('') + '</div>' : '';
       var turnHtml = '<div class="se-turn' + (you ? ' you' : '') + (plan ? ' plan' : '') + (kwAns ? ' is-kw' : '') + '"' + (m.id ? ' data-msg-id="' + qEsc(m.id) + '"' : '') + (m.intent === 'implement' ? ' data-implement="1"' : '') + (idx === e.freshMsgIdx ? ' data-fresh="1"' : '') + '>'
