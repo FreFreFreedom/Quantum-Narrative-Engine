@@ -38,6 +38,7 @@ Saved conversations, mirrored automatically for the coding agent.
 - Note: Lower East Side abandonment phenomenon — side talk of Comparative politics across structural scales — notes/lower-east-side-abandonment-phenomenon-side-talk-of-comparative-politics-across-.md
 - Note: Macro Conspiracy Narratives Mirror Personal Powerlessness — side talk of Internal Split, Parts Work, and Apocalyptic Narratives — notes/macro-conspiracy-narratives-mirror-personal-powerlessness-side-talk-of-internal-.md
 - Note: Mapping Psychological Walls Across Cultures and Media — notes/mapping-psychological-walls-across-cultures-and-media.md
+- Note: Mira’s Exit: Unmasking the Performance of Perfection — side talk of Trauma‑Rooted Relational Archetype in Elizabeth Holmes’ Partnerships — notes/mira-s-exit-unmasking-the-performance-of-perfection-side-talk-of-trauma-rooted-r.md
 - Note: Ontological Warfare and Geopolitical Power Struggles — side talk of Palantir's Role in Modern Societal Infrastructure — notes/ontological-warfare-and-geopolitical-power-struggles-side-talk-of-palantir-s-rol.md
 - Note: Ontology Integration as Institutional Ego Work — notes/ontology-integration-as-institutional-ego-work.md
 - Note: Palantir's Role in Modern Societal Infrastructure — notes/palantir-s-role-in-modern-societal-infrastructure.md
