@@ -11,6 +11,10 @@ overwritten on the next sync. To promote one into the vision proper, fold it
 into data-seed/docs/fractal_operational_core.md by hand; that is a judgment
 call, which is exactly why nothing does it automatically.
 
+## Generative AI is severely disrupting intellectual property, and he leans toward decentralized attribution models as the way forward.
+
+His diagnosis is blunt — generative AI is 'fucking things up a lot' for intellectual property. When given directions to expand on, he picked decentralized attribution models, so his instinct is that the answer to frictionless synthetic imitation is not stronger central copyright enforcement but distributed provenance: tracking and rewarding authorship and remix lineage so value can still attach to creators. He frames the collapse of the old copyright order as the pressure and decentralized attribution as the release valve he wants to follow.
+
 ## Social media character analysis functions as a digital theater of the self where public personas act as survival mechanisms and externalized ego regulation.
 
 The evolution of character analysis across digital spaces reflects deep cultural psychology, serving as a modern coping architecture and performative vulnerability loop that regulates unhealed internal states through quantified validation.
