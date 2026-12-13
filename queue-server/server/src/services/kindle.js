@@ -86,7 +86,7 @@ const unesc = s => String(s).replace(/&amp;/g, '&').replace(/&quot;/g, '"').repl
 // Same look as his Kindle books (kbook.py): serif, justified, indented paragraphs
 // with none after a heading, quiet centred chapter titles, a title page.
 const CSS = `
-body { font-family: serif; margin: 0 4%; }
+body { font-family: serif; font-size: 1.25em; margin: 0 4%; }
 .tp { text-align: center; margin: 3em 0 2.4em; }
 .tp.own { page-break-after: always; }
 .tt { font-size: 1.8em; margin-bottom: .4em; }
@@ -257,7 +257,10 @@ export function restyleEpub(buf) {
   let title = '';
   for (const f of files) {
     if (/\.css$/i.test(f.name)) {
-      f.data = Buffer.from(f.data.toString('utf8').replace(/line-height\s*:[^;}]*;?/gi, '') + '\n/* QNE: Kindle owns line spacing */\na{color:inherit}\n');
+      // Fixed sizes (pt, px) would ignore the bigger base: turned into relative ones.
+      const css = f.data.toString('utf8').replace(/line-height\s*:[^;}]*;?/gi, '')
+        .replace(/font-size\s*:\s*(\d*\.?\d+)\s*(pt|px)/gi, (m, n, u) => 'font-size:' + (+(n / (u.toLowerCase() === 'pt' ? 12 : 16)).toFixed(3)) + 'em');
+      f.data = Buffer.from(css + '\n/* QNE: Kindle owns line spacing; a bigger base text */\nbody{font-size:1.25em}\na{color:inherit}\n');
     } else if (/\.(x?html?)$/i.test(f.name)) {
       f.data = Buffer.from(f.data.toString('utf8').replace(/(style="[^"]*?)line-height\s*:[^;"]*;?/gi, '$1'));
     } else if (/\.opf$/i.test(f.name) && !title) {
