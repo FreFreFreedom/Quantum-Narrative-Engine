@@ -4,8 +4,8 @@ Raw transcripts, mirrored automatically for coding agents after at least three u
 
 Curated /note saves live separately in notes/. A conversation can have both a note and a raw transcript; both are kept.
 
+- Trauma‑Rooted Relational Archetypes in Documentary and Film — conversations/trauma-rooted-relational-archetypes-in-documentary-and-film-3c816286.md
 - Intellectual Property Futures Amid Generative AI Disruption — conversations/intellectual-property-futures-amid-generative-ai-disruption-bcd72547.md
-- Trauma‑Rooted Relational Archetype in Elizabeth Holmes’ Partnerships — conversations/trauma-rooted-relational-archetype-in-elizabeth-holmes-partnerships-3c816286.md
 - Stand Mixer as a Modular Pastry Engine — conversations/stand-mixer-as-a-modular-pastry-engine-3efeeead.md
 - Iron Will Bibliotherapy: Mastering Discipline Through Extreme Endurance Literature — conversations/iron-will-bibliotherapy-mastering-discipline-through-extreme-endurance-literatur-565a6e84.md
 - High‑Adrenaline Film Picks for Intense Bike Sessions — conversations/high-adrenaline-film-picks-for-intense-bike-sessions-f431467c.md
