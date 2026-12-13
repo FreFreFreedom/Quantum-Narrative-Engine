@@ -1174,6 +1174,20 @@ export function listAllSideTalks() {
   return out.sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)));
 }
 
+// The thread list's search: Room threads and side talks whose title or words
+// contain the text. Side talks carry the Room thread they hang from.
+export function searchRoomConvos(q) {
+  const needle = String(q || '').trim().toLowerCase();
+  if (!db || needle.length < 2) return { threads: [], sides: [] };
+  const like = '%' + needle.replace(/[%_\\]/g, (c) => '\\' + c) + '%';
+  const hit = new Set(db.prepare(`SELECT DISTINCT m.convo_id id FROM convo_messages m JOIN convos c ON c.id=m.convo_id
+    WHERE c.deleted_at IS NULL AND c.subject_type IN ('open','side') AND m.kind='chat' AND lower(m.text) LIKE ? ESCAPE '\\'`).all(like).map((r) => r.id));
+  const all = listAllSideTalks();
+  const sides = all.filter((x) => hit.has(x.id) || String(x.title).toLowerCase().includes(needle));
+  const threads = db.prepare(`SELECT id FROM convos WHERE subject_type='open' AND deleted_at IS NULL`).all().map((r) => r.id).filter((id) => hit.has(id));
+  return { threads, sides };
+}
+
 export function listSideTalks(parentConvoId, { deep = false } = {}) {
   if (!db) return [];
   if (!deep) {

@@ -16936,13 +16936,19 @@ async function roomToggleStar(id) {
 
 // Side talks are found by the same search (his ask, 2026-12-12): fetched once
 // when a search starts, kept a minute.
-let roomAllSides = null, roomAllSidesAt = 0, roomAllSidesLoading = false;
-function ensureRoomAllSides() {
-  if (roomAllSidesLoading || (roomAllSides && Date.now() - roomAllSidesAt < 60000)) return;
-  roomAllSidesLoading = true;
-  api('/api/convos/sides/all').then((d) => { roomAllSides = d.sides || []; roomAllSidesAt = Date.now(); })
-    .catch(() => { roomAllSides = roomAllSides || []; })
-    .then(() => { roomAllSidesLoading = false; if (roomThreadQ.trim()) renderRoomThreads(); });
+// Also inside what was said, not only titles: asked of the server a beat after
+// typing stops, kept per search text.
+let roomSearchHits = null, roomSearchFor = '', roomSearchTimer = 0;
+function ensureRoomSearch(q) {
+  if (roomSearchFor === q) return;
+  clearTimeout(roomSearchTimer);
+  roomSearchTimer = setTimeout(() => {
+    api('/api/convos/search?q=' + encodeURIComponent(q)).then((d) => {
+      if (roomThreadQ.trim().toLowerCase() !== q) return;
+      roomSearchFor = q; roomSearchHits = { threads: d.threads || [], sides: d.sides || [] };
+      renderRoomThreads();
+    }).catch(() => {});
+  }, 300);
 }
 async function roomOpenSideFromSearch(rootId, sideId) {
   if (roomSel !== rootId) roomSelect(rootId);
@@ -16957,12 +16963,12 @@ function renderRoomThreads() {
   const host = document.getElementById('roomThreadList');
   if (!host) return;
   const q = roomThreadQ.trim().toLowerCase();
+  if (q) ensureRoomSearch(q);
+  const fresh = q && roomSearchFor === q && roomSearchHits;
   const shown = q
-    ? roomThreads.filter(t => String(t.title || 'Open conversation').toLowerCase().includes(q))
+    ? roomThreads.filter(t => String(t.title || 'Open conversation').toLowerCase().includes(q) || (fresh && fresh.threads.includes(t.id)))
     : roomThreads;
-  if (q) ensureRoomAllSides();
-  const sideHits = q && roomAllSides
-    ? roomAllSides.filter(s => String(s.title || '').toLowerCase().includes(q)) : [];
+  const sideHits = fresh ? fresh.sides : [];
   const sideRowHtml = (s) => `<a href="#room/${encodeURIComponent(s.root_id)}" class="room-row room-siderow" data-room-side-hit="${qEscAttr(s.id)}" data-room-side-root="${qEscAttr(s.root_id)}" title="${qEscAttr((s.title || 'Side talk') + ' — in ' + (s.root_title || 'a conversation'))}">`
     + `<span class="rt">${qEsc(String(s.title || 'Side talk').replace(/ — side talk of .*$/, ''))}<span class="room-sideof">${qEsc(s.root_title || '')}</span></span></a>`;
 
@@ -16981,7 +16987,7 @@ function renderRoomThreads() {
   if (q) {
     html = shown.map(rowHtml).join('')
       + (sideHits.length ? '<div class="room-grp">Side talks</div>' + sideHits.map(sideRowHtml).join('') : '');
-    if (!shown.length && !sideHits.length) html = '<div class="tv-empty">' + (roomAllSides ? 'Nothing by that name.' : '…') + '</div>';
+    if (!shown.length && !sideHits.length) html = '<div class="tv-empty">' + (fresh ? 'Nothing found.' : '…') + '</div>';
   } else {
     const starred = shown.filter(t => Number(t.starred));
     const rest = shown.filter(t => !Number(t.starred));
