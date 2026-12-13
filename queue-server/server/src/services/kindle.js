@@ -1,0 +1,227 @@
+// An article open in the browser, sent to his Kindle as an EPUB (2026-12-13).
+// The QNE extension pulls the article out of the page (Mozilla's Readability) and
+// posts it here already as XHTML; this file fetches its pictures, packs the EPUB
+// and mails it to his @kindle.com address from his own Gmail (an app password he
+// made himself). Settings live in app_kv under 'kindle'; the password never leaves
+// the server once saved.
+//
+// Format rule from his Kindle books: the CSS carries NO line-height anywhere —
+// Kindle owns line spacing, and a CSS line-height makes a page turn cut or repeat
+// a line. Indented paragraphs, no gaps between them, like a printed book.
+import zlib from 'node:zlib';
+import nodemailer from 'nodemailer';
+
+let db = null;
+const KEY = 'kindle';
+
+export function bindKindle(database) {
+  db = database;
+  db.exec(`CREATE TABLE IF NOT EXISTS app_kv (key TEXT PRIMARY KEY, value TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))`);
+}
+
+function readSettings() {
+  const row = db.prepare(`SELECT value FROM app_kv WHERE key=?`).get(KEY);
+  try { return row ? JSON.parse(row.value) : {}; } catch { return {}; }
+}
+
+export function kindleSettings() {
+  const s = readSettings();
+  return { to: s.to || '', from: s.from || '', hasPassword: !!s.pass };
+}
+
+export function saveKindleSettings({ to, from, pass } = {}) {
+  const s = readSettings();
+  if (typeof to === 'string') s.to = to.trim();
+  if (typeof from === 'string') s.from = from.trim();
+  if (typeof pass === 'string' && pass.trim()) s.pass = pass.replace(/\s+/g, '');
+  db.prepare(`INSERT INTO app_kv (key, value) VALUES (?, ?)
+    ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')`)
+    .run(KEY, JSON.stringify(s));
+  return kindleSettings();
+}
+
+// ---------------------------------------------------------------- zip (EPUB)
+const CRC = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(buf) { let c = 0xffffffff; for (const b of buf) c = CRC[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+
+// mimetype first and stored, as the EPUB rule demands; the rest deflated.
+function zip(files) {
+  const locals = [], centrals = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = Buffer.from(f.name, 'utf8');
+    const raw = Buffer.isBuffer(f.data) ? f.data : Buffer.from(f.data, 'utf8');
+    const store = f.name === 'mimetype' || /\.(jpe?g|png|gif)$/i.test(f.name);
+    const body = store ? raw : zlib.deflateRawSync(raw, { level: 9 });
+    const crc = crc32(raw), method = store ? 0 : 8;
+    const lh = Buffer.alloc(30);
+    lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(20, 4); lh.writeUInt16LE(0x0800, 6); lh.writeUInt16LE(method, 8);
+    lh.writeUInt32LE(0, 10); lh.writeUInt32LE(crc, 14); lh.writeUInt32LE(body.length, 18); lh.writeUInt32LE(raw.length, 22);
+    lh.writeUInt16LE(name.length, 26); lh.writeUInt16LE(0, 28);
+    locals.push(lh, name, body);
+    const ch = Buffer.alloc(46);
+    ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(20, 4); ch.writeUInt16LE(20, 6); ch.writeUInt16LE(0x0800, 8);
+    ch.writeUInt16LE(method, 10); ch.writeUInt32LE(0, 12); ch.writeUInt32LE(crc, 16); ch.writeUInt32LE(body.length, 20);
+    ch.writeUInt32LE(raw.length, 24); ch.writeUInt16LE(name.length, 28); ch.writeUInt32LE(offset, 42);
+    centrals.push(ch, name);
+    offset += 30 + name.length + body.length;
+  }
+  const cd = Buffer.concat(centrals);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...locals, cd, end]);
+}
+
+// ---------------------------------------------------------------- EPUB
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const unesc = s => String(s).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+const CSS = `
+body { margin: 0 4%; }
+h1.t { font-size: 1.6em; text-align: center; margin: 2.2em 0 .5em; }
+p.by { text-align: center; font-style: italic; margin: 0 0 .3em; text-indent: 0; }
+p.src { text-align: center; font-size: .8em; margin: 0 0 2.4em; text-indent: 0; }
+p { margin: 0; text-indent: 1.3em; text-align: justify; }
+h1, h2, h3, h4, h5, h6 { margin: 1.4em 0 .5em; text-align: left; }
+h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p, hr + p, blockquote p, li p, figcaption, td p { text-indent: 0; }
+blockquote { margin: 1em 1.5em; font-style: italic; }
+figure { margin: 1em 0; text-align: center; }
+img { max-width: 100%; height: auto; }
+figcaption { font-size: .85em; font-style: italic; }
+pre { white-space: pre-wrap; font-size: .85em; }
+ul, ol { margin: .6em 0 .6em 1.2em; }
+a { color: inherit; }
+`;
+
+const EXT = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/gif': 'gif' };
+
+async function fetchImage(src) {
+  if (!/^https?:\/\//i.test(src)) return null;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(src, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/131 Safari/537.36', Accept: 'image/jpeg,image/png,image/gif;q=0.9,*/*;q=0.5' } });
+    if (!r.ok) return null;
+    const type = (r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    const ext = EXT[type];
+    if (!ext) return null; // webp/avif/svg: older Kindles cannot show them
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > 3 * 1024 * 1024 || buf.length < 200) return null;
+    return { buf, ext, type: type === 'image/jpg' ? 'image/jpeg' : type };
+  } catch { return null; } finally { clearTimeout(timer); }
+}
+
+export async function buildEpub(a) {
+  const title = String(a.title || 'Article').trim().slice(0, 300);
+  const author = String(a.byline || a.site || '').trim().slice(0, 200);
+  const lang = /^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(a.lang || '') ? a.lang : 'en';
+  let body = String(a.xhtml || '');
+  if (!body.trim()) throw new Error('empty_article');
+  // The serializer's own xmlns on the outer div is harmless but redundant inside <body>.
+  body = body.replace(/^<div xmlns="http:\/\/www\.w3\.org\/1999\/xhtml"/, '<div');
+
+  // Pictures: fetched here, packed in; one that fails is dropped from the text.
+  const srcs = [...new Set([...body.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)].map(m => m[1]))].slice(0, 40);
+  const got = await Promise.all(srcs.map(s => fetchImage(unesc(s))));
+  const images = [], map = new Map();
+  srcs.forEach((s, i) => { if (got[i]) { const name = `images/i${i}.${got[i].ext}`; images.push({ name, ...got[i] }); map.set(s, name); } });
+  body = body.replace(/<img\b[^>]*>/g, tag => {
+    const m = tag.match(/\bsrc="([^"]+)"/);
+    if (!m || !map.has(m[1])) return '';
+    const alt = (tag.match(/\balt="([^"]*)"/) || [])[1] || '';
+    return `<img src="${map.get(m[1])}" alt="${alt}"/>`;
+  });
+
+  const id = 'urn:qne:' + crc32(Buffer.from(title + (a.url || ''))).toString(16) + '-' + Date.now().toString(36);
+  const date = (a.published && !isNaN(Date.parse(a.published))) ? new Date(a.published) : null;
+  const when = date ? date.toISOString().slice(0, 10) : '';
+  const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  const srcLine = [a.site, when].filter(Boolean).map(esc).join(' · ');
+
+  const chapter = `<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${lang}" xml:lang="${lang}">
+<head><meta charset="utf-8"/><title>${esc(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
+<body>
+<h1 class="t">${esc(title)}</h1>
+${author && author !== a.site ? `<p class="by">${esc(author)}</p>` : ''}
+${srcLine ? `<p class="src">${a.url ? `<a href="${esc(a.url)}">${srcLine}</a>` : srcLine}</p>` : ''}
+${body}
+</body></html>`;
+
+  const nav = `<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${lang}">
+<head><meta charset="utf-8"/><title>${esc(title)}</title></head>
+<body><nav epub:type="toc" id="toc"><ol><li><a href="article.xhtml">${esc(title)}</a></li></ol></nav></body></html>`;
+
+  const ncx = `<?xml version="1.0" encoding="utf-8"?>
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
+<head><meta name="dtb:uid" content="${id}"/></head>
+<docTitle><text>${esc(title)}</text></docTitle>
+<navMap><navPoint id="n1" playOrder="1"><navLabel><text>${esc(title)}</text></navLabel><content src="article.xhtml"/></navPoint></navMap>
+</ncx>`;
+
+  const opf = `<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="${lang}">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+<dc:identifier id="uid">${id}</dc:identifier>
+<dc:title>${esc(title)}</dc:title>
+<dc:language>${lang}</dc:language>
+${author ? `<dc:creator>${esc(author)}</dc:creator>` : ''}
+${a.site ? `<dc:publisher>${esc(a.site)}</dc:publisher>` : ''}
+${a.url ? `<dc:source>${esc(a.url)}</dc:source>` : ''}
+<meta property="dcterms:modified">${now}</meta>
+</metadata>
+<manifest>
+<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+<item id="css" href="style.css" media-type="text/css"/>
+<item id="art" href="article.xhtml" media-type="application/xhtml+xml"/>
+${images.map((im, i) => `<item id="img${i}" href="${im.name}" media-type="${im.type}"/>`).join('\n')}
+</manifest>
+<spine toc="ncx"><itemref idref="art"/></spine>
+</package>`;
+
+  const container = `<?xml version="1.0" encoding="utf-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+<rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles>
+</container>`;
+
+  const buf = zip([
+    { name: 'mimetype', data: 'application/epub+zip' },
+    { name: 'META-INF/container.xml', data: container },
+    { name: 'OEBPS/content.opf', data: opf },
+    { name: 'OEBPS/toc.ncx', data: ncx },
+    { name: 'OEBPS/nav.xhtml', data: nav },
+    { name: 'OEBPS/style.css', data: CSS },
+    { name: 'OEBPS/article.xhtml', data: chapter },
+    ...images.map(im => ({ name: 'OEBPS/' + im.name, data: im.buf })),
+  ]);
+  const filename = (title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) || 'Article') + '.epub';
+  return { buf, filename, title, images: images.length };
+}
+
+export async function sendArticleToKindle(article) {
+  const s = readSettings();
+  const epub = await buildEpub(article);
+  if (!s.to || !s.from || !s.pass) return { sent: false, need: 'setup', filename: epub.filename, epub: epub.buf.toString('base64') };
+  const mail = nodemailer.createTransport({ service: 'gmail', auth: { user: s.from, pass: s.pass } });
+  try {
+    await mail.sendMail({
+      from: s.from, to: s.to, subject: epub.title.slice(0, 120), text: article.url || epub.title,
+      attachments: [{ filename: epub.filename, content: epub.buf, contentType: 'application/epub+zip' }],
+    });
+  } catch (e) {
+    const msg = String(e?.message || e);
+    if (/535|Username and Password not accepted|Invalid login/i.test(msg)) throw new Error('Gmail refused the app password.');
+    throw new Error('The mail did not go: ' + msg.slice(0, 160));
+  }
+  return { sent: true, to: s.to, title: epub.title, images: epub.images, kb: Math.round(epub.buf.length / 1024) };
+}
