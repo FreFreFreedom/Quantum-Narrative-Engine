@@ -3450,6 +3450,9 @@ body.qp-open .notice-host { right:var(--qp-w, 420px); }
 .room-pickrow:hover { background:var(--c-surface-2); color:var(--c-ink); }
 .room-picklabel, .room-cardlabel { flex:none; font-size:var(--fs-2xs); text-transform:uppercase; letter-spacing:.06em; color:var(--c-ink-5); }
 .room-picktitle { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#wsRoom .room-row.room-siderow { height:auto; min-height:30px; padding:4px 6px; }
+#wsRoom .room-row.room-siderow .rt { display:flex; flex-direction:column; gap:1px; }
+.room-sideof { font-size:var(--fs-2xs); color:var(--c-ink-5); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .room-note { font-size:var(--fs-sm); color:var(--c-ink-4); margin-top:6px; }
 .room-note.err { color:var(--c-danger); }
 /* The Room's long-term memory (plan "room-shared-memory"): a flat list of facts,
@@ -16931,6 +16934,25 @@ async function roomToggleStar(id) {
   }
 }
 
+// Side talks are found by the same search (his ask, 2026-12-12): fetched once
+// when a search starts, kept a minute.
+let roomAllSides = null, roomAllSidesAt = 0, roomAllSidesLoading = false;
+function ensureRoomAllSides() {
+  if (roomAllSidesLoading || (roomAllSides && Date.now() - roomAllSidesAt < 60000)) return;
+  roomAllSidesLoading = true;
+  api('/api/convos/sides/all').then((d) => { roomAllSides = d.sides || []; roomAllSidesAt = Date.now(); })
+    .catch(() => { roomAllSides = roomAllSides || []; })
+    .then(() => { roomAllSidesLoading = false; if (roomThreadQ.trim()) renderRoomThreads(); });
+}
+async function roomOpenSideFromSearch(rootId, sideId) {
+  if (roomSel !== rootId) roomSelect(rootId);
+  for (let i = 0; i < 40 && !(roomSel === rootId && roomSides.some(s => s.id === sideId)); i++) {
+    await new Promise(r => setTimeout(r, 150));
+    if (i === 10 && roomSel === rootId) await loadRoomSides();
+  }
+  if (roomSides.some(s => s.id === sideId)) roomSideOpen(sideId);
+}
+
 function renderRoomThreads() {
   const host = document.getElementById('roomThreadList');
   if (!host) return;
@@ -16938,6 +16960,11 @@ function renderRoomThreads() {
   const shown = q
     ? roomThreads.filter(t => String(t.title || 'Open conversation').toLowerCase().includes(q))
     : roomThreads;
+  if (q) ensureRoomAllSides();
+  const sideHits = q && roomAllSides
+    ? roomAllSides.filter(s => String(s.title || '').toLowerCase().includes(q)) : [];
+  const sideRowHtml = (s) => `<a href="#room/${encodeURIComponent(s.root_id)}" class="room-row room-siderow" data-room-side-hit="${qEscAttr(s.id)}" data-room-side-root="${qEscAttr(s.root_id)}" title="${qEscAttr((s.title || 'Side talk') + ' — in ' + (s.root_title || 'a conversation'))}">`
+    + `<span class="rt">${qEsc(String(s.title || 'Side talk').replace(/ — side talk of .*$/, ''))}<span class="room-sideof">${qEsc(s.root_title || '')}</span></span></a>`;
 
   // One row: the name, a star when it carries one, and the ⋯. No lane and no turn
   // count — see the note on .room-row in the stylesheet.
@@ -16952,8 +16979,9 @@ function renderRoomThreads() {
   // question is "which one", not "when". One flat run of matches instead.
   let html;
   if (q) {
-    html = shown.length ? shown.map(rowHtml).join('')
-      : '<div class="tv-empty">Nothing by that name.</div>';
+    html = shown.map(rowHtml).join('')
+      + (sideHits.length ? '<div class="room-grp">Side talks</div>' + sideHits.map(sideRowHtml).join('') : '');
+    if (!shown.length && !sideHits.length) html = '<div class="tv-empty">' + (roomAllSides ? 'Nothing by that name.' : '…') + '</div>';
   } else {
     const starred = shown.filter(t => Number(t.starred));
     const rest = shown.filter(t => !Number(t.starred));
@@ -16987,6 +17015,9 @@ function renderRoomThreads() {
   });
   host.querySelectorAll('[data-room-more]').forEach(el => {
     el.onclick = (ev) => { ev.stopPropagation(); openRoomRowMenu(el, el.getAttribute('data-room-more')); };
+  });
+  host.querySelectorAll('[data-room-side-hit]').forEach(el => {
+    el.onclick = (ev) => { ev.preventDefault(); roomOpenSideFromSearch(el.getAttribute('data-room-side-root'), el.getAttribute('data-room-side-hit')); };
   });
   const note = document.getElementById('roomThreadsNote');
   if (note) { note.textContent = roomThreadsNote; note.className = 'room-note' + (roomThreadsNote ? ' err' : ''); }

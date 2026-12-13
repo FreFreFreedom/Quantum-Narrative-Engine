@@ -1157,6 +1157,23 @@ export function listOpenConvos(limit = 50) {
 // column. `deep` returns the whole descendant tree in one call, which is what the
 // Room's pane wants: it draws the open chain as ribs and must know the branches
 // hanging off every one of them without a request per level.
+// Every side talk, with the Room thread it ultimately hangs from — for the
+// thread list's search (his ask, 2026-12-12).
+export function listAllSideTalks() {
+  if (!db) return [];
+  const rows = db.prepare(`SELECT id, title, parent_convo_id, subject_type, updated_at FROM convos WHERE subject_type IN ('side','open') AND deleted_at IS NULL`).all();
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const out = [];
+  for (const r of rows) {
+    if (r.subject_type !== 'side') continue;
+    let p = byId.get(r.parent_convo_id), hops = 0;
+    while (p && p.subject_type === 'side' && hops++ < 20) p = byId.get(p.parent_convo_id);
+    if (!p || p.subject_type !== 'open') continue;
+    out.push({ id: r.id, title: r.title || '', root_id: p.id, root_title: p.title || '', updated_at: r.updated_at });
+  }
+  return out.sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)));
+}
+
 export function listSideTalks(parentConvoId, { deep = false } = {}) {
   if (!db) return [];
   if (!deep) {

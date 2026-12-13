@@ -137,6 +137,10 @@ export function conversationsRoutes() {
   router.get('/open', (req, res) => {
     res.json({ convos: convos.listOpenConvos(req.query.limit) });
   });
+  // Every side talk and the Room thread it belongs to, for the thread list's search.
+  router.get('/sides/all', (req, res) => {
+    res.json({ sides: convos.listAllSideTalks() });
+  });
 
   // GET /api/convos/plans — the plan backlog mirrored into the knowledge store,
   // as a light list ({id, title, status}) for the Room's attach picker. Titles
