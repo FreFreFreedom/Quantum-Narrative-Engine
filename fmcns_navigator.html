@@ -2634,8 +2634,16 @@ body.qp-open .app-shell { margin-right: var(--qp-w, 420px); }
   background:var(--c-kept-echo, var(--c-accent)); transition:width .3s cubic-bezier(.22,.61,.36,1); }
 #wsRoom .room-tabs button.active::after { width:28px; }
 #wsRoom #roomCards { container-type:inline-size; container-name:roomcards; }
-#wsRoom .room-tabs { flex-wrap:nowrap; overflow:hidden; gap:0 clamp(10px, 3.2cqw, 20px); }
-#wsRoom .room-tabs button { flex-shrink:1; min-width:0; letter-spacing:clamp(.1em, .5cqw, .2em); }
+#wsRoom .room-tabs { flex-wrap:nowrap; overflow:visible; gap:0 clamp(10px, 3.2cqw, 20px); }
+/* One line per tab, never two (his ask, 2026-12-12: "it's all piled up"): what does
+   not fit goes behind the ⋯ at the end of the row — see fitRoomTabs(). */
+#wsRoom .room-tabs button { flex-shrink:0; white-space:nowrap; letter-spacing:clamp(.1em, .5cqw, .2em); }
+#wsRoom .room-tabs .room-tabmore { padding:6px 2px 9px; letter-spacing:0; font-family:var(--font-ui); font-size:var(--fs-md); }
+#wsRoom .room-tabs .room-cards-close { margin-left:auto; }
+#wsRoom .room-secondary-tabs { min-width:150px; }
+#wsRoom .room-secondary-tabs button { width:100%; justify-content:flex-start; padding:7px 10px; border-radius:var(--r-sm); }
+#wsRoom .room-secondary-tabs button:hover { background:var(--c-hover-wash); }
+#wsRoom .room-secondary-tabs button::after { display:none; }
 @container roomcards (max-width: 470px) { #wsRoom .room-tabs .lib-tabword:has(+ .lib-tabdot), #wsRoom .room-tabs .lib-tabdot { display:none; } }
 @container roomcards (max-width: 380px) { #wsRoom .room-tabs .room-tabcount { display:none; } }
 #wsRoom .room-tabs .room-tabcount { font-family:var(--font-ui); letter-spacing:0; color:inherit; opacity:.6; margin-left:2px; }
@@ -6794,6 +6802,8 @@ button:active { transform: translateY(1px) scale(.99); }
           <button type="button" data-room-pane="ideas" role="tab">World look <span class="room-tabcount" id="roomIdeaCount"></span></button>
           <button type="button" data-room-pane="mind" role="tab">Mind <span class="room-tabcount" id="roomMindCount"></span></button>
           <button type="button" data-room-pane="extract" role="tab">Extraction <span class="room-tabcount" id="roomExtractCount"></span></button>
+          <button type="button" class="room-tabmore" data-room-more aria-haspopup="menu" aria-expanded="false" title="More" aria-label="More" hidden>&#8943;</button>
+          <div class="room-secondary-tabs" id="roomSecondaryTabs" role="menu" hidden></div>
           <button type="button" class="room-cards-pin" id="roomCardsPin" title="Keep the Library open" aria-label="Keep the Library open"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></button>
           <button type="button" class="room-cards-close" id="roomCardsClose" title="Close the Library" aria-label="Close the Library"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5L8.5 8 4 12.5M8.5 3.5L13 8l-4.5 4.5"/></svg></button>
         </div>
@@ -16460,6 +16470,24 @@ function initRoom() {
     let pane = 'attached';
     try { const saved = localStorage.getItem(ROOM_PANE_KEY); if (saved && ROOM_PANES[saved]) pane = ['papers', 'apps', 'analogies'].includes(saved) ? 'interests' : saved; } catch (e) {}
     const together = () => false;
+    // Tabs that do not fit the column's width move behind the ⋯, in order, and
+    // come back as soon as there is room again.
+    const tabBtns = Array.from(strip.querySelectorAll('[data-room-primary], [data-room-pane]'));
+    const fitRoomTabs = () => {
+      const more = strip.querySelector('[data-room-more]'), menu = strip.querySelector('#roomSecondaryTabs');
+      if (!more || !menu || !strip.offsetParent) return;
+      tabBtns.forEach((b) => strip.insertBefore(b, more));
+      more.hidden = false;
+      const close = strip.querySelector('#roomCardsClose');
+      const end = (close && close.offsetParent ? close.offsetLeft : strip.clientWidth) - more.offsetWidth - 12;
+      const all = tabBtns.filter((b) => !b.hidden);
+      const fitsAll = all.every((b) => b.offsetLeft + b.offsetWidth <= end + more.offsetWidth + 12);
+      if (fitsAll) { more.hidden = true; menu.hidden = true; return; }
+      let out = false;
+      all.forEach((b) => { if (out || b.offsetLeft + b.offsetWidth > end) { out = true; menu.appendChild(b); } });
+      more.classList.toggle('active', !!menu.querySelector('.active'));
+    };
+    new ResizeObserver(() => fitRoomTabs()).observe(strip);
     const apply = () => {
       const both = false;
       document.getElementById('roomCards').classList.toggle('side-layout', pane === 'side');
@@ -16486,13 +16514,14 @@ function initRoom() {
       });
       const moreBtn = strip.querySelector('[data-room-more]');
       if (moreBtn) {
-        const on = pane !== 'interests' && pane !== 'side';
+        const on = !!strip.querySelector('#roomSecondaryTabs .active');
         moreBtn.classList.toggle('active', on);
         moreBtn.setAttribute('aria-expanded', String(!strip.querySelector('#roomSecondaryTabs')?.hidden));
       }
       if (pane === 'interests' || both) renderInterestLibrary();
       if (pane === 'papers' || pane === 'apps') openRoomRecommendations(pane);
       if (pane === 'keywords' && window.seKwPaneRender) window.seKwPaneRender(true);
+      fitRoomTabs();
       if (typeof applyRoomFold === 'function') applyRoomFold();
     };
     strip.onclick = (ev) => {
