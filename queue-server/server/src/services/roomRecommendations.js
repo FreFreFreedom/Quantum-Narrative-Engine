@@ -404,6 +404,10 @@ export async function tick() {
         db.prepare('UPDATE recommendation_requests SET status=?,attempts=?,retry_at=?,note=? WHERE id=?')
           .run(attempts >= 3 ? 'paused' : 'waiting', attempts, Date.now() + 60000 * 2 ** attempts,
             e.message.startsWith('Waiting') ? 'Waiting for the recommendation helper.' : 'Could not finish. Try again.', request.id);
+        // An automatic request that gave up is replaced by the next automatic one, so
+        // only the newest is kept: they were piling up by the tens of thousands
+        // (47,584 by 2026-12-12) and filling the volume.
+        if (attempts >= 3 && !request.manual) db.prepare("DELETE FROM recommendation_requests WHERE collection_id=? AND manual=0 AND status='paused' AND id<>?").run(request.collection_id, request.id);
         console.warn('[recommendations] request deferred:', e.message);
       }
     }
