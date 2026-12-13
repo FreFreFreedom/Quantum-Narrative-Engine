@@ -16479,9 +16479,12 @@ function initRoom() {
       tabBtns.forEach((b) => strip.insertBefore(b, more));
       more.hidden = false;
       const close = strip.querySelector('#roomCardsClose');
-      const end = (close && close.offsetParent ? close.offsetLeft : strip.clientWidth) - more.offsetWidth - 12;
+      const gap = parseFloat(getComputedStyle(strip).columnGap) || 12;
+      const room = strip.clientWidth - (parseFloat(getComputedStyle(strip).paddingRight) || 0)
+        - (close && close.offsetParent ? close.offsetWidth + gap : 0);
+      const end = room - more.offsetWidth - gap;
       const all = tabBtns.filter((b) => !b.hidden);
-      const fitsAll = all.every((b) => b.offsetLeft + b.offsetWidth <= end + more.offsetWidth + 12);
+      const fitsAll = all.every((b) => b.offsetLeft + b.offsetWidth <= room);
       if (fitsAll) { more.hidden = true; menu.hidden = true; return; }
       let out = false;
       all.forEach((b) => { if (out || b.offsetLeft + b.offsetWidth > end) { out = true; menu.appendChild(b); } });
