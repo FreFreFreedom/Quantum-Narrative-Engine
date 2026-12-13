@@ -12,6 +12,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
 
 // Falls back to the Railway volume mount (auto-injected whenever a volume is attached)
 // before process.cwd(), so the DB lands on durable storage even if DB_PATH is never set —
@@ -25,9 +26,44 @@ import fs from 'node:fs';
 // in production; see queue-server/README.md.
 export const DB_PATH = process.env.DB_PATH || path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH || process.cwd(), 'data', 'queue.db');
 
+// One-time compaction, asked for by a marker file next to the database
+// (2026-12-12: 51,046 stale rows were deleted but SQLite keeps a file's size, and
+// the 500 MB volume read 98% full). Runs before anything else opens the file, so
+// nothing writes during the swap. The copy is built and checked on the
+// container's scratch disk first; the old file is only replaced once the copy
+// holds the same messages. A backup of the copy is kept on the Mac.
+function compactIfAsked() {
+  const marker = DB_PATH + '.compact-now';
+  if (!fs.existsSync(marker) || !fs.existsSync(DB_PATH)) return;
+  const tmp = path.join(os.tmpdir(), 'qne-compact-' + Date.now() + '.db');
+  try {
+    const old = new DatabaseSync(DB_PATH);
+    old.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+    const count = old.prepare('SELECT count(*) n FROM convo_messages').get().n;
+    old.exec(`VACUUM INTO '${tmp.replace(/'/g, "''")}'`);
+    old.close();
+    const fresh = new DatabaseSync(tmp, { readOnly: true });
+    const ok = fresh.prepare('PRAGMA quick_check').get().quick_check === 'ok'
+      && fresh.prepare('SELECT count(*) n FROM convo_messages').get().n === count;
+    fresh.close();
+    if (!ok) { console.error('[compact] copy failed its check — the database was left as it was'); return; }
+    const before = fs.statSync(DB_PATH).size;
+    for (const f of [DB_PATH + '-wal', DB_PATH + '-shm']) { try { fs.unlinkSync(f); } catch {} }
+    fs.unlinkSync(DB_PATH);
+    fs.copyFileSync(tmp, DB_PATH);
+    console.log(`[compact] database ${(before / 1e6).toFixed(0)} MB → ${(fs.statSync(DB_PATH).size / 1e6).toFixed(0)} MB`);
+  } catch (e) {
+    console.error('[compact] failed:', e?.message || e);
+  } finally {
+    try { fs.unlinkSync(marker); } catch {}
+    try { fs.unlinkSync(tmp); } catch {}
+  }
+}
+
 export function openDb() {
   const dir = path.dirname(DB_PATH);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  compactIfAsked();
   const db = new DatabaseSync(DB_PATH);
   db.exec('PRAGMA journal_mode = WAL');
   initSchema(db);
