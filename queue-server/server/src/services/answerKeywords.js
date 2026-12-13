@@ -36,16 +36,17 @@ export function wantsKeywords(convoId, text, meta) {
   return !metaOf(ask).keywords;
 }
 
-function promptFor(answer) {
-  return `Below is an answer from a conversation. Write it again as a series of keyword phrases whose whole, taken together, reflects what the answer thinks.
+function promptFor(answer, question) {
+  return `Below is a question and the answer it got. Answer the same question again, but only as a series of keyword phrases whose whole, taken together, captures what the answer means.
 
+- Capture, don't copy: name what the answer is really saying, in your own fresh words. Never lift its sentences or its phrasing; a phrase may use one of its words only when no other word is as exact.
 - Each phrase a different idea. Never two phrases that say the same thing in other words.
-- Phrases, not sentences: two to eight words each. Keep the answer's own strongest words and names.
-- Follow the answer's order. Between six and sixteen phrases; fewer for a short answer.
+- Phrases, not sentences: two to eight words each.
+- Between six and twelve phrases; fewer for a short answer. Most important first.
 - The last phrase starts with ✦ and names one direction the answer opens but does not take.
 - Write in the same language as the answer.
 - One phrase per line and nothing else: no title, no numbering, no bullets, no bold.
-
+${question ? `\nTHE QUESTION:\n${String(question).slice(0, 2000)}\n` : ''}
 THE ANSWER:
 ${String(answer || '').slice(0, 14000)}`;
 }
@@ -61,13 +62,15 @@ function store(convoId, messageId, kw) {
 
 export async function writeKeywords(convoId, messageId) {
   if (!db || running.has(messageId)) return { error: 'busy' };
-  const row = db.prepare(`SELECT text FROM convo_messages WHERE id=? AND convo_id=? AND role='assistant'`).get(messageId, convoId);
+  const row = db.prepare(`SELECT text, created_at FROM convo_messages WHERE id=? AND convo_id=? AND role='assistant'`).get(messageId, convoId);
   if (!row) return { error: 'not_found' };
+  const ask = db.prepare(`SELECT text, meta FROM convo_messages WHERE convo_id=? AND role='user' AND created_at<=? ORDER BY created_at DESC, rowid DESC LIMIT 1`).get(convoId, row.created_at);
+  const question = ask ? (typeof metaOf(ask).body === 'string' ? metaOf(ask).body : ask.text) : '';
   running.add(messageId);
   try {
     let out = null;
     if (!router.isExhausted('google-ai-studio', MODEL)) {
-      out = await generateTextDirect({ prompt: promptFor(row.text), provider: 'google-ai-studio', model: MODEL, maxTokens: 700, label: 'room:keywords', timeoutMs: 30_000 }).catch(() => null);
+      out = await generateTextDirect({ prompt: promptFor(row.text, question), provider: 'google-ai-studio', model: MODEL, maxTokens: 700, label: 'room:keywords', timeoutMs: 30_000 }).catch(() => null);
     }
     const kw = keywordLines(out?.text);
     store(convoId, messageId, kw.length >= 2 ? kw : false);

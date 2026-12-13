@@ -56,6 +56,7 @@ import { bindWorkNotes } from './workNotes.js';
 import { bindPersonNotes, namedPeople, PEOPLE_V } from './personNotes.js';
 import { answerPictures, bindAnswerPictures, PICTURES_V } from './answerPictures.js';
 import { bindAnswerKeywords, wantsKeywords, writeKeywords } from './answerKeywords.js';
+import { webBlockFor } from './webSearch.js';
 import { bindConvoImages, saveConvoImages, dropMessageImages } from './convoImages.js';
 import { linksIn, readLinksBlock, stripLinkPages } from './linkReader.js';
 
@@ -3833,6 +3834,15 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
     sendText += linkBlock;
     if (signal?.aborted) return { error: 'cancelled' };
   }
+  // The web, read before answering when the question needs facts newer than the
+  // models know (services/webSearch.js). Room conversations only.
+  let web = null;
+  if ((convo.subject_type === 'open' || convo.subject_type === 'side') && !linkBlock && !trimmed.startsWith('/')) {
+    if (onStatus) { try { onStatus('Checking the web…'); } catch {} }
+    try { web = await webBlockFor(trimmed); } catch (e) { console.error('[web] search failed:', e?.message || e); }
+    if (web) sendText += web.block;
+    if (signal?.aborted) return { error: 'cancelled' };
+  }
   // Keyword mode (his ask, 2026-12-09): the answer as a series of keyword phrases,
   // his own wording. The phrases he ticked on the last such answer ride with this
   // message only — a lean, never a fence — and one wildcard keeps the edge open.
@@ -3868,6 +3878,7 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
   if (quoteList.length) { meta.quotes = quoteList; meta.body = typed || ''; }
   else if (imageList.length || linkBlock) meta.body = shownText;
   if (linkBlock) meta.links = linksIn(trimmed);
+  if (web) { meta.web = { q: web.query, sources: web.sources }; if (typeof meta.body !== 'string') meta.body = shownText; }
   if (attachmentMeta.length) meta.attachments = attachmentMeta;
   if (keywords) meta.keywords = true;
   if (pickList.length) meta.picks = pickList;

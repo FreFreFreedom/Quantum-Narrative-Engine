@@ -32339,6 +32339,8 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         if (meta.keywords) out.keywords = true;
         if (Array.isArray(meta.picks) && meta.picks.length) out.picks = meta.picks;
         if ((meta.keywords || meta.picks) && typeof meta.body === 'string' && !out.body) out.body = meta.body;
+        // The web was read before answering: the results ride in `text`; he sees his words.
+        if (meta.web) { out.web = meta.web; if (typeof meta.body === 'string' && !out.body) out.body = meta.body; }
         if (Array.isArray(meta.works) && meta.works.length) out.works = meta.works;
         // 2 since 2026-09-28: answers whose titles were written in a shape the old
         // reader passed over are read again, so their books get their covers.
@@ -38551,6 +38553,7 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         : '';
       var picksHtml = (you && m.picks && m.picks.length)
         ? '<div class="se-kwpicks" title="The phrases you picked, sent with this message">' + m.picks.map(function(p){ return '<span>' + qEsc(p) + '</span>'; }).join('') + '</div>' : '';
+      if(you && m.web && m.web.q) picksHtml += '<div class="se-kwpicks se-webq" title="' + qEscAttr((m.web.sources || []).map(function(x){ return x.title; }).join('\n')) + '"><span>\u2315 ' + qEsc(m.web.q) + '</span></div>';
       var turnHtml = '<div class="se-turn' + (you ? ' you' : '') + (plan ? ' plan' : '') + (kwAns ? ' is-kw' : '') + '"' + (m.id ? ' data-msg-id="' + qEsc(m.id) + '"' : '') + (m.intent === 'implement' ? ' data-implement="1"' : '') + (idx === e.freshMsgIdx ? ' data-fresh="1"' : '') + '>'
            +  ((who || tagHtml || keepHtml) ? '<div class="se-who">' + who + tagHtml + keepHtml + '</div>' : '')
            +  foldHtml
