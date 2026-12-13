@@ -60,7 +60,6 @@
     "helmet": "^8.3.0",
     "jpeg-js": "^0.4.4",
     "jsonwebtoken": "^9.0.2",
-    "nodemailer": "^10.6.6",
     "opencode-ai": "^1.18.16",
     "ws": "^8.18.0"
   },

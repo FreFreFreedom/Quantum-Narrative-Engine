@@ -9,7 +9,6 @@
 // Kindle owns line spacing, and a CSS line-height makes a page turn cut or repeat
 // a line. Indented paragraphs, no gaps between them, like a printed book.
 import zlib from 'node:zlib';
-import nodemailer from 'nodemailer';
 
 let db = null;
 const KEY = 'kindle';
@@ -27,11 +26,13 @@ function readSettings() {
 
 export function kindleSettings() {
   const s = readSettings();
-  return { to: s.to || '', from: s.from || '', hasPassword: !!s.pass };
+  return { to: s.to || '', from: s.from || '', hasPassword: !!s.pass, relay: s.relay || '', hasSecret: !!s.secret };
 }
 
-export function saveKindleSettings({ to, from, pass } = {}) {
+export function saveKindleSettings({ to, from, pass, relay, secret } = {}) {
   const s = readSettings();
+  if (typeof relay === 'string') s.relay = relay.trim();
+  if (typeof secret === 'string' && secret.trim()) s.secret = secret.trim();
   if (typeof to === 'string') s.to = to.trim();
   if (typeof from === 'string') s.from = from.trim();
   if (typeof pass === 'string' && pass.trim()) s.pass = pass.replace(/\s+/g, '');
@@ -270,24 +271,33 @@ export function restyleEpub(buf) {
 // Logs in to Gmail and stops there: proves the app password without mailing.
 export async function checkKindle() {
   const s = readSettings();
-  if (!s.to || !s.from || !s.pass) return { ok: false, need: 'setup' };
-  try { await nodemailer.createTransport({ service: 'gmail', auth: { user: s.from, pass: s.pass } }).verify(); return { ok: true }; }
-  catch (e) { return { ok: false, error: /535|Invalid login|not accepted/i.test(String(e?.message)) ? 'Gmail refused the app password.' : String(e?.message || e).slice(0, 160) }; }
+  if (s.relay && s.secret) {
+    try {
+      const r = await fetch(s.relay, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ secret: s.secret, check: true }) });
+      const d = await r.json().catch(() => null);
+      return d && d.ok ? { ok: true, via: 'google' } : { ok: false, error: (d && d.error) || 'The Google script did not answer (' + r.status + ').' };
+    } catch (e) { return { ok: false, error: String(e?.message || e).slice(0, 160) }; }
+  }
+  return { ok: false, need: 'setup' };
 }
 
+// Railway's plan blocks mail ports, so the mail goes out through a small Google
+// Apps Script he deployed on his own account (kindle-relay.gs): HTTPS in, his
+// Gmail out, and the script only ever writes to his Kindle address.
 function mailer() {
   const s = readSettings();
-  if (!s.to || !s.from || !s.pass) return null;
-  const t = nodemailer.createTransport({ service: 'gmail', auth: { user: s.from, pass: s.pass } });
+  if (!s.relay || !s.secret) return null;
   return async (subject, text, attachment) => {
-    try { await t.sendMail({ from: s.from, to: s.to, subject: subject.slice(0, 120), text, attachments: [attachment] }); }
-    catch (e) {
-      const msg = String(e?.message || e);
-      if (/535|Username and Password not accepted|Invalid login/i.test(msg)) throw new Error('Gmail refused the app password.');
-      if (/552|size/i.test(msg)) throw new Error('Too big for Gmail (25 MB at most).');
-      throw new Error('The mail did not go: ' + msg.slice(0, 160));
-    }
-    return s.to;
+    let d = null;
+    try {
+      const r = await fetch(s.relay, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({
+        secret: s.secret, subject: subject.slice(0, 120), body: text || ' ',
+        filename: attachment.filename, mime: attachment.contentType, data: attachment.content.toString('base64') }) });
+      d = await r.json().catch(() => null);
+      if (!d) throw new Error('The Google script did not answer (' + r.status + ').');
+    } catch (e) { throw new Error('The mail did not go: ' + String(e?.message || e).slice(0, 160)); }
+    if (!d.ok) throw new Error('The mail did not go: ' + String(d.error || 'unknown').slice(0, 160));
+    return d.to || s.to || 'your Kindle';
   };
 }
 

@@ -6,9 +6,10 @@ export function kindleRoutes() {
   const router = Router();
   router.get('/settings', (_req, res) => res.json(kindleSettings()));
   router.put('/settings', (req, res) => {
-    const { to, from, pass } = req.body || {};
+    const { to, from, pass, relay, secret } = req.body || {};
+    if (relay && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(relay.trim())) return res.status(400).json({ error: 'That is not a Google script address (it ends in /exec).' });
     for (const v of [to, from]) if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())) return res.status(400).json({ error: 'That is not an email address.' });
-    res.json(saveKindleSettings({ to, from, pass }));
+    res.json(saveKindleSettings({ to, from, pass, relay, secret }));
   });
   router.post('/check', async (_req, res) => res.json(await checkKindle()));
   router.post('/send', async (req, res) => {
