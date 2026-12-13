@@ -82,20 +82,29 @@ function zip(files) {
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = s => String(s).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
+// Same look as his Kindle books (kbook.py): serif, justified, indented paragraphs
+// with none after a heading, quiet centred chapter titles, a title page.
 const CSS = `
-body { margin: 0 4%; }
-h1.t { font-size: 1.6em; text-align: center; margin: 2.2em 0 .5em; }
-p.by { text-align: center; font-style: italic; margin: 0 0 .3em; text-indent: 0; }
-p.src { text-align: center; font-size: .8em; margin: 0 0 2.4em; text-indent: 0; }
-p { margin: 0; text-indent: 1.3em; text-align: justify; }
-h1, h2, h3, h4, h5, h6 { margin: 1.4em 0 .5em; text-align: left; }
-h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p, hr + p, blockquote p, li p, figcaption, td p { text-indent: 0; }
+body { font-family: serif; margin: 0 4%; }
+.tp { text-align: center; margin: 3em 0 2.4em; }
+.tp.own { page-break-after: always; }
+.tt { font-size: 1.8em; margin-bottom: .4em; }
+.ta { letter-spacing: .2em; text-transform: uppercase; font-size: .85em; margin-bottom: .6em; }
+.ts { font-style: italic; font-size: .85em; }
+p { margin: 0; text-indent: 1.4em; text-align: justify; }
+h1, h2 { font-size: 1.45em; text-align: center; margin: 2.2em 0 1.4em; font-weight: normal; letter-spacing: .02em; }
+h1.ch, h2.ch { page-break-before: always; }
+h3, h4, h5, h6 { font-size: 1.1em; text-align: center; margin: 1.6em 0 .8em; font-weight: bold; }
+h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p, hr + p, figure + p, blockquote + p, ul + p, ol + p, .tp + p { text-indent: 0; margin-top: .6em; }
 blockquote { margin: 1em 1.5em; font-style: italic; }
-figure { margin: 1em 0; text-align: center; }
+blockquote p, li p, td p, figcaption { text-indent: 0; }
+figure { margin: 1.2em 0; text-align: center; page-break-inside: avoid; }
 img { max-width: 100%; height: auto; }
 figcaption { font-size: .85em; font-style: italic; }
 pre { white-space: pre-wrap; font-size: .85em; }
 ul, ol { margin: .6em 0 .6em 1.2em; }
+hr { border: 0; text-align: center; margin: 1.2em 0; }
+hr:after { content: "\\2042"; }
 a { color: inherit; }
 `;
 
@@ -117,21 +126,25 @@ async function fetchImage(src) {
   } catch { return null; } finally { clearTimeout(timer); }
 }
 
+// One article (a.xhtml) or a whole book (a.chapters = [{title, xhtml}], from a PDF).
 export async function buildEpub(a) {
   const title = String(a.title || 'Article').trim().slice(0, 300);
-  const author = String(a.byline || a.site || '').trim().slice(0, 200);
+  const author = String(a.byline || '').trim().slice(0, 200);
   const lang = /^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(a.lang || '') ? a.lang : 'en';
-  let body = String(a.xhtml || '');
-  if (!body.trim()) throw new Error('empty_article');
-  // The serializer's own xmlns on the outer div is harmless but redundant inside <body>.
-  body = body.replace(/^<div xmlns="http:\/\/www\.w3\.org\/1999\/xhtml"/, '<div');
+  const strip = x => String(x || '').replace(/^<div xmlns="http:\/\/www\.w3\.org\/1999\/xhtml"/, '<div');
+  let chapters = Array.isArray(a.chapters) && a.chapters.length
+    ? a.chapters.map(c => ({ title: String(c.title || '').slice(0, 200), xhtml: strip(c.xhtml) })).filter(c => c.xhtml.trim())
+    : [{ title, xhtml: strip(a.xhtml) }];
+  if (!chapters.length || !chapters.some(c => c.xhtml.replace(/<[^>]+>/g, '').trim())) throw new Error('empty_article');
+  const book = chapters.length > 1;
 
   // Pictures: fetched here, packed in; one that fails is dropped from the text.
-  const srcs = [...new Set([...body.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)].map(m => m[1]))].slice(0, 40);
+  const all = chapters.map(c => c.xhtml).join('');
+  const srcs = [...new Set([...all.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)].map(m => m[1]))].slice(0, 60);
   const got = await Promise.all(srcs.map(s => fetchImage(unesc(s))));
   const images = [], map = new Map();
   srcs.forEach((s, i) => { if (got[i]) { const name = `images/i${i}.${got[i].ext}`; images.push({ name, ...got[i] }); map.set(s, name); } });
-  body = body.replace(/<img\b[^>]*>/g, tag => {
+  for (const c of chapters) c.xhtml = c.xhtml.replace(/<img\b[^>]*>/g, tag => {
     const m = tag.match(/\bsrc="([^"]+)"/);
     if (!m || !map.has(m[1])) return '';
     const alt = (tag.match(/\balt="([^"]*)"/) || [])[1] || '';
@@ -143,29 +156,34 @@ export async function buildEpub(a) {
   const when = date ? date.toISOString().slice(0, 10) : '';
   const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   const srcLine = [a.site, when].filter(Boolean).map(esc).join(' · ');
-
-  const chapter = `<?xml version="1.0" encoding="utf-8"?>
+  const titlePage = `<div class="tp${book ? ' own' : ''}"><div class="tt">${esc(title)}</div>`
+    + (author && author !== a.site ? `<div class="ta">${esc(author)}</div>` : '')
+    + (srcLine ? `<div class="ts">${a.url && /^https?:/.test(a.url) ? `<a href="${esc(a.url)}">${srcLine}</a>` : srcLine}</div>` : '')
+    + `</div>`;
+  const page = (t, inner) => `<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${lang}" xml:lang="${lang}">
-<head><meta charset="utf-8"/><title>${esc(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
+<head><meta charset="utf-8"/><title>${esc(t)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
 <body>
-<h1 class="t">${esc(title)}</h1>
-${author && author !== a.site ? `<p class="by">${esc(author)}</p>` : ''}
-${srcLine ? `<p class="src">${a.url ? `<a href="${esc(a.url)}">${srcLine}</a>` : srcLine}</p>` : ''}
-${body}
+${inner}
 </body></html>`;
+  const files = chapters.map((c, i) => ({
+    href: `c${i}.xhtml`, title: c.title || (book ? `Part ${i + 1}` : title),
+    data: page(c.title || title, (i === 0 ? titlePage : '') + (book && c.title ? `<h2${i ? ' class="ch"' : ''}>${esc(c.title)}</h2>` : '') + c.xhtml),
+  }));
+  const navList = book ? files.filter((f, i) => chapters[i].title) : files.slice(0, 1);
 
   const nav = `<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${lang}">
 <head><meta charset="utf-8"/><title>${esc(title)}</title></head>
-<body><nav epub:type="toc" id="toc"><ol><li><a href="article.xhtml">${esc(title)}</a></li></ol></nav></body></html>`;
+<body><nav epub:type="toc" id="toc"><ol>${navList.map(f => `<li><a href="${f.href}">${esc(f.title)}</a></li>`).join('')}</ol></nav></body></html>`;
 
   const ncx = `<?xml version="1.0" encoding="utf-8"?>
 <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
 <head><meta name="dtb:uid" content="${id}"/></head>
 <docTitle><text>${esc(title)}</text></docTitle>
-<navMap><navPoint id="n1" playOrder="1"><navLabel><text>${esc(title)}</text></navLabel><content src="article.xhtml"/></navPoint></navMap>
+<navMap>${navList.map((f, i) => `<navPoint id="n${i + 1}" playOrder="${i + 1}"><navLabel><text>${esc(f.title)}</text></navLabel><content src="${f.href}"/></navPoint>`).join('\n')}</navMap>
 </ncx>`;
 
   const opf = `<?xml version="1.0" encoding="utf-8"?>
@@ -176,52 +194,127 @@ ${body}
 <dc:language>${lang}</dc:language>
 ${author ? `<dc:creator>${esc(author)}</dc:creator>` : ''}
 ${a.site ? `<dc:publisher>${esc(a.site)}</dc:publisher>` : ''}
-${a.url ? `<dc:source>${esc(a.url)}</dc:source>` : ''}
+${a.url && /^https?:/.test(a.url) ? `<dc:source>${esc(a.url)}</dc:source>` : ''}
 <meta property="dcterms:modified">${now}</meta>
 </metadata>
 <manifest>
 <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
 <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
 <item id="css" href="style.css" media-type="text/css"/>
-<item id="art" href="article.xhtml" media-type="application/xhtml+xml"/>
+${files.map((f, i) => `<item id="c${i}" href="${f.href}" media-type="application/xhtml+xml"/>`).join('\n')}
 ${images.map((im, i) => `<item id="img${i}" href="${im.name}" media-type="${im.type}"/>`).join('\n')}
 </manifest>
-<spine toc="ncx"><itemref idref="art"/></spine>
+<spine toc="ncx">${files.map((f, i) => `<itemref idref="c${i}"/>`).join('')}</spine>
 </package>`;
-
-  const container = `<?xml version="1.0" encoding="utf-8"?>
-<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
-<rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles>
-</container>`;
 
   const buf = zip([
     { name: 'mimetype', data: 'application/epub+zip' },
-    { name: 'META-INF/container.xml', data: container },
+    { name: 'META-INF/container.xml', data: CONTAINER },
     { name: 'OEBPS/content.opf', data: opf },
     { name: 'OEBPS/toc.ncx', data: ncx },
     { name: 'OEBPS/nav.xhtml', data: nav },
     { name: 'OEBPS/style.css', data: CSS },
-    { name: 'OEBPS/article.xhtml', data: chapter },
+    ...files.map(f => ({ name: 'OEBPS/' + f.href, data: f.data })),
     ...images.map(im => ({ name: 'OEBPS/' + im.name, data: im.buf })),
   ]);
-  const filename = (title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) || 'Article') + '.epub';
-  return { buf, filename, title, images: images.length };
+  return { buf, filename: fileName(title, 'epub'), title, images: images.length };
+}
+
+const CONTAINER = `<?xml version="1.0" encoding="utf-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+<rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles>
+</container>`;
+
+const fileName = (title, ext) => (String(title).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) || 'Article') + '.' + ext;
+
+// ---------------------------------------------------------------- unzip
+function unzip(buf) {
+  let e = buf.length - 22;
+  while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('That file is not a real EPUB.');
+  const count = buf.readUInt16LE(e + 10);
+  let p = buf.readUInt32LE(e + 16);
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error('That EPUB is damaged.');
+    const method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20);
+    const nlen = buf.readUInt16LE(p + 28), xlen = buf.readUInt16LE(p + 30), clen = buf.readUInt16LE(p + 32);
+    const lo = buf.readUInt32LE(p + 42);
+    const name = buf.toString('utf8', p + 46, p + 46 + nlen);
+    const start = lo + 30 + buf.readUInt16LE(lo + 26) + buf.readUInt16LE(lo + 28);
+    const raw = buf.subarray(start, start + csize);
+    if (!name.endsWith('/')) out.push({ name, data: method === 8 ? zlib.inflateRawSync(raw) : Buffer.from(raw) });
+    p += 46 + nlen + xlen + clen;
+  }
+  return out;
+}
+
+// An EPUB he already has: the publisher's words and look stay, only the line
+// spacing goes (his page-turn rule), and links stop being blue.
+export function restyleEpub(buf) {
+  const files = unzip(buf).filter(f => f.name !== 'mimetype');
+  let title = '';
+  for (const f of files) {
+    if (/\.css$/i.test(f.name)) {
+      f.data = Buffer.from(f.data.toString('utf8').replace(/line-height\s*:[^;}]*;?/gi, '') + '\n/* QNE: Kindle owns line spacing */\na{color:inherit}\n');
+    } else if (/\.(x?html?)$/i.test(f.name)) {
+      f.data = Buffer.from(f.data.toString('utf8').replace(/(style="[^"]*?)line-height\s*:[^;"]*;?/gi, '$1'));
+    } else if (/\.opf$/i.test(f.name) && !title) {
+      const m = f.data.toString('utf8').match(/<dc:title[^>]*>([^<]+)</);
+      if (m) title = unesc(m[1]).trim();
+    }
+  }
+  return { buf: zip([{ name: 'mimetype', data: 'application/epub+zip' }, ...files]), title };
+}
+
+// Logs in to Gmail and stops there: proves the app password without mailing.
+export async function checkKindle() {
+  const s = readSettings();
+  if (!s.to || !s.from || !s.pass) return { ok: false, need: 'setup' };
+  try { await nodemailer.createTransport({ service: 'gmail', auth: { user: s.from, pass: s.pass } }).verify(); return { ok: true }; }
+  catch (e) { return { ok: false, error: /535|Invalid login|not accepted/i.test(String(e?.message)) ? 'Gmail refused the app password.' : String(e?.message || e).slice(0, 160) }; }
+}
+
+function mailer() {
+  const s = readSettings();
+  if (!s.to || !s.from || !s.pass) return null;
+  const t = nodemailer.createTransport({ service: 'gmail', auth: { user: s.from, pass: s.pass } });
+  return async (subject, text, attachment) => {
+    try { await t.sendMail({ from: s.from, to: s.to, subject: subject.slice(0, 120), text, attachments: [attachment] }); }
+    catch (e) {
+      const msg = String(e?.message || e);
+      if (/535|Username and Password not accepted|Invalid login/i.test(msg)) throw new Error('Gmail refused the app password.');
+      if (/552|size/i.test(msg)) throw new Error('Too big for Gmail (25 MB at most).');
+      throw new Error('The mail did not go: ' + msg.slice(0, 160));
+    }
+    return s.to;
+  };
+}
+
+// A file from his disk or the web: an EPUB is restyled, a PDF with no text (a
+// scan) goes as it is — Kindle shows it page by page.
+export async function sendFileToKindle(buf, kind, name) {
+  const send = mailer();
+  if (kind === 'epub') {
+    const r = restyleEpub(buf);
+    const title = r.title || String(name || 'Book').replace(/\.epub$/i, '');
+    if (!send) return { sent: false, need: 'setup' };
+    const to = await send(title, title, { filename: fileName(title, 'epub'), content: r.buf, contentType: 'application/epub+zip' });
+    return { sent: true, to, title, kb: Math.round(r.buf.length / 1024) };
+  }
+  if (kind === 'pdf') {
+    const title = String(name || 'Document').replace(/\.pdf$/i, '');
+    if (!send) return { sent: false, need: 'setup' };
+    const to = await send(title, title, { filename: fileName(title, 'pdf'), content: buf, contentType: 'application/pdf' });
+    return { sent: true, to, title, kb: Math.round(buf.length / 1024) };
+  }
+  throw new Error('Only EPUB and PDF files.');
 }
 
 export async function sendArticleToKindle(article) {
-  const s = readSettings();
   const epub = await buildEpub(article);
-  if (!s.to || !s.from || !s.pass) return { sent: false, need: 'setup', filename: epub.filename, epub: epub.buf.toString('base64') };
-  const mail = nodemailer.createTransport({ service: 'gmail', auth: { user: s.from, pass: s.pass } });
-  try {
-    await mail.sendMail({
-      from: s.from, to: s.to, subject: epub.title.slice(0, 120), text: article.url || epub.title,
-      attachments: [{ filename: epub.filename, content: epub.buf, contentType: 'application/epub+zip' }],
-    });
-  } catch (e) {
-    const msg = String(e?.message || e);
-    if (/535|Username and Password not accepted|Invalid login/i.test(msg)) throw new Error('Gmail refused the app password.');
-    throw new Error('The mail did not go: ' + msg.slice(0, 160));
-  }
-  return { sent: true, to: s.to, title: epub.title, images: epub.images, kb: Math.round(epub.buf.length / 1024) };
+  const send = mailer();
+  if (!send) return { sent: false, need: 'setup', filename: epub.filename };
+  const to = await send(epub.title, article.url || epub.title, { filename: epub.filename, content: epub.buf, contentType: 'application/epub+zip' });
+  return { sent: true, to, title: epub.title, images: epub.images, kb: Math.round(epub.buf.length / 1024) };
 }
