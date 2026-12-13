@@ -1,0 +1,90 @@
+// Every Room answer, again as keyword phrases (his ask, 2026-12-12): the same
+// shape as keyword mode, but written beside the full answer instead of in place
+// of it, for the Keywords tab in the Room's right column. One Gemini Flash Lite
+// call per answer (his pick; ~500 free a day), fired after the answer is saved so
+// it never slows the answer down. New answers only — nothing reads old ones.
+// Any failure is simply `kw: false` on the message; the tab offers to try again.
+
+import { generateTextDirect } from './ai/text.js';
+import * as router from './ai/router.js';
+
+let db = null;
+export function bindAnswerKeywords(database) { db = database; }
+
+const MODEL = 'gemini-flash-lite-latest';
+const ROOM = new Set(['open', 'side']);
+const running = new Set();
+
+const metaOf = (row) => { try { return row?.meta ? JSON.parse(row.meta) || {} : {}; } catch { return {}; } };
+
+// One phrase per line, whatever shape the model wrote them in.
+export function keywordLines(text) {
+  return String(text || '').split('\n')
+    .map((l) => l.replace(/^\s*([-*•]|\d+[.)])\s+/, '').replace(/^#+\s*/, '').replace(/\*\*?|__/g, '').trim())
+    .filter((l) => l && l.length <= 160)
+    .slice(0, 24);
+}
+
+// Is this a Room answer worth a keyword version? Not a failure, not a scrap, and
+// not an answer that is already in keyword phrases (keyword mode was on).
+export function wantsKeywords(convoId, text, meta) {
+  if (!db || meta?.failed) return false;
+  if (String(text || '').trim().length < 160) return false;
+  const convo = db.prepare(`SELECT subject_type FROM convos WHERE id=?`).get(convoId);
+  if (!convo || !ROOM.has(convo.subject_type)) return false;
+  const ask = db.prepare(`SELECT meta FROM convo_messages WHERE convo_id=? AND role='user' ORDER BY created_at DESC, rowid DESC LIMIT 1`).get(convoId);
+  return !metaOf(ask).keywords;
+}
+
+function promptFor(answer) {
+  return `Below is an answer from a conversation. Write it again as a series of keyword phrases whose whole, taken together, reflects what the answer thinks.
+
+- Each phrase a different idea. Never two phrases that say the same thing in other words.
+- Phrases, not sentences: two to eight words each. Keep the answer's own strongest words and names.
+- Follow the answer's order. Between six and sixteen phrases; fewer for a short answer.
+- The last phrase starts with ✦ and names one direction the answer opens but does not take.
+- Write in the same language as the answer.
+- One phrase per line and nothing else: no title, no numbering, no bullets, no bold.
+
+THE ANSWER:
+${String(answer || '').slice(0, 14000)}`;
+}
+
+function store(convoId, messageId, kw) {
+  const row = db.prepare(`SELECT meta FROM convo_messages WHERE id=? AND convo_id=?`).get(messageId, convoId);
+  if (!row) return;
+  const meta = metaOf(row);
+  delete meta.kwWanted;
+  meta.kw = kw;
+  db.prepare(`UPDATE convo_messages SET meta=? WHERE id=?`).run(JSON.stringify(meta), messageId);
+}
+
+export async function writeKeywords(convoId, messageId) {
+  if (!db || running.has(messageId)) return { error: 'busy' };
+  const row = db.prepare(`SELECT text FROM convo_messages WHERE id=? AND convo_id=? AND role='assistant'`).get(messageId, convoId);
+  if (!row) return { error: 'not_found' };
+  running.add(messageId);
+  try {
+    let out = null;
+    if (!router.isExhausted('google-ai-studio', MODEL)) {
+      out = await generateTextDirect({ prompt: promptFor(row.text), provider: 'google-ai-studio', model: MODEL, maxTokens: 700, label: 'room:keywords', timeoutMs: 30_000 }).catch(() => null);
+    }
+    const kw = keywordLines(out?.text);
+    store(convoId, messageId, kw.length >= 2 ? kw : false);
+    return kw.length >= 2 ? { ok: true, kw } : { error: 'no_keywords' };
+  } finally {
+    running.delete(messageId);
+  }
+}
+
+// What the Keywords tab polls while an answer's phrases are on their way.
+export function keywordsOf(convoId) {
+  if (!db) return {};
+  const out = {};
+  for (const r of db.prepare(`SELECT id, meta FROM convo_messages WHERE convo_id=? AND role='assistant' AND meta LIKE '%"kw%'`).all(convoId)) {
+    const m = metaOf(r);
+    if (m.kw !== undefined) out[r.id] = m.kw;
+    else if (m.kwWanted) out[r.id] = null;
+  }
+  return out;
+}

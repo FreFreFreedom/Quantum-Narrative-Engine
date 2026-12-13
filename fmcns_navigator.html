@@ -4920,6 +4920,25 @@ ul > .se-chap, ol > .se-chap { list-style:none; margin-left:calc(12% - 1.5em); }
 .se-turn.is-kw .se-body li.se-kwli.is-picked { color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 14%, transparent); }
 .se-turn.is-kw .se-body li.se-kwli.is-picked::marker { content:'\2713  '; color:var(--c-accent); }
 .se-turn.is-kw .se-body li.is-wild { font-style:italic; }
+/* Keywords tab (his ask, 2026-12-12): every Room answer again as keyword phrases. */
+.rkw-block { position:relative; padding:8px 0 10px 22px; border-top:1px solid var(--c-border); transition:opacity var(--t-fast) var(--ease); }
+.rkw-block:first-child { border-top:0; padding-top:2px; }
+.rkw-host.has-here .rkw-block:not(.is-here) { opacity:.55; }
+.rkw-host.has-here .rkw-block:not(.is-here):hover { opacity:1; }
+.rkw-jump { position:absolute; left:0; top:9px; border:0; background:none; padding:0; width:16px; text-align:left; cursor:pointer;
+  font:600 10px/1.4 var(--font-ui); color:var(--c-ink-5); }
+.rkw-block:first-child .rkw-jump { top:3px; }
+.rkw-jump:hover, .rkw-block.is-here .rkw-jump { color:var(--c-accent); }
+.rkw-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px; }
+.rkw-ph { padding:2px 6px; margin-left:-6px; border-radius:var(--r-sm); cursor:pointer; font-size:var(--fs-sm); line-height:1.4; color:var(--c-ink-2);
+  transition:background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.rkw-ph:hover { background:var(--c-hover-wash); }
+.rkw-ph.is-wild { font-style:italic; }
+.rkw-ph.is-picked { color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 14%, transparent); }
+.rkw-ph.is-picked::before { content:'\2713\00a0'; }
+.rkw-wait { color:var(--c-ink-5); font-size:var(--fs-sm); padding:2px 0; }
+.rkw-retry { border:0; background:none; padding:2px 0; cursor:pointer; color:var(--c-ink-5); font-size:var(--fs-sm); }
+.rkw-retry:hover { color:var(--c-ink); }
 .se-kwpicks { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; margin:0 0 5px; }
 .se-kwpicks span { padding:2px 8px; border-radius:var(--r-pill); font-size:var(--fs-xs); color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 12%, transparent); }
 .se-filebar { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
@@ -6770,6 +6789,7 @@ button:active { transform: translateY(1px) scale(.99); }
         <div class="room-tabs" id="roomTabs" role="tablist">
           <button type="button" data-room-primary="library" role="tab">Library</button>
           <button type="button" data-room-primary="side" role="tab">Side talks <span class="room-tabcount" id="roomSideCount"></span></button>
+          <button type="button" data-room-pane="keywords" role="tab">Keywords</button>
           <button type="button" data-room-pane="attached" role="tab">Attached <span class="room-tabcount" id="roomCardCount"></span></button>
           <button type="button" data-room-pane="ideas" role="tab">World look <span class="room-tabcount" id="roomIdeaCount"></span></button>
           <button type="button" data-room-pane="mind" role="tab">Mind <span class="room-tabcount" id="roomMindCount"></span></button>
@@ -6816,6 +6836,7 @@ button:active { transform: translateY(1px) scale(.99); }
         <div class="room-pane room-ideas" id="roomAnalogies">
           <div id="roomAnalogiesHost"></div>
         </div>
+        <div class="room-pane" id="roomKeywords"><div class="rkw-host" id="roomKeywordsHost"></div></div>
         <div class="room-pane room-ideas" id="roomSide">
           <div id="roomSideHost"></div>
         </div>
@@ -15949,7 +15970,7 @@ const ROOM_ZONE_KEYS = { roomThreads: 'fmcns_room_threads_open', roomCards: 'fmc
 // Which of the right column's five panes is showing. One key where there used to
 // be five, because only one of them is open at a time now.
 const ROOM_PANE_KEY = 'fmcns_room_pane';
-const ROOM_PANES = { papers: 'roomPapers', apps: 'roomApps', attached: 'roomAttached', ideas: 'roomIdeas', analogies: 'roomAnalogies', side: 'roomSide', mind: 'roomMind', extract: 'roomExtract', interests: 'roomInterests' };
+const ROOM_PANES = { papers: 'roomPapers', apps: 'roomApps', attached: 'roomAttached', ideas: 'roomIdeas', analogies: 'roomAnalogies', side: 'roomSide', mind: 'roomMind', extract: 'roomExtract', interests: 'roomInterests', keywords: 'roomKeywords' };
 // A tab carries its own count so a shut pane can still say it has something in
 // it — the whole reason five headings were worth losing.
 function setRoomTabCount(id, n) {
@@ -16471,6 +16492,7 @@ function initRoom() {
       }
       if (pane === 'interests' || both) renderInterestLibrary();
       if (pane === 'papers' || pane === 'apps') openRoomRecommendations(pane);
+      if (pane === 'keywords' && window.seKwPaneRender) window.seKwPaneRender(true);
       if (typeof applyRoomFold === 'function') applyRoomFold();
     };
     strip.onclick = (ev) => {
@@ -32249,9 +32271,12 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
   }
   function normalizeMsgs(arr){
     return (arr || []).map(function(m){
-      var out = { id: m.id, role: m.role, kind: m.kind, text: m.text };
+      var out = { id: m.id, role: m.role, kind: m.kind, text: m.text, at: m.created_at || 'old' };
       var meta = m.meta ? safeParseJson(m.meta) : null;
       if (meta) {
+        // The Keywords tab: this answer again as keyword phrases (false = it failed).
+        if (meta.kw !== undefined) out.kw = meta.kw;
+        else if (meta.kwWanted) out.kwWanted = true;
         if (meta.lane) out.laneTag = meta.lane;
         if (meta.intent) out.intent = meta.intent;
         if (meta.notice) out.notice = meta.notice;
@@ -33341,7 +33366,8 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
   window.studioHasConvo = function(type, subjectId){ return !!indexRow(type, subjectId); };
 
   function paintEmbed(host, e, opts){
-    var repaint = function(){
+    host._seEntry = e;
+    var repaint = host._seRepaint = function(){
       // Only repaint into a host still on the page. A card can be closed, or its
       // whole panel rebuilt, while an answer is still on its way.
       if(host.isConnected && (host.getAttribute('data-se') || '').startsWith(e.key + '|')) paintEmbed(host, e, opts);
@@ -36531,8 +36557,19 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         li.classList.toggle('is-picked', at < 0);
         var kb = host.querySelector('.se-kw');
         if(kb){ var n = e.kwPicks.length; kb.setAttribute('data-n', n ? String(n) : ''); }
+        seKwPaneRender();
       };
     });
+    if(host.id === 'roomConvo' || host.id === 'roomSideEmbed'){
+      if(!log._kwFollow){
+        log._kwFollow = 1;
+        log.addEventListener('scroll', function(){
+          if(log._kwRaf) return;
+          log._kwRaf = requestAnimationFrame(function(){ log._kwRaf = 0; seKwFollow(); });
+        }, { passive: true });
+      }
+      seKwPaneRender();
+    }
     log.querySelectorAll('[data-se-speak]').forEach(function(b){
       b.onclick = function(ev){
         ev.stopPropagation();
@@ -38088,13 +38125,139 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
   });
   // A card opens on a click only, never on resting the mouse (his ask, 2026-10-18).
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') seCardClose(); });
+  // ---------- Keywords tab (his ask, 2026-12-12) ----------
+  // Every answer of the conversation he is reading — the main thread or the open
+  // side talk, whichever his hand touched last — again as keyword phrases, written
+  // by Gemini Flash Lite just after the answer lands. A phrase is picked exactly as
+  // in keyword mode: it rides with the next message as a lean, then clears.
+  function seKwHost(){
+    var ok = function(id){ var h = document.getElementById(id); return h && h._seEntry && h.offsetParent ? h : null; };
+    return (seLastChat && ok(seLastChat)) || ok('roomConvo') || ok('roomSideEmbed');
+  }
+  function seKwLines(text){
+    return String(text || '').split('\n').map(function(l){
+      return l.replace(/^\s*([-*\u2022]|\d+[.)])\s+/, '').replace(/^#+\s*/, '').replace(/\*\*?|__/g, '').trim();
+    }).filter(function(l){ return l && l.length <= 160; });
+  }
+  var seKwPoll = null;
+  function seKwPaneRender(force){
+    var pane = document.getElementById('roomKeywordsHost');
+    if(!pane || (!force && !pane.offsetParent)) return;
+    var host = seKwHost(), e = host && host._seEntry;
+    if(!e || !e.msgs){ pane.innerHTML = ''; return; }
+    var picks = e.kwPicks || [], n = 0, waiting = false, kwAsk = false, html = '';
+    e.msgs.forEach(function(m, idx){
+      if(m.role === 'user'){ kwAsk = !!m.keywords; return; }
+      if(m.role !== 'assistant') return;
+      n++;
+      var lines = null, body = '';
+      if(kwAsk) lines = seKwLines(m.text);
+      else if(Array.isArray(m.kw)) lines = m.kw;
+      else if(m.kw === false) body = '<button type="button" class="rkw-retry" data-kw-retry="' + qEscAttr(m.id || '') + '" title="Try again">\u21bb</button>';
+      else if(m.kwWanted || (!m.at && m.id && String(m.text || '').length >= 160)){ waiting = true; body = '<div class="rkw-wait">\u2026</div>'; }
+      else return;
+      if(lines) body = '<ul class="rkw-list">' + lines.map(function(l){
+        var wild = /^\s*\u2726/.test(l), ph = l.replace(/^\s*\u2726\s*/, '').replace(/\s+/g, ' ').trim();
+        return '<li class="rkw-ph' + (wild ? ' is-wild' : '') + (picks.indexOf(ph) >= 0 ? ' is-picked' : '') + '" data-kw-ph="' + qEscAttr(ph) + '">' + qEsc(l) + '</li>';
+      }).join('') + '</ul>';
+      html += '<div class="rkw-block" data-kw-msg="' + qEscAttr(m.id || '') + '"><button type="button" class="rkw-jump" data-kw-jump="' + qEscAttr(m.id || '') + '" title="Go to this answer">' + n + '</button>' + body + '</div>';
+    });
+    if(!html) html = '<div class="room-note">No keyword answers yet</div>';
+    if(pane._html !== html){ pane._html = html; pane.innerHTML = html; }
+    pane._entry = e; pane._host = host;
+    if(!pane._wired){ pane._wired = 1; pane.addEventListener('click', seKwPaneClick); }
+    seKwFollow();
+    // The phrases come a few seconds after the answer; ask for them until they do.
+    clearTimeout(seKwPoll);
+    if(waiting && e.convoId){
+      var started = e._kwPollFrom || (e._kwPollFrom = Date.now());
+      if(Date.now() - started > 120000){
+        // Two minutes and nothing: say so with a try-again, and stop asking.
+        e.msgs.forEach(function(m){ if(m.role === 'assistant' && m.kw === undefined && (m.kwWanted || !m.at)){ m.kw = false; delete m.kwWanted; } });
+        e._kwPollFrom = 0;
+        return seKwPaneRender();
+      }
+      seKwPoll = setTimeout(function(){
+        api('/api/convos/' + e.convoId + '/keywords').then(function(d){
+          var kw = (d && d.kw) || {};
+          e.msgs.forEach(function(m){
+            if(!m.id || !(m.id in kw)) return;
+            if(kw[m.id] === null){ m.kwWanted = true; return; }
+            m.kw = kw[m.id]; delete m.kwWanted;
+          });
+          e.msgs.forEach(function(m){ if(m.role === 'assistant' && !m.at && m.id && !(m.id in kw) && m.kw === undefined) m.at = 'none'; });
+          seKwPaneRender();
+        }).catch(function(){});
+      }, 3500);
+    } else e._kwPollFrom = 0;
+  }
+  window.seKwPaneRender = seKwPaneRender;
+  function seKwPaneClick(ev){
+    var pane = ev.currentTarget, e = pane._entry, host = pane._host;
+    if(!e || !host) return;
+    var jump = ev.target.closest('[data-kw-jump]');
+    if(jump){
+      var log = host.querySelector('.se-log'), id = jump.getAttribute('data-kw-jump');
+      var t = log && id && log.querySelector('.se-turn[data-msg-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+      if(t){ log._detached = 1; log.scrollTo({ top: log.scrollTop + t.getBoundingClientRect().top - log.getBoundingClientRect().top - 8, behavior: 'smooth' }); }
+      return;
+    }
+    var retry = ev.target.closest('[data-kw-retry]');
+    if(retry){
+      var mid = retry.getAttribute('data-kw-retry'), m = e.msgs.find(function(x){ return x.id === mid; });
+      if(!m || !e.convoId) return;
+      delete m.kw; m.kwWanted = true; seKwPaneRender();
+      apiWrite('/api/convos/' + e.convoId + '/messages/' + encodeURIComponent(mid) + '/keywords', 'POST', {})
+        .then(function(d){ m.kw = d && Array.isArray(d.kw) ? d.kw : false; delete m.kwWanted; seKwPaneRender(); })
+        .catch(function(){ m.kw = false; delete m.kwWanted; seKwPaneRender(); });
+      return;
+    }
+    var li = ev.target.closest('[data-kw-ph]');
+    if(!li || String(window.getSelection && window.getSelection())) return;
+    var ph = li.getAttribute('data-kw-ph');
+    e.kwPicks = e.kwPicks || [];
+    var at = e.kwPicks.indexOf(ph);
+    if(at >= 0) e.kwPicks.splice(at, 1); else e.kwPicks.push(ph);
+    if(host._seRepaint) host._seRepaint();
+    seKwPaneRender();
+  }
+  // The answer he is reading is the one lit in the tab, kept in view there.
+  function seKwFollow(){
+    var pane = document.getElementById('roomKeywordsHost'), host = pane && pane._host;
+    if(!pane || !pane.offsetParent || !host) return;
+    var log = host.querySelector('.se-log');
+    if(!log) return;
+    var top = log.getBoundingClientRect().top + 60, hereId = null;
+    var turns = log.querySelectorAll('.se-turn[data-msg-id]:not(.you)');
+    for(var i = 0; i < turns.length; i++){
+      if(turns[i].parentElement.closest('.se-turn')) continue;
+      hereId = turns[i].getAttribute('data-msg-id');
+      if(turns[i].getBoundingClientRect().bottom > top) break;
+    }
+    var here = null;
+    pane.querySelectorAll('.rkw-block').forEach(function(b){
+      var on = b.getAttribute('data-kw-msg') === hereId;
+      b.classList.toggle('is-here', on);
+      if(on) here = b;
+    });
+    pane.classList.toggle('has-here', !!here);
+    if(here && here !== pane._here){
+      pane._here = here;
+      var sc = pane.closest('.room-cards');
+      if(sc){
+        var r = here.getBoundingClientRect(), s = sc.getBoundingClientRect();
+        if(r.top < s.top + 40 || r.bottom > s.bottom - 10) sc.scrollTo({ top: sc.scrollTop + r.top - s.top - 48, behavior: 'smooth' });
+      }
+    }
+  }
+
   // ⌘⇧↓ (Ctrl+Shift+↓ off a Mac): to the end of the chat he was last in — the
   // side talk or the main thread, whichever his hand touched last (2026-09-30).
   var seLastChat = null;
   ['pointerdown', 'focusin'].forEach(function(t){
     document.addEventListener(t, function(ev){
       var c = ev.target && ev.target.closest && ev.target.closest('#roomSideEmbed, #roomConvo');
-      if (c) seLastChat = c.id;
+      if (c && seLastChat !== c.id) { seLastChat = c.id; seKwPaneRender(); }
     }, true);
   });
   // ⌥↑ / ⌥↓: from answer to answer — the top of the one above, again for the one

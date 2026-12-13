@@ -55,6 +55,7 @@ import { bindBookContents } from './bookContents.js';
 import { bindWorkNotes } from './workNotes.js';
 import { bindPersonNotes, namedPeople, PEOPLE_V } from './personNotes.js';
 import { answerPictures, bindAnswerPictures, PICTURES_V } from './answerPictures.js';
+import { bindAnswerKeywords, wantsKeywords, writeKeywords } from './answerKeywords.js';
 import { bindConvoImages, saveConvoImages, dropMessageImages } from './convoImages.js';
 import { linksIn, readLinksBlock, stripLinkPages } from './linkReader.js';
 
@@ -62,7 +63,7 @@ import { linksIn, readLinksBlock, stripLinkPages } from './linkReader.js';
 import './subjectContext.js';
 
 let db = null;
-export function bindConversationsDb(database) { db = database; bindInterestLibrary(database); bindBookShelf(database); bindScreenFacts(database); bindBookFacts(database); bindCoverCheck(database); bindBookContents(database); bindWorkNotes(database); bindPersonNotes(database); bindAnswerPictures(database); bindConvoImages(database); }
+export function bindConversationsDb(database) { db = database; bindInterestLibrary(database); bindBookShelf(database); bindScreenFacts(database); bindBookFacts(database); bindCoverCheck(database); bindBookContents(database); bindWorkNotes(database); bindPersonNotes(database); bindAnswerPictures(database); bindAnswerKeywords(database); bindConvoImages(database); }
 
 // Plans live in knowledge_docs under the `Plan: ` prefix (seeded by
 // bootstrapData.js#seedPlans from the project-docs/plans/ mirror). This returns
@@ -2691,10 +2692,14 @@ export async function scanWorks(convoId, { limit = 8, userId = 'antoine' } = {})
 
 function saveAssistantTurn(convoId, text, meta = null) {
   const mid = randomUUID();
+  // The Keywords tab: this answer again as keyword phrases, written just after.
+  const kw = wantsKeywords(convoId, text, meta);
+  if (kw) meta = { ...(meta || {}), kwWanted: true };
   db.prepare(`INSERT INTO convo_messages (id, convo_id, role, kind, text, meta) VALUES (?,?,?,?,?,?)`)
     .run(mid, convoId, 'assistant', 'chat', text || '', meta ? JSON.stringify(meta) : null);
   db.prepare(`UPDATE convos SET turns=turns+1, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?`).run(convoId);
   broadcastAll('convos:updated', { convoId });
+  if (kw) void writeKeywords(convoId, mid).catch(() => {});
   return mid;
 }
 

@@ -14,6 +14,7 @@ import { bookContents } from '../services/bookContents.js';
 import { workNote, bookGenre } from '../services/workNotes.js';
 import { personCard, scanPeople, KINDS as PERSON_KINDS } from '../services/personNotes.js';
 import { scanPictures } from '../services/answerPictures.js';
+import { keywordsOf, writeKeywords } from '../services/answerKeywords.js';
 import { convoImage } from '../services/convoImages.js';
 import * as bookFacts from '../services/bookFacts.js';
 import * as analogies from '../services/roomAnalogies.js';
@@ -1098,6 +1099,14 @@ export function conversationsRoutes() {
       : await thinking.writeThinking(req.params.id, { force: true, reset: !!req.body?.reset });
     if (out.error && !out.ok) return res.status(statusFor(out.error)).json(out);
     res.json({ ok: true, doc_title: out.note?.title || null, more: !!out.more, via: out.via || null });
+  }));
+
+  // The Keywords tab (his ask, 2026-12-12): each answer again as keyword phrases.
+  router.get('/:id/keywords', (req, res) => res.json({ ok: true, kw: keywordsOf(req.params.id) }));
+  router.post('/:id/messages/:mid/keywords', asyncHandler(async (req, res) => {
+    const out = await writeKeywords(req.params.id, req.params.mid);
+    if (out.error === 'not_found') return res.status(404).json(out);
+    res.json(out);
   }));
 
   router.post('/:id/retitle', asyncHandler(async (req, res) => {
