@@ -16491,6 +16491,9 @@ function initRoom() {
       more.classList.toggle('active', !!menu.querySelector('.active'));
     };
     new ResizeObserver(() => fitRoomTabs()).observe(strip);
+    // The engraved capitals arrive after the first measure; measure again then.
+    if (document.fonts) { document.fonts.ready.then(fitRoomTabs); document.fonts.addEventListener('loadingdone', fitRoomTabs); }
+    window.fitRoomTabs = fitRoomTabs;
     const apply = () => {
       const both = false;
       document.getElementById('roomCards').classList.toggle('side-layout', pane === 'side');
