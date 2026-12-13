@@ -16491,6 +16491,14 @@ function initRoom() {
       more.classList.toggle('active', !!menu.querySelector('.active'));
     };
     new ResizeObserver(() => fitRoomTabs()).observe(strip);
+    // A label or count rewritten elsewhere (Side talks → Aside, the counts) changes
+    // the row without resizing it; measure again then. The fit's own moves are dropped.
+    let tabsRaf = 0;
+    const tabsWatch = new MutationObserver(() => {
+      if (tabsRaf) return;
+      tabsRaf = requestAnimationFrame(() => { tabsRaf = 0; fitRoomTabs(); tabsWatch.takeRecords(); });
+    });
+    tabsWatch.observe(strip, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
     // The engraved capitals arrive after the first measure; measure again then.
     if (document.fonts) { document.fonts.ready.then(fitRoomTabs); document.fonts.addEventListener('loadingdone', fitRoomTabs); }
     window.fitRoomTabs = fitRoomTabs;
