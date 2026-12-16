@@ -1,5 +1,7 @@
 # Plan Backlog
 
+- [Studio video takes](studio-video-takes.md) — **PLANNED**, 2026-12-16. A 🎥 toggle in the YouTube Music studio films each take; ⤓ Video exports a vertical 1080×1920 MP4 for Instagram and Facebook Reels with the song and his Voice sound in it.
+
 - [Conversations keep their thinking](conversation-thinking-recall.md) — **DONE**, 2026-10-01. Every Room conversation and side talk is written down by itself when it goes quiet (its thinking, append-only, plus the full transcript); the Room reads an earlier conversation's thinking only when his message is clearly on the same subject; bring carries a side talk's thinking.
 
 - [Two models, side by side](two-models-side-by-side.md) — **IMPLEMENTED**, 2026-09-30. One question answered by two picked models at once, drawn as two independent-scrolling columns in the Room thread (layout H; no scroll lock, no added structure). One answer is kept and only the kept one carries into later context.
