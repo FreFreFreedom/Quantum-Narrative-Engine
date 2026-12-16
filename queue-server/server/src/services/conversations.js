@@ -1161,7 +1161,11 @@ export function listOpenConvos(limit = 50) {
 // thread list's search (his ask, 2026-12-12).
 export function listAllSideTalks() {
   if (!db) return [];
-  const rows = db.prepare(`SELECT id, title, parent_convo_id, subject_type, updated_at FROM convos WHERE subject_type IN ('side','open') AND deleted_at IS NULL`).all();
+  // last_at: when he last talked in it (its newest chat message) — what the thread
+  // list orders side talks by (his ask, 2026-12-16). Empty side talks carry null.
+  const rows = db.prepare(`SELECT c.id, c.title, c.parent_convo_id, c.subject_type, c.updated_at,
+      (SELECT MAX(m.created_at) FROM convo_messages m WHERE m.convo_id=c.id AND m.kind='chat') last_at
+    FROM convos c WHERE c.subject_type IN ('side','open') AND c.deleted_at IS NULL`).all();
   const byId = new Map(rows.map((r) => [r.id, r]));
   const out = [];
   for (const r of rows) {
@@ -1169,9 +1173,9 @@ export function listAllSideTalks() {
     let p = byId.get(r.parent_convo_id), hops = 0;
     while (p && p.subject_type === 'side' && hops++ < 20) p = byId.get(p.parent_convo_id);
     if (!p || p.subject_type !== 'open') continue;
-    out.push({ id: r.id, title: r.title || '', root_id: p.id, root_title: p.title || '', updated_at: r.updated_at });
+    out.push({ id: r.id, title: r.title || '', root_id: p.id, root_title: p.title || '', updated_at: r.updated_at, last_at: r.last_at || null });
   }
-  return out.sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)));
+  return out.sort((a, b) => String(b.last_at || b.updated_at).localeCompare(String(a.last_at || a.updated_at)));
 }
 
 // The thread list's search: Room threads and side talks whose title or words

@@ -16648,6 +16648,7 @@ async function loadRoom() {
   try {
     roomThreads = (await api('/api/convos/open')).convos || [];
     roomThreadsNote = '';
+    loadRoomAllSides();
   } catch (e) { roomThreads = []; roomThreadsNote = 'Could not load the threads.'; }
   // Keep whatever is on screen if it still exists; otherwise the one last looked
   // at, otherwise the most recent.
@@ -16946,6 +16947,14 @@ async function roomToggleStar(id) {
 // Also inside what was said, not only titles: asked of the server a beat after
 // typing stops, kept per search text.
 let roomSearchHits = null, roomSearchFor = '', roomSearchTimer = 0;
+// Every side talk he has said something in, mixed into the date groups by when he
+// last talked in it (his ask, 2026-12-16). Refetched a beat after any change.
+let roomAllSides = [], roomAllSidesTimer = 0;
+async function loadRoomAllSides() {
+  try { roomAllSides = ((await api('/api/convos/sides/all')).sides || []).filter(s => s.last_at); } catch (e) { return; }
+  renderRoomThreads();
+}
+function refreshRoomAllSidesSoon() { clearTimeout(roomAllSidesTimer); roomAllSidesTimer = setTimeout(loadRoomAllSides, 800); }
 function ensureRoomSearch(q) {
   if (roomSearchFor === q) return;
   clearTimeout(roomSearchTimer);
@@ -16997,16 +17006,17 @@ function renderRoomThreads() {
     if (!shown.length && !sideHits.length) html = '<div class="tv-empty">' + (fresh ? 'Nothing found.' : '…') + '</div>';
   } else {
     const starred = shown.filter(t => Number(t.starred));
-    const rest = shown.filter(t => !Number(t.starred));
+    const rest = shown.filter(t => !Number(t.starred))
+      .map(t => ({ at: t.updated_at, html: () => rowHtml(t) }))
+      .concat(roomAllSides.map(s => ({ at: s.last_at, html: () => sideRowHtml(s) })))
+      .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
     const parts = [];
     if (starred.length) parts.push('<div class="room-grp">Starred</div>' + starred.map(rowHtml).join(''));
     let group = null;
-    // `rest` arrives newest-first from the server, so walking it in order emits each
-    // heading exactly once and in the right order with no sorting of my own.
-    rest.forEach(t => {
-      const g = roomThreadGroup(t.updated_at);
+    rest.forEach(r => {
+      const g = roomThreadGroup(r.at);
       if (g !== group) { parts.push(`<div class="room-grp">${qEsc(g)}</div>`); group = g; }
-      parts.push(rowHtml(t));
+      parts.push(r.html());
     });
     html = parts.join('');
   }
@@ -23577,7 +23587,7 @@ const WS_ROUTES = {
   'ideas:updated': () => { scheduleQLoad(); if (coreOpen() && coreView === 'flow' && typeof loadIdeas === 'function') loadIdeas(); },
   // The Room streams its own turn as it arrives, so this is only about the thread
   // list — titles, new threads, deletions — and only while the Room is on screen.
-  'convos:updated': () => { if (coreOpen() && coreView === 'room' && typeof renderRoomThreads === 'function') renderRoomThreads(); },
+  'convos:updated': () => { if (coreOpen() && coreView === 'room' && typeof renderRoomThreads === 'function') { renderRoomThreads(); refreshRoomAllSidesSoon(); } },
   'recommendations:updated': () => refreshVisibleRecommendations(),
   'analogies:updated': () => { if (coreOpen() && coreView === 'room' && typeof loadRoomAnalogies === 'function') loadRoomAnalogies(); },
   'passages:updated': () => { if (coreOpen() && coreView === 'room' && typeof window.loadRoomPassages === 'function') window.loadRoomPassages(); },
