@@ -2082,6 +2082,8 @@ The instruments of a national laboratory, rented by the minute:
   models: Meta's TRIBE won Algonauts 2025; TRIBE v2 (March 2026) predicts brain responses to
   sights, sounds and language from 720 people's scans, weights and code shared for
   non-commercial use. A film can be read through a predicted nervous system.
+  ★ *To contemplate (Antoine): it scales exactly like rented GPUs — run the brain twin over
+  5,000 films overnight; the brain becomes a rentable resource.*
 - **The strange machine** — quantum computers (IBM free monthly minutes; D-Wave machines with
   thousands of linked parts), native to many-pull problems: frustrated systems.
 - **The mind's own rules** — quantum cognition (see the undecided-self section).
