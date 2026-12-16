@@ -2015,3 +2015,50 @@ is the finger. What it understands, and what the vision takes from it:
 > The resistance to this kind of broad, interdisciplinary structural mapping usually comes from a misplaced demand for practical utility, as though understanding the deep geometry of an institution is a waste of time unless it immediately produces a ten-point legislative reform package. But this is precisely backwards. All our conventional policy reforms fail because they are designed within the exact same allopathic paradigm that manufactured the crisis in the first place. They accept the premise that poverty must be managed by surveillance, that housing must be rationed by capital, and that social distress must be contained by the police. By refusing to step outside the native vocabulary of the institution, reformers become junior partners in the management of the machine. To change the reality, we must first change the optics. We must develop an intellectual discipline that can look at a child welfare agency, a real estate conglomerate, and a maximum-security prison and see them not as three separate problems requiring three separate committees of experts, but as three regional expressions of a single, unified architecture of extraction.
 >
 > This is why exploring the nature of anything requires us to widen the aperture until the local boundaries dissolve. When we look closely at a single eviction filing on a Tuesday morning in a crowded municipal court, we are not just watching a landlord reclaim private property. We are watching the enclosure of the commons, the monetization of basic human vulnerability, the administrative enforcement of racial and economic hierarchy, and the biological stress response of a social body that has forgotten how to care for its weakest members. The local detail and the universal structure are happening in the exact same second, folded into one another like a holographic plate where every fragment contains the image of the whole. If our language is rich enough, and if our willingness to follow the structural geometry across domains is uncompromised by professional specialization, we can read the entire history and future of the social order in the simple, devastating transaction of a family being forced onto the pavement.
+
+## 23. The undecided self — quantum cognition as a lens on fragmentation (added 2026-12-16, forming)
+
+Came out of a terminal conversation that began with *The Bear* (Carmy, Donna, Richie, the
+abusive chef) and ended on rented quantum computers. Antoine asked for it to be kept here.
+
+**The field it borrows from.** Quantum cognition is a living research field (Busemeyer, Pothos
+and others) that uses the probability rules of quantum physics to model human judgment. It
+does not claim the brain is a quantum object. It claims people *behave* by those rules, because
+they break ordinary logic in repeatable ways: the order of two questions changes the answers;
+a person who has not chosen yet is not secretly decided — the question shapes the answer;
+some judgments cannot be held sharply at the same time.
+
+**What it gives the vision — four correspondences:**
+
+- **Fragmentation is an undecided state, not a set of hidden finished selves.** Carmy's parts
+  (perfectionist, son, brother, chef) are not all present and waiting; they are possibilities
+  that a scene forces into one. How undecided a character is *before* the forcing moment
+  becomes a property the platform can record — a sibling of the frustration measure in the
+  mathematical-instruments shelf (frustrated systems; sheaves for *where* the seams fail).
+- **Order effects are narrative power.** Chef David first, then Carmy yelling at Tina: Carmy
+  reads as victim. Reverse the two: culprit. An editor, a historian, a news cycle all work this
+  lever; the platform can measure how much a judgment of an entity depends on sequence.
+- **Incompatible readings are where great characters live.** "Carmy as victim" and "Carmy as
+  abuser" cannot both be sharp at once. A character whose readings are incompatible in this
+  strict sense is a richer entity than one whose readings merely disagree.
+- **Entanglement gets a model behind the word.** Carmy and Richie cannot be described
+  separately — each one's state only makes sense through the other. That is the third
+  navigation move (entanglement), and quantum cognition supplies a way to say *how much*.
+
+**The instrument.** Feed a cast in as a small network of parts and pulls (fear, loyalty, guilt,
+the conflicting demands each relationship makes). The machine returns: the stable arrangements
+the group keeps falling back into, the traps, the one small shift that unlocks integration, and
+for each character how undecided they are going into the scene that forces them.
+
+**One scene of it working.** The Berzatto family as eight or ten parts on IBM's free monthly
+quantum minutes: the run shows Sugar's caretaking and Carmy's flight as two resting places of the
+same frustrated family — and shows that the arrangement only shifts when Donna's pull changes,
+which is what the show does in "Tonnato". At this size ordinary computers do the same work; the
+quantum run is a showcase and an experiment. Quantum hardware becomes the natural home only when
+one network holds thousands of mutually pulling parts — every character of the whole corpus
+joined by shared wounds and roles, asking which families of patterns hold together best.
+
+**Layer and anchor.** Ontological (the undecided self) with a door into the analogical (the same
+entangled shapes across films and scales). Anchors: quantum-cognition labs model choices in the
+laboratory; D-Wave and IBM teams simulate frustrated magnets on real quantum machines. **Nobody
+has pointed either at characters, scenes or narrative — that part is unbuilt.**
