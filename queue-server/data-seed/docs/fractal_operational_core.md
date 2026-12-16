@@ -2062,3 +2062,68 @@ joined by shared wounds and roles, asking which families of patterns hold togeth
 entangled shapes across films and scales). Anchors: quantum-cognition labs model choices in the
 laboratory; D-Wave and IBM teams simulate frustrated magnets on real quantum machines. **Nobody
 has pointed either at characters, scenes or narrative — that part is unbuilt.**
+
+## 24. The power in hand — rented instruments, and the vision at full scale (added 2026-12-16)
+
+From the same terminal conversation as the undecided-self section. Antoine asked to strengthen
+the vision with "the power I have in my hand". **What he marked as resonating** is flagged ★.
+
+### The rented arsenal
+The instruments of a national laboratory, rented by the minute:
+- **Eyes** — rented GPUs and multimodal models (Gemini watches long video, sight and sound in
+  one call); a whole corpus watched overnight.
+- **Reading** — models by the word; every subtitle, script, essay and book read closely with
+  the lens held on every page.
+- **Hands on the web** — cloud browsers: hundreds of agents gathering at once.
+- **The planet** — satellites (Planet images Earth's landmass daily) and Québec's free aerial
+  photos (orthophotos, 10–20 cm, many dates since 1992).
+- **The crowd** — online research participants (Prolific): real viewers in real studies within hours.
+- **The brain** — open movie-watching brain recordings (Montreal's CNeuroMod) and brain-prediction
+  models: Meta's TRIBE won Algonauts 2025; TRIBE v2 (March 2026) predicts brain responses to
+  sights, sounds and language from 720 people's scans, weights and code shared for
+  non-commercial use. A film can be read through a predicted nervous system.
+- **The strange machine** — quantum computers (IBM free monthly minutes; D-Wave machines with
+  thousands of linked parts), native to many-pull problems: frustrated systems.
+- **The mind's own rules** — quantum cognition (see the undecided-self section).
+- **Memory** — one local meaning map owning all of it. **Consolidation** — Palantir's Ontology
+  shows that whoever owns the joining map sees the entity whole.
+
+### The vision at full scale
+★ **The real one:** not a smarter film database — *an instrument that reads how a being divides
+against itself and finds its way back to one, then reads the same act in a family, a kitchen, a
+company and a nation, and lets each one teach the others.* (Antoine: "just a sample of the real power.")
+
+- **The Atlas of Wounds** — every character in the corpus in one landscape; wounds as terrain,
+  valleys fallen into, ridges not crossed. Carmy and Whiplash's Andrew on one slope from opposite
+  sides; walk down it to the films where someone climbed out. The Integration Continuum becomes a
+  map with roads.
+- **The Order Lab** — quantum cognition tested on narrative: viewers see the same scenes in
+  different orders; the swing in their verdict is the measured power of sequence. Pointed outward,
+  it measures a news cycle. Editing, propaganda and memory become measurable.
+- **The Second Nervous System** — every scene read twice: what it shows, and what a predicted
+  viewer brain does. Carmy calm at the pass, the predicted brain in alarm: the gap is a signature
+  of fragmentation no subtitle carries. It fills the missing gaze layer through the body that
+  receives the gaze.
+- **The Undecided-Self Meter** — how open a character's possible selves are before the forcing
+  scene. ★ *Characters ranked by how much freedom the story leaves them, not by plot.*
+- **The Frustration Engine** — thousands of characters and every pull between them on quantum
+  hardware; the arrangements human stories keep falling into across cultures, and the rare moves
+  that dissolve them (the parentified daughter in Korean, Iranian and Québécois cinema, exits compared).
+- **The Scale Echo Telescope** — one shape followed up the ladder: family, kitchen, a company
+  joined into one map, a town read from aerial images and public records, a nation. A town's
+  eviction pattern and the Berzatto kitchen share one shape: a system protecting itself by
+  expelling its most fragile part. What unlocked one becomes a candidate for the other.
+- **The Personal Lens** — Antoine's handwritten layered keyword stack as the compass every
+  instrument steers by; the platform as prosthetic analogical layer; his own evolution mapped.
+
+**The scale ladder:** one scene → one series → 5,000 films → every story told → a living society
+reading itself in real time.
+★ **The depth ladder:** *words → gaze → body → predicted brain → the undecided self → the shape
+shared across every scale.* Antoine likes the idea of a depth ladder as such — use it.
+
+**Gap:** no joined instrument like this exists or has been proposed. **Ethic:** the map exists so
+a being can see its own split and choose integration — never to flatten a person into a
+predictable pattern. Seeing first, then freedom.
+
+Antoine wants to **learn to master quantum simulations** (2026-12-16) — low cost, and the natural
+machine for frustrated systems.
