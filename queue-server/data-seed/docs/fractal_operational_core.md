@@ -2144,3 +2144,9 @@ a split part re-integrate. Agent societies exist (Moltbook, AI agents' own socia
 thousand-agent Minecraft civilisation; Stanford's Smallville), but their agents have memory, not
 inner fragmentation: **agents with frustrated inner parts have not been built.**
 Ethic: a rehearsal space for integration, never a lab for steering real populations.
+
+★ **Noted for later (Antoine, 2026-12-16): network-shape and seam-finding tools, and graph
+databases (a memory built for links)** — candidate instruments for studying **trauma-based
+relational geometry**: a family, a kitchen or a cast stored as a web of parts and pulls, its
+shape compared with other webs (shape-matching), and the places where two shapes stop fitting
+found (seam-finding — the sheaves entry on the mathematical-instruments shelf). Not built.
