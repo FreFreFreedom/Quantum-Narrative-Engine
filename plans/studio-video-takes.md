@@ -1,6 +1,8 @@
 # Studio video takes — film yourself singing, export a Reel
 
-**Status: PLANNED, 2026-12-16. Not a green light — build only when Antoine says go.**
+**Status: DONE, 2026-12-16 (extension 2.1.218) — built on his go. Checked silently in headless Edge (valid 1080×1920 H.264 + AAC MP4; picture and sound within one frame); not yet used on his real camera.**
+
+As built, differences from the plan: the file goes to plain `Downloads` (an `<a download>` from the page, no `downloads` permission); the AAC encoder's 2112-sample start delay is cancelled at export; the MP4 packer loads only when a video is made (`import()` of `vendor/mp4-muxer.mjs`, fallback `chrome.scripting` of `vendor/mp4-muxer.js`); videos live in their own IndexedDB `qneVideos` so the old `qneLayers` connection never blocks an upgrade.
 
 ## What he asked
 

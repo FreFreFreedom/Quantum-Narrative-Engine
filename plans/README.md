@@ -1,6 +1,6 @@
 # Plan Backlog
 
-- [Studio video takes](studio-video-takes.md) — **PLANNED**, 2026-12-16. A 🎥 toggle in the YouTube Music studio films each take; ⤓ Video exports a vertical 1080×1920 MP4 for Instagram and Facebook Reels with the song and his Voice sound in it.
+- [Studio video takes](studio-video-takes.md) — **DONE**, 2026-12-16. A 🎥 toggle in the YouTube Music studio films each take; ⤓ Video exports a vertical 1080×1920 MP4 for Instagram and Facebook Reels with the song and his Voice sound in it.
 
 - [Conversations keep their thinking](conversation-thinking-recall.md) — **DONE**, 2026-10-01. Every Room conversation and side talk is written down by itself when it goes quiet (its thinking, append-only, plus the full transcript); the Room reads an earlier conversation's thinking only when his message is clearly on the same subject; bring carries a side talk's thinking.
 
