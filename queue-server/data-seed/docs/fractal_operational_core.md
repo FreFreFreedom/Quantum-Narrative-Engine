@@ -2127,3 +2127,18 @@ predictable pattern. Seeing first, then freedom.
 
 Antoine wants to **learn to master quantum simulations** (2026-12-16) — low cost, and the natural
 machine for frustrated systems.
+
+### The Living Corpus — a simulated world of fragmented beings (Antoine's idea, 2026-12-16, forming)
+Antoine: "maybe with these resources we can build some type of virtual reality simulation or
+video game … that really represents the findings … with thousands of characters." Not a game with
+trauma-themed characters. A world where thousands of characters, each carrying the frustration
+map extracted from a real character in the corpus (parts, pulls, truces, who carries the load),
+live together; quantum cognition makes their judgments order-sensitive and undecided until a
+moment forces them; the quantum machine finds the truces the whole society settles into; the brain
+twin scores what a viewer would feel in each simulated scene. You watch a scapegoat form in a
+village of two thousand, change one pull, and see the change travel family → kitchen → town.
+In VR the visitor enters as a **witness**, not a hero — the missing relational frequency that lets
+a split part re-integrate. Agent societies exist (Moltbook, AI agents' own social network; Altera's
+thousand-agent Minecraft civilisation; Stanford's Smallville), but their agents have memory, not
+inner fragmentation: **agents with frustrated inner parts have not been built.**
+Ethic: a rehearsal space for integration, never a lab for steering real populations.
