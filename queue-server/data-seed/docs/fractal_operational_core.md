@@ -2170,3 +2170,15 @@ voice (platforms bury mass-automated content). First test: "Chef David is Donna 
 jacket" from his own *Bear* files. Anchor: Cinema Therapy shows the hunger; nobody finds the
 geometry by machine across films and shows the shape itself. Market/ICP brief for the colleague's
 lead machine: `~/Projects/ai-consulting/prompt-content-icp.md`.
+
+### Character kinship — relational geometry across characters (Antoine, 2026-12-18, forming)
+Antoine: cross-domain analogy, but between **characters** — "finding geometries across characters,
+relational geometries … mastering the relational geometries and mapping it, using AI to help."
+The key shift: compare a character's **position in their web**, not their personality — the one who
+carries the load, the one who flees, the one who explodes for everyone, the apprentice who turns the
+abuser's voice inward. **Two characters are kin when they hold the same position in different webs.**
+Thought experiment, untested: Carmy and Whiplash's Andrew share one position. At corpus scale the
+kinship search is a matching problem (every position against every other); ordinary computers carry
+100–1,000 films, quantum hardware is an experiment at the largest scale. **Depth is the point** —
+he wants deep extraction, not generic roles: watching (gaze, body), not only reading; his lens as the
+rubric; one pass per rung of the depth ladder; calibrated by hand on ~20 films he knows deeply.
