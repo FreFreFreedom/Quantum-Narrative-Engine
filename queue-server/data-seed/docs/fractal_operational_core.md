@@ -2228,3 +2228,35 @@ Read-only market research (full report: `~/Projects/ai-consulting/content/conten
   then libraries, cinemas (Le Clap, Cartier, Beaumont, Lido) and community centres.
 - **What draws views:** rare, very long essays (1.5–2 h) lead views per video; clinician "explains"
   videos run 25–35 min; Shorts get about a fifth of a long video's views. English is ~10× bigger everywhere.
+
+### Map of existing projects to reuse (scanned 2026-12-18; repos checked live on GitHub that day)
+Pieces of the vision already exist; **the heart does not**: signed bonds read scene by scene from
+films, frustration traced across a story's timeline, analogy search between fiction and real life —
+no maintained tool ships any of these. Every project below stops one step before the idea begins.
+- **Signed bonds (extraction):** *A City of Millions* (github.com/srhm-ca/pgn; Hamilton, Hicke, Mimno,
+  Wilkens, NLP4DH 2025) — 70,509 relationship networks from Project Gutenberg, every pair marked
+  positive/negative/neutral + family/social/professional + a fine kind (lovers, unrequited love, rivals,
+  servant/master, step-parent…); ships its extraction prompt. No license file: research use, ask before
+  selling. **Renard** (CompNet/Renard, GPL-3) builds time-sliced character networks from text (no signs).
+  **STAGE** (zhuiwen-ai/STAGE) — event/relation graphs from 151 screenplays. **ConvoKit** (Cornell, MIT) —
+  warmth/hostility and "conversation going sour" scoring for dialogue/subtitles.
+- **Kinship / cross-domain analogy:** **graspologic** (MIT) graph matching — line a fictional cast up
+  against a real family ("who plays Iago here"); **GraKeL** (BSD) whole-graph similarity; **PyTorch
+  Geometric Signed Directed** (MIT) — each character as a vector of its place in the signed web; test
+  sets: SemEval-2026 narrative similarity, YARN narrative analogy.
+- **Frustration:** **dwave-graphs** (renamed dwave-networkx, Apache-2) `structural_imbalance` runs free on
+  a laptop with a classical solver, real quantum optional; **signnet** (R) frustration index to cross-check.
+- **Video-essay pipeline — direction chosen (Antoine, 2026-12-18): use an OpenMontage-type tool**, and
+  expect the field to keep adding more. **OpenMontage** (AGPL-3, ~89k stars) — agent-run production inside
+  Claude Code (research → script → scene plan → voice → edit → render, approval gates, can study a
+  reference video). **NarratoAI** (MIT, ~12k) — film commentary: watches the footage with a vision model,
+  writes narration from it, cuts the matching clips, adds voice and subtitles. **FunClip**, AI-YouTube-
+  Shorts-Generator — long video → Shorts. Gap: none picks evidence clips by a relational thesis.
+- **Demand radar (colleague's machine — Antoine likes both):** **last30days** (Claude Code skill, MIT,
+  ~86k stars) scans Reddit, X, YouTube, TikTok, HN on a topic; **Arctic Shift** — full Reddit archive with
+  its own search, no Reddit API needed. **4CAT + Zeeschuimer** (installed locally 2026-12-18; Edge port of
+  Zeeschuimer being built). **BERTopic** groups comments into themes.
+- **Film eyes:** **Gaze-LLE** (MIT) — where each person in a frame looks → who-looks-at-whom edges;
+  **VideoRAG** (HKUDS) — searchable index of long videos; **PySceneDetect** shot cuts; **ShotBench** film-
+  language vocabulary (shot size, angle, movement, light).
+- **Fastest first test:** the City-of-Millions prompt on The Bear's subtitles → dwave-graphs on the Mac.
