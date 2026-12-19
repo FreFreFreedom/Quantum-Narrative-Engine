@@ -2260,3 +2260,10 @@ no maintained tool ships any of these. Every project below stops one step before
   **VideoRAG** (HKUDS) — searchable index of long videos; **PySceneDetect** shot cuts; **ShotBench** film-
   language vocabulary (shot size, angle, movement, light).
 - **Fastest first test:** the City-of-Millions prompt on The Bear's subtitles → dwave-graphs on the Mac.
+- **Depth bar (Antoine, 2026-12-18):** our map must be far deeper than *A City of Millions* — "quantum level
+  of depth". Their data: 70,509 public-domain Gutenberg works (mostly English, 1800–1999, fiction and
+  non-fiction), 2.8 million bonds, one verdict per pair for a whole book, three shades (66% warm, 20%
+  neutral, 13.5% hostile). Ours: bonds that change scene by scene, mixed and one-sided bonds held at once,
+  undecided states, the camera's evidence — a film, not a photograph. Use theirs as a laboratory and a ruler.
+- **Video tool (Antoine, 2026-12-18):** a NarratoAI-type tool, its plot summary replaced by our relational
+  thesis — but what the project really needs is still to be thought through together before choosing.
