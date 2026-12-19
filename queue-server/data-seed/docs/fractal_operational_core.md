@@ -2291,3 +2291,29 @@ while it is still writing itself.**
   out of it, not deeper in.
 - **What it gives now:** essays that meet a culture exactly where it is torn, before anyone has named the
   tear.
+
+### Communities that mint their own value — Web3, currency and programmed social credit (Antoine, 2026-12-19, forming — to explore)
+
+**Antoine's thread:** in the web that is coming, the community becomes the central entity — more than
+the platform, more than the individual profile. Any entity can define its own currency, and a currency
+is a value system made visible: what this community rewards, what it punishes, what it is for. Each
+community will program its own social credit — not one state score imposed from above, but thousands of
+local ones, each the community's values written into code. Crypto's wild world belongs in this
+conversation because it is intimately tied to community. Mastering relational geometry with powerful AI
+means being able to grow such communities very rapidly, because AI can execute the vision.
+
+**How it lands in the paradigm (first reading, to be developed together):**
+- **Ontological:** a community is an entity in the full sense — it maintains itself, has a boundary,
+  fragments inside. Its currency is its self-maintenance made explicit.
+- **Semantic:** the currency and its rules are the community's meaning written as code — the value
+  system no longer implied in how people talk, but executed.
+- **Analogical:** a token economy, a family's unspoken ledger of debts and favours, and a nation's money
+  are one shape at three scales.
+- **Relational geometry inside:** the reward rules decide which bonds get stronger and which get
+  punished — the Frustration Seismograph could read a community's tear in its own rules, and show where
+  a programmed credit system quietly builds a scapegoat into the code.
+- **The two faces:** the same instrument that lets a community grow around what it truly values can
+  build a social credit cage. The ethic applies here first.
+- **Still open:** how fast communities form with AI executing, what QNE would build here (a tool, a
+  community of its own, a currency for the Mirror Channel's audience?), and how Web2 communities differ
+  from Web3 ones in their geometry.
