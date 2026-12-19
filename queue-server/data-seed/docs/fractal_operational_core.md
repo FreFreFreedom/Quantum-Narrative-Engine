@@ -2150,3 +2150,23 @@ databases (a memory built for links)** — candidate instruments for studying **
 relational geometry**: a family, a kitchen or a cast stored as a web of parts and pulls, its
 shape compared with other webs (shape-matching), and the places where two shapes stop fitting
 found (seam-finding — the sheaves entry on the mathematical-instruments shelf). Not built.
+
+### The Mirror Channel — automatic video essays of relational geometry (Antoine's idea, 2026-12-18, forming)
+Antoine: automatic extraction of the relational architecture in films (rented GPUs), turned into
+video essays built from the exact clips that carry the shape, adapted to each social platform, to
+grow a community. The public face of the engine: each essay is one shape, shown in the films that
+carry it. Not a channel of auto-generated clips — the machine finds the shape and the evidence;
+Antoine writes the thesis and gives the voice (that split is what keeps it his, alive, and allowed).
+The pipeline: watch (timed speech, scene cuts, shot descriptions, who turns away) → map (parts,
+pulls, truces, who carries the load) → a thesis shape across several films → clips chosen **in a
+deliberate order** (the Order Lab finding becomes an editing tool) → rough cut → his narration →
+60-second vertical, 15–25 minute long form, image carousels, French and English → comments read as
+data. **The community is the deepest part:** "this is my family", "I was the Sugar" — each
+recognition tests whether a shape is real in lived lives, a living crowd study feeding the semantic
+layer. Later instrument: **"find your film"** — someone describes their family's shape anonymously
+and the engine answers with the films that share it; a mirror, never a diagnosis. Constraints as
+architecture: short clips always woven into commentary (criticism and review), human thesis and
+voice (platforms bury mass-automated content). First test: "Chef David is Donna in a chef's
+jacket" from his own *Bear* files. Anchor: Cinema Therapy shows the hunger; nobody finds the
+geometry by machine across films and shows the shape itself. Market/ICP brief for the colleague's
+lead machine: `~/Projects/ai-consulting/prompt-content-icp.md`.
