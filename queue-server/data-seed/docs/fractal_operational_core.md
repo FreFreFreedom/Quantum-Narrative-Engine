@@ -2209,3 +2209,22 @@ shows a mediator where to send care and an operation where to push (contemporary
 The tool is simple (two camps, warm or hostile); one cast is instant on an ordinary computer. Its power
 comes from depth of extraction, scale of comparison, and quantum hardware for the largest webs.
 First real step: the Berzatto family as a few dozen bonds through the tool.
+
+### The Mirror Channel — market findings (2026-12-18)
+Read-only market research (full report: `~/Projects/ai-consulting/content/content-market.md`;
+124 creators, 150 top videos, 51 communities, ~12,000 comments read in aggregate, 639 local places).
+- **The gap is real:** nobody shows the same relational shape across several films, or across fiction
+  and real life. Cinema Therapy works one film at a time; family/trauma channels almost never use
+  film (0.1% of their comments mention one). Viewers connect patterns across contexts on their own
+  (3–6% of comments: "this happened at work", "our society is like this") but no creator organizes it,
+  and they almost never use role words (scapegoat, caretaker, golden child: under 0.5%) even while
+  describing exactly those roles.
+- **The ideal audience:** people who love psychological readings of shows AND are healing their own
+  family — today they watch two separate worlds of channels. Family-healing viewers engage most
+  personally (20% of comments recognize their family, 31% themselves).
+- **French is almost empty:** French family-psychology channels are large but never use film; the only
+  French character-psychology channel (Autopsie du Personnage) has 27k subscribers; no such creator in Québec.
+- **Paid work later:** Québec City + Lévis therapists and coaches who already run groups (106 of 346),
+  then libraries, cinemas (Le Clap, Cartier, Beaumont, Lido) and community centres.
+- **What draws views:** rare, very long essays (1.5–2 h) lead views per video; clinician "explains"
+  videos run 25–35 min; Shorts get about a fifth of a long video's views. English is ~10× bigger everywhere.
