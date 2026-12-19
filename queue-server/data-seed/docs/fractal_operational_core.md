@@ -2267,3 +2267,27 @@ no maintained tool ships any of these. Every project below stops one step before
   undecided states, the camera's evidence — a film, not a photograph. Use theirs as a laboratory and a ruler.
 - **Video tool (Antoine, 2026-12-18):** a NarratoAI-type tool, its plot summary replaced by our relational
   thesis — but what the project really needs is still to be thought through together before choosing.
+
+### The culture seismograph — quantum tools on social media (Antoine, 2026-12-19, forming)
+
+**Plugged into social media, the quantum instruments stop reading a story and start reading a culture
+while it is still writing itself.**
+
+- **What is reachable now:** YouTube, Reddit's archive (Arctic Shift) and Bluesky are open on the
+  colleague's machine; Instagram numbers follow once the Meta developer step clears. Millions of public
+  conversations — what people fight about, cling to, give up on.
+- **A film has six bonds; a culture has millions.** Communities love, mock, ignore and borrow from each
+  other — the same signed web as a family, only vast. At that size finding the tear is the exact problem
+  the D-Wave annealers were built for: the possible arrangements explode and a normal computer starts
+  guessing. This is where quantum stops being decoration.
+- **The Frustration Seismograph becomes a weather map:** where a culture is torn — two loyalties nobody
+  can hold at once ("my family" against "my healing") — and which groups carry the strain.
+- **Undecided minds at the scale of a crowd:** quantum cognition says a person stays undecided until
+  something forces the choice; scaled up, a whole population hovers before an event "decides" it. The
+  instrument would see the hovering — a mood not yet chosen, and which word or story would tip it.
+- **The danger is the same instrument as cognitive warfare:** whoever sees the hovering can push it. So
+  the ethic is the design — read the weather, never the person (groups only, never individuals); never
+  steer; hand the map back. The Mirror Channel shows people the shape they are caught in, so they can step
+  out of it, not deeper in.
+- **What it gives now:** essays that meet a culture exactly where it is torn, before anyone has named the
+  tear.
