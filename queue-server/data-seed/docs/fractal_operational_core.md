@@ -2182,3 +2182,30 @@ kinship search is a matching problem (every position against every other); ordin
 100–1,000 films, quantum hardware is an experiment at the largest scale. **Depth is the point** —
 he wants deep extraction, not generic roles: watching (gaze, body), not only reading; his lens as the
 rubric; one pass per rung of the depth ladder; calibrated by hand on ~20 films he knows deeply.
+
+### The Frustration Seismograph — stories through D-Wave's structural-imbalance tool (2026-12-18, forming)
+A real, free instrument on real quantum hardware: D-Wave's software (Ocean, `structural_imbalance`)
+takes a web whose bonds are warm (love, loyalty, alliance) or hostile (resentment, betrayal, rivalry),
+finds the two-camp split that leaves the fewest contradicting bonds, and returns **the hidden camps**
+and **the frustrated bonds** — warm ties across the line, hostile ties inside a camp: the relationships
+that cannot be at peace in any arrangement. Frustration is where "my friend's friend is my friend"
+breaks — where drama, trauma and history live. Already used on militant networks (Los Alamos) and on
+Twitter's COVID debate (polarization, then repair aimed at the violating edges).
+**Run through films and books (thought experiment, untested):** the web rebuilt scene by scene or
+chapter by chapter, the tool run across the timeline. What comes out: **the tearing bond** (the tie
+carrying the family's contradiction); **the scapegoat signature** (one character attached to most
+frustrated bonds); **the frustration curve** — reconciliation (falls because a bond changes sign),
+tragedy by expulsion (falls only because someone leaves or dies), the frozen family (never falls);
+**kinship across worlds** (a family's expulsion curve matching a nation's exile of a minority —
+fiction and non-fiction comparable by shape); **a library of resolutions** (forgiveness, shared enemy,
+witness, sacrifice) by culture, era, genre.
+**Applications:** a writer's frustration map of a draft; Mirror Channel essays showing one tearing bond
+across five films; a private family mirror (own machine, never a diagnosis); team maps with consent;
+civic repair aimed at the precise bond that tears; teaching literature by relational geometry; seeding
+the Living Corpus with real story shapes.
+**The knife-edge:** this sits on the border of what militaries call cognitive warfare — the same map
+shows a mediator where to send care and an operation where to push (contemporary fiction circles it:
+*Devs*, *Westworld*'s Rehoboam). **QNE's choice: hand the map back to the people inside it.**
+The tool is simple (two camps, warm or hostile); one cast is instant on an ordinary computer. Its power
+comes from depth of extraction, scale of comparison, and quantum hardware for the largest webs.
+First real step: the Berzatto family as a few dozen bonds through the tool.
