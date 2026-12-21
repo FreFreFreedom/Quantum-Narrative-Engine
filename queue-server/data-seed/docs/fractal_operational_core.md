@@ -2317,3 +2317,34 @@ means being able to grow such communities very rapidly, because AI can execute t
 - **Still open:** how fast communities form with AI executing, what QNE would build here (a tool, a
   community of its own, a currency for the Mirror Channel's audience?), and how Web2 communities differ
   from Web3 ones in their geometry.
+
+### The mirror — a library of relational beats, and stories driven from inside (Antoine, 2026-12-21, forming)
+
+- **The beat as atom.** Store each indexed moment (film, series, comment thread, GIF) as a structured
+  *relational beat* — the move one person makes on another (a concession, a deflection, a silence that
+  wins the room), its setup, its cost, who holds the room before and after — not as a raw quote. Atoms
+  combine: "a concession + a status flip + a silence after" returns moments, not titles. Two layers per
+  beat: the dramatic (timing, pause, gaze, the room) and the forensic (what the move does).
+- **What exists is only pieces:** Gottman's SPAFF (a hand-coded manual of couples' moves — contempt,
+  defensiveness, stonewalling, repair), FACS (face muscles), MovieGraphs (clip situations), TV Tropes
+  (story types), screenwriting beat sheets (plot slots). Nobody joins one move across scenes, films and
+  scales.
+- **GIFs are beats that escaped their film:** two seconds borrowed by millions as a ready-made stance —
+  Scale Echo in the wild, the culture adopting a defense. Stance, not arc. (Tenor's API closed
+  2026-06-30; GIPHY still offers a free rate-limited key.)
+- **Plot beats + relational beats.** Beat sheets ("Save the Cat") say *when* a story turns; relational
+  beats say *how and why*. Joined across many films, the hypothesis: the inciting incident triggers a
+  defense, the midpoint is where it starts working against the person, the dark night is where it
+  fails, the climax is the first move they could not make before. Plot is the outer shape of an
+  **integration arc**.
+- **Stories driven from inside.** Not "what happens next" but "what does this person protect, and what
+  will it cost them": wound → armor → cost → pressure (events chosen to press exactly on the cost) → the
+  new move. The outside is the inside made visible — the paradigm's claim that an entity's interior
+  generates the world it meets, applied to narrative. Today's AI story tools fill plot beat sheets,
+  which is why they read correct and hollow; this engine starts from the armor.
+- **The mirror (his favourite).** He describes a moment from his own life; it returns the films where
+  the same beat happens, and what came after — several ways out. Its generative form: it writes a story
+  for his exact armor, in his kind of room, where the character reaches the dark night and makes the move
+  he has not made yet. Not advice — rehearsal. Design rule, not caveat: it must show the cost of the
+  armor, never only its comfort, or it becomes flattery.
+- **Sibling: the carousel machine** — one beat query becomes a cross-film post (the "shape card").
