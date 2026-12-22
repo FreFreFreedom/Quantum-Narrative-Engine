@@ -2348,3 +2348,46 @@ means being able to grow such communities very rapidly, because AI can execute t
   he has not made yet. Not advice — rehearsal. Design rule, not caveat: it must show the cost of the
   armor, never only its comfort, or it becomes flattery.
 - **Sibling: the carousel machine** — one beat query becomes a cross-film post (the "shape card").
+
+### The big picture — one app built around the moment people change (Antoine, 2026-12-21)
+
+**One idea at the centre.** People don't change because of what happens to them. They change when
+their armor meets the right pressure, and they find a move they couldn't make before. The app is a
+machine built around that moment; everything else is a way to find it, see it, share it, or rehearse it.
+
+**The heart: the beat library.** Every moment it reads is stored as a move, not a quote — films,
+series and books; comment threads, GIFs and creators' clips; one day, his own life. A move means who
+reached, who withdrew, what it cost, and who held the room after. Millions of moves, from Bergman to a
+Reddit thread. One move can be followed across a marriage, a company and a nation — Scale Echo, made
+searchable.
+
+**Five powers on top of it.**
+- **The search** — ask for a shape, not a title: "someone apologizing to end the conversation, not to
+  repair it." It returns the moments where that happens, across every medium.
+- **The mirror** — describe a moment from your life; it shows the films where the same beat happens,
+  and every way out the stories found. Then it writes one for you: a character with your armor who
+  makes the move you haven't made yet. Rehearsal, not advice.
+- **The storyteller** — stories generated from the inside: a wound, an armor, pressure chosen to test
+  it, and the new move. Not plot slots. The first AI fiction built from how people change.
+- **The seismograph** — watches the culture learn new defenses: a beat born in a film, borrowed as a
+  GIF, hardening into comment-section armor. A new coping move seen the month it forms.
+- **The carousel machine** — any shape becomes a post: one question, five scenes, the pattern named.
+  His public voice, fed by the library.
+
+**One scene of it working.** A woman types: "Whenever my father calls, I become twelve again." The
+library answers with the move — the adult child who goes small to keep the peace. It shows three films
+where that beat lives, then a stretch of one series where someone finally stays adult on the phone. It
+traces the same shape in a company founder still asking a mentor's permission. Then it offers her a
+short story: a daughter, a call, a silence held one second longer than usual. She doesn't get
+diagnosed. She gets accompanied.
+
+**The real power.** Search engines map what humans know. This maps what humans do to each other under
+pressure, and what frees them. No platform builds it, because its subject is the very place every
+platform profits from: our armor.
+
+**The ethic it commits to:** every reading shows the cost of the armor, never only its comfort. A
+library of defenses, built to help people put them down.
+
+*Complement from Gemini the same day (given the full context): beats combine "like chords"; the
+mirror's power is compounding — it sharpens over years, one film at a time; and its one real risk is
+mistaking a clean pattern for a final verdict on a person.*
