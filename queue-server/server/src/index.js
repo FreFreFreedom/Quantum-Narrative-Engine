@@ -334,6 +334,8 @@ const ALLOWED_ORIGINS = [
   // and right-clicked images into the Library. CORS is not auth — it signs in with the
   // password like the app does and carries an ordinary session token.
   /^chrome-extension:\/\/[a-p]{32}$/,
+  // The same extension's phone copy, in Firefox for Android (2026-12-21): bits sync.
+  /^moz-extension:\/\/[0-9a-f-]{36}$/,
 ];
 app.use(cors({
   origin(origin, callback) {
