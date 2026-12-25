@@ -199,6 +199,31 @@ export function conversationsRoutes() {
     res.json({ imdbId: f.imdbId || '', cover: f.poster || '' });
   }));
 
+  // Themes for films IMDb says little about (the extension's film page, 2026-12-25): the fast
+  // free writer picks, for each film, the themes from his fixed list that clearly fit. The
+  // extension keeps the answer per film, so each film is asked about once.
+  router.post('/film-themes', asyncHandler(async (req, res) => {
+    const names = (Array.isArray(req.body?.themes) ? req.body.themes : []).map((t) => String(t).slice(0, 40)).filter(Boolean).slice(0, 80);
+    const films = (Array.isArray(req.body?.films) ? req.body.films : []).slice(0, 12)
+      .map((f) => ({ tt: String(f?.tt || '').slice(0, 12), title: String(f?.title || '').slice(0, 160), year: String(f?.year || '').slice(0, 4), plot: String(f?.plot || '').slice(0, 700) }))
+      .filter((f) => /^tt\d+$/.test(f.tt) && f.title);
+    if (!names.length || !films.length) return res.json({ themes: {} });
+    const out = await thinking.writerText({
+      feature: 'summary', maxTokens: 1500, timeoutMs: 45_000, label: 'films:themes',
+      prompt: [
+        'For each film below, pick the themes from THE LIST that are clearly at the heart of it — what it is about inside, its relationships, wounds, inner life, power and moral weight, and how it feels. Pick 0 to 5 per film, only ones you are sure of from what you know of the film. Never invent a theme outside the list. If you do not know a film, give it an empty list.',
+        'Answer with JSON only, no prose: {"tt0000000": ["Theme", ...], ...}',
+        'THE LIST: ' + names.join(' | '),
+        'FILMS:', ...films.map((f) => `${f.tt} — ${f.title}${f.year ? ' (' + f.year + ')' : ''}${f.plot ? ': ' + f.plot : ''}`),
+      ].join('\n\n'),
+    });
+    let parsed = {};
+    try { parsed = JSON.parse(String(out?.text || '').replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch (_) { parsed = {}; }
+    const allowed = new Set(names), themes = {};
+    for (const f of films) { const v = parsed[f.tt]; if (Array.isArray(v)) themes[f.tt] = v.map(String).filter((t) => allowed.has(t)).slice(0, 5); }
+    res.json({ themes, ok: !!out?.text });
+  }));
+
   // A book card for a book the Library does not hold yet (the Pulitzer panel):
   // the catalogue facts, the Amazon stars, and "What it is" written as on a Library card.
   router.get('/book-facts', asyncHandler(async (req, res) => {
