@@ -4026,6 +4026,7 @@ export async function handoffToQueue(convoId, { title = null, prompt = null, eng
 // and the Room's memory reads it like any other. Saving the same chat again only adds
 // the messages that came since — keyed by Gemini's own chat id — so nothing doubles
 // and anything he added in the Room afterwards stays where it is.
+// He can also tick only some messages; the rest can come later.
 export function importExternalChat({ source = 'gemini', chatId, title = '', turns = [] } = {}) {
   if (!db) return { error: 'no_db' };
   const id = String(chatId || '').trim().slice(0, 120);
@@ -4045,7 +4046,10 @@ export function importExternalChat({ source = 'gemini', chatId, title = '', turn
   }
   const meta = JSON.stringify({ from: source });
   const had = db.prepare(`SELECT COUNT(*) AS n FROM convo_messages WHERE convo_id=? AND meta=?`).get(convo.id, meta).n;
-  const fresh = clean.slice(had);
+  // Skips what is already there by its words, not by position: he may save only
+  // the messages he ticks (2026-12-27), then tick others later.
+  const saved = new Set(db.prepare(`SELECT text FROM convo_messages WHERE convo_id=? AND meta=?`).all(convo.id, meta).map((r) => r.text));
+  const fresh = clean.filter((m) => !saved.has(m.text) && saved.add(m.text));
   const insert = db.prepare(`INSERT INTO convo_messages (id, convo_id, role, kind, text, meta, created_at) VALUES (?,?,?,?,?,?,?)`);
   const t0 = Date.now();
   fresh.forEach((m, i) => insert.run(randomUUID(), convo.id, m.role, 'chat', m.text, meta, new Date(t0 + i).toISOString()));
