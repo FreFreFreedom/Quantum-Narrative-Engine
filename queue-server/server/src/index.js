@@ -82,6 +82,8 @@ import { showLookupRoutes } from './routes/showLookup.js';
 import { extBackupRoutes, bindExtBackup } from './routes/extBackup.js';
 import { kindleRoutes } from './routes/kindle.js';
 import { bindKindle } from './services/kindle.js';
+import { geminiDocRoutes } from './routes/geminiDoc.js';
+import { bindGeminiDoc, startGeminiDocSync } from './services/geminiDoc.js';
 import { connectionsRoutes } from './routes/connections.js';
 import { dashboardRoutes } from './routes/dashboard.js';
 import { bindDashboardDb } from './services/dashboard.js';
@@ -161,6 +163,7 @@ bindWordRoots(db);
 bindShowLookup(db);
 bindExtBackup(db);
 bindKindle(db);
+bindGeminiDoc(db);
 bindWatching(db);
 bindChaptersDb(db);
 bindPromptHelperDb(db);
@@ -451,6 +454,7 @@ app.use('/api/convos', requireAuth, conversationsRoutes());
 app.use('/api/screen', requireAuth, showLookupRoutes());
 app.use('/api/ext-backup', requireAuth, extBackupRoutes());
 app.use('/api/kindle', requireAuth, kindleRoutes());
+app.use('/api/gemini-doc', requireAuth, geminiDocRoutes());
 app.use('/api/watching', requireAuth, watchingRoutes());
 app.use('/api/recommendations', requireAuth, recommendationRoutes());
 app.use('/api/passages', requireAuth, passagesRoutes());
@@ -500,3 +504,6 @@ if (process.env.RUN_QUEUE_SELFTEST === '1') {
 server.listen(PORT, () => {
   console.log(`fmcns-queue-server listening on :${PORT}`);
 });
+// The Gemini doc rewrite (services/geminiDoc.js). Silent unless this DB holds its address,
+// and never on the review runner's ephemeral boot.
+if (process.env.WARMUP_DISABLED !== '1' && !process.env.PREVIEW_TASK_ID) startGeminiDocSync();

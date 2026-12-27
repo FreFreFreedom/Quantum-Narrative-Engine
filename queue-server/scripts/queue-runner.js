@@ -204,25 +204,8 @@ const CLAUDE_LANE_ENABLED = process.env.CLAUDE_QUEUE !== '0';
 // a failed post is logged and the runner moves on.
 const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL || '';
 
-// What the Room has learned, sent to a Google Doc his Gemini skill "antoine-qne" reads
-// (his ask, 2026-12-26). The Doc lives in his own Google account and is rewritten by a
-// small Apps Script ("QNE to Gemini") that takes the text with a secret key. Only sent
-// when the text changed, so the 5-minute mirror tick costs nothing most of the time.
-const GEMINI_DOC_URL = process.env.GEMINI_DOC_URL || '';
-const GEMINI_DOC_KEY = process.env.GEMINI_DOC_KEY || '';
-let geminiDocSent = '';
-async function pushGeminiDoc(facts) {
-  if (!GEMINI_DOC_URL || !GEMINI_DOC_KEY) return;
-  const body = renderVisionFrom(facts).split('\n');
-  const start = body.findIndex((l) => l.startsWith('## '));
-  const text = ['# What the Room has learned with Antoine', '',
-    'Ideas about his paradigm, worked out in his conversations in the app. Rewritten automatically whenever the Room learns something new.', '',
-    ...(start >= 0 ? body.slice(start) : body)].join('\n');
-  if (text === geminiDocSent) return;
-  const r = await fetch(GEMINI_DOC_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ key: GEMINI_DOC_KEY, text }) });
-  const j = await r.json().catch(() => ({}));
-  if (j.ok) { geminiDocSent = text; console.log(dim('  gemini: the Room\'s ideas sent to the Google Doc')); }
-}
+// The Google Doc his Gemini skill reads is rewritten by the server itself
+// (services/geminiDoc.js, 2026-12-27) — no longer from here.
 const APP_URL = (process.env.APP_URL || 'https://quantum-narrative-engine-production.up.railway.app').replace(/\/$/, '');
 
 async function slackNotify(text) {
@@ -2236,7 +2219,6 @@ async function mirrorToRepo() {
   } catch { /* leave the memory alone this tick */ }
   if (Array.isArray(facts) && facts.length) {
     files.push(...mindFiles(facts));
-    pushGeminiDoc(facts).catch(() => {});
     const vision = facts.filter((f) => f.kind === 'vision').length;
     said.push(`${facts.length} remembered fact(s)${vision ? `, ${vision} of them the paradigm` : ''}`);
     // Memory mirror has fixed filenames (mind.md, vision-from-the-room.md) — no pruning needed.
