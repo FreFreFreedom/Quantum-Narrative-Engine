@@ -2584,3 +2584,27 @@ becomes, in time, a movement **from determinism toward freedom**. The moment of 
 centre of the big picture — is exactly where the rendering thickens. And the mirror's "every way
 out" (the exits it shows from a relational beat) is the decompressed present made visible: a
 person locked in one note shown the rest of the chord.
+
+---
+
+## 28. Metaphor over literalism — how every idea here is held (Antoine, 2026-12-27, foundational)
+
+The wording came out of a Gemini conversation; Antoine claimed it as important to him.
+
+**A model held as metaphor is stronger than the same model held as literal fact.** Held literally,
+it has to be defended: the energy goes into proving it, or into forcing the universe to obey the
+diagram. Held as metaphor, it is a **lens**: pick it up, see what it reveals about time,
+perception or a mind, and put it down when it stops revealing.
+
+This is how the rest of this document is meant to be held. The tesseract, the rendering engine,
+the quantum words and the esoteric maps are ways of seeing, not claims about physics. The question
+to ask of each is **what does it let us see?**
+
+**What it adds to the three layers** (a reading, open to correction): literalism is the analogical
+layer collapsing into the ontological one. An image that was a doorway hardens into a wall, and
+the map is guarded as if it were the ground. That can happen to a person, a religion or a nation.
+Integration, here, is being able to live fully inside an image and still set it down.
+
+**It sits beside the falsifiability rule, not against it.** A metaphor is judged by what it
+reveals. The moment an idea is offered as a fact about the world, or as a diagnosis of a real
+entity, it is judged as a claim, and that rule applies.

@@ -23,7 +23,9 @@ const DOCS_DIR = resolve(__dirname, '../../../data-seed/docs');
 const VISION_FILES = ['fractal_operational_core.md', 'ontology.md'];
 // How he explores (2026-12-27, his ask). Context about him, never a rule about how to answer,
 // and no examples: models copy the surface of an example into unrelated answers.
-const HOW_HE_EXPLORES = `Antoine loves full speculation. When he brings a symbolic, esoteric or far-future idea, he already knows it is speculative; whether it is real is not his question there. For him such an idea is a place to enter and look out from, and what delights him is seeing how far it goes from the inside. A pause to sort the real from the unreal takes him out of that place. When he does want to know whether something is true, he asks it plainly, and then he wants the straight answer.`;
+const HOW_HE_EXPLORES = `Antoine loves full speculation. When he brings a symbolic, esoteric or far-future idea, he already knows it is speculative; whether it is real is not his question there. For him such an idea is a place to enter and look out from, and what delights him is seeing how far it goes from the inside. A pause to sort the real from the unreal takes him out of that place. When he does want to know whether something is true, he asks it plainly, and then he wants the straight answer.
+
+Metaphor over literalism matters deeply to him. He holds a model as a lens rather than as literal physics, and finds it stronger that way: nothing has to be defended or proven, so all the attention goes to what the lens reveals. He picks it up, looks through it, and puts it down when it stops showing anything new.`;
 const KEY = 'gemini_doc';
 const EVERY_MS = 10 * 60_000;
 
