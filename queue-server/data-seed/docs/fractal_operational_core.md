@@ -2426,6 +2426,66 @@ cartographer of relational geometry** — they set the initial wounds, close the
 story follows from the shape. His own role is the editor's: seeing the shape by putting things
 side by side.
 
+### Trauma-rooted attachment styles — the shape one person brings
+
+The smallest unit of relational geometry is **one person's attachment style**: the way they learned,
+as a child, to stay close to the people they depended on. It is never a personality trait. It is a
+survival strategy that hardened, and it carries the wound that made it:
+
+- **Anxious** — love came unpredictably, so closeness must be chased and checked. The wound:
+  abandonment. The armour: clinging, monitoring, over-giving.
+- **Avoidant** — needing was met with coldness or punishment, so needing was switched off. The wound:
+  engulfment or neglect. The armour: hyper-independence, distance, "I'm fine".
+- **Disorganized (fearful)** — the source of comfort was also the source of fear. The wound: a home
+  that was both refuge and danger. The armour: pull close, then push away, often in the same hour.
+- **Secure** — the shape left when the wound is integrated, or was never cut: closeness and freedom
+  held at once.
+
+In the paradigm, an attachment style is **a part's position learned before the person could choose**
+— the starting vector each character walks into the web with. Two people bring two vectors; what they
+build together is the dynamic.
+
+### Trauma-rooted relational dynamics — the shape two or more people make
+
+A **trauma-rooted relational dynamic** is the web two (or more) wounds weave when they meet. Antoine's
+key insight (Room, 2026-11-28 → 12-04): the outcome is almost precise — a given childhood wound pulls
+toward a given partner and a given role, and the same loop repeats until someone sees it. The
+dynamics the Room has worked with so far:
+
+- **The anxious–avoidant trap** — one chases, the other flees, and each one's move feeds the other's
+  fear. The most common shape in fiction and in life.
+- **Codependent and narcissist** — one manages the other's moods to feel worthy; the other uses
+  success, control or an explosive exit to escape suffocation (read in *Scenes from a Marriage*:
+  Jonathan the caretaker, Mira's flight).
+- **The parentified caretaker and the irresponsible partner** — a child who had to parent their
+  parents grows into an adult who "mothers" a partner who never grew up; the familiar burden feels
+  like love.
+- **The absorber** — one person silently holds the whole system's stress (Cleo in *Roma*, Sugar in
+  *The Bear*).
+- **The Dupe Pattern** (Teal Swan's name, which he brought into the Room) — the engine behind the bad
+  versions of every loop: **people date each other's coping mechanisms, not each other's souls.** A
+  wound splits a person into a competent surface and a starving inner part; each partner falls for
+  the other's surface, and the hidden needs come out later as "this is not the relationship I signed
+  up for".
+
+**Wound and antidote.** A text Antoine brought (Teal Swan's six partnership dynamics) maps each
+childhood deficit to the relationship shape that would answer it: the traditional homemaker and
+provider (escaping financial chaos), the total power exchange caretaker (healing neglect through
+total containment), the autonomous living-apart couple (defending against enmeshment), the nomadic
+adventure (fleeing stagnation), the steady teammate (replacing parentification with fifty-fifty
+reliability), the communal mission (curing the outsider wound with a shared purpose). The Room read
+them as **stations on a healing path**, not fixed boxes.
+
+**Accident versus architecture.** The same shape can be a trap or a home. When it happens by
+accident — unhealed parts choosing — it re-enacts the childhood wound and feels like a cage. When it
+is seen, named and chosen by both, the very same shape becomes a designed structure and can heal.
+That difference — unconscious repetition or conscious choice — is what the mirror is for.
+
+**How this sits in relational geometry:** attachment style is the vector one part brings; the
+dynamic is the web the vectors make; the family, kitchen, company or nation is the same web at a
+larger scale; and integration is the moment a part stops repeating its learned position and makes a
+new move.
+
 **Where it already lives in this document:** the Living Corpus, the Mirror Channel (the public face,
 whose page is named *Relational Geometry*), Character kinship (two characters are kin when they hold
 the same position in different webs), the Frustration Seismograph, the mirror (a library of
