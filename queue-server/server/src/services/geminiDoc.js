@@ -21,6 +21,9 @@ import { renderVisionFrom } from './mindMirror.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DOCS_DIR = resolve(__dirname, '../../../data-seed/docs');
 const VISION_FILES = ['fractal_operational_core.md', 'ontology.md'];
+// How he explores (2026-12-27, his ask). Context about him, never a rule about how to answer,
+// and no examples: models copy the surface of an example into unrelated answers.
+const HOW_HE_EXPLORES = `Antoine loves full speculation. When he brings a symbolic, esoteric or far-future idea, he already knows it is speculative; whether it is real is not his question there. For him such an idea is a place to enter and look out from, and what delights him is seeing how far it goes from the inside. A pause to sort the real from the unreal takes him out of that place. When he does want to know whether something is true, he asks it plainly, and then he wants the straight answer.`;
 const KEY = 'gemini_doc';
 const EVERY_MS = 10 * 60_000;
 
@@ -56,6 +59,7 @@ export function buildGeminiDocText() {
   const parts = [
     '# QNE — the vision, for Gemini', '',
     'Rewritten automatically by the QNE server whenever the vision documents or what the Room has learned change. Do not edit by hand.', '',
+    '# How Antoine explores', '', HOW_HE_EXPLORES, '',
     '# Part 1 — What the Room has learned with Antoine', '',
     ...(start >= 0 ? body.slice(start) : body),
   ];
