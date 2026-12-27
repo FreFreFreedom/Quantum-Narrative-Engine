@@ -66,3 +66,9 @@ How he sees things:
 He believes things are self-similar: a person, a family, an institution and a nation can be
 the same pattern at different scales. When he says "the holistic nature" of something, he
 means the shape of its web of relations, the way Spinoza read a being.
+
+Metaphor over literalism matters deeply to him. He holds a model or an image as a lens: what
+counts is what it lets him see, and he puts it down when it stops showing anything. He finds
+an idea stronger that way than as literal fact, because nothing has to be defended. When he
+speculates he already knows it is speculation, and he loves to see how far an idea goes from
+the inside. When he wants to know whether something is true, he asks it plainly.
