@@ -4,6 +4,7 @@ import { Router } from 'express';
 import * as mind from '../services/mind.js';
 import { KINDS } from '../services/mind.js';
 import { asyncHandler } from '../lib/asyncHandler.js';
+import { importExternalChat } from '../services/conversations.js';
 
 // KINDS is imported, never re-declared. This file used to keep its own copy of the
 // list, and it drifted the moment `vision` was added to mind.js: the service
@@ -146,6 +147,16 @@ export function mindRoutes() {
   // held paradigm material that would never be extracted otherwise. Safe to repeat:
   // saveFact() dedups on the normalised text, so a re-read of ground already
   // covered writes nothing.
+  // "Save to QNE" from Gemini: the chat becomes a Room conversation, then the
+  // memory reads it at once (not after three more of his messages, which a saved
+  // chat will never get). Body: { source, chatId, title, turns: [{role, text}] }.
+  router.post('/import-chat', asyncHandler(async (req, res) => {
+    const out = importExternalChat(req.body || {});
+    if (out.error) return res.status(400).json(out);
+    if (out.added) mind.harvest(out.convoId, { force: true });
+    res.json(out);
+  }));
+
   router.post('/harvest', asyncHandler(async (req, res) => {
     const b = req.body || {};
     if (!b.convoId) return res.status(400).json({ error: 'convoId_required' });

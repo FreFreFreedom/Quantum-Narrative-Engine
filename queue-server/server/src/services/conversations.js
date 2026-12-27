@@ -4019,3 +4019,40 @@ export async function handoffToQueue(convoId, { title = null, prompt = null, eng
   broadcastAll('queue:updated', {});
   return { ok: true, prompt: created };
 }
+
+// A conversation he had in Gemini, saved into the Room with one click ("Save to QNE",
+// the browser extension's pill in Gemini's top bar; his ask, 2026-12-26). It becomes
+// an ordinary open conversation titled "Gemini · …", so he can find and continue it,
+// and the Room's memory reads it like any other. Saving the same chat again only adds
+// the messages that came since — keyed by Gemini's own chat id — so nothing doubles
+// and anything he added in the Room afterwards stays where it is.
+export function importExternalChat({ source = 'gemini', chatId, title = '', turns = [] } = {}) {
+  if (!db) return { error: 'no_db' };
+  const id = String(chatId || '').trim().slice(0, 120);
+  const clean = (Array.isArray(turns) ? turns : [])
+    .map((t) => ({ role: t?.role === 'assistant' ? 'assistant' : 'user', text: String(t?.text || '').trim().slice(0, 40000) }))
+    .filter((t) => t.text);
+  if (!id || !clean.length) return { error: 'empty' };
+  const label = source === 'gemini' ? 'Gemini' : 'Elsewhere';
+  const subjectId = `${source}:${id}`;
+  let convo = db.prepare(`SELECT * FROM convos WHERE subject_type='open' AND subject_id=? AND deleted_at IS NULL`).get(subjectId);
+  if (!convo) {
+    const name = `${label} · ${String(title || '').trim().slice(0, 100) || 'conversation'}`;
+    const cid = randomUUID();
+    db.prepare(`INSERT INTO convos (id, subject_type, subject_id, title, created_by) VALUES (?,?,?,?,?)`)
+      .run(cid, 'open', subjectId, name, 'antoine');
+    convo = db.prepare(`SELECT * FROM convos WHERE id=?`).get(cid);
+  }
+  const meta = JSON.stringify({ from: source });
+  const had = db.prepare(`SELECT COUNT(*) AS n FROM convo_messages WHERE convo_id=? AND meta=?`).get(convo.id, meta).n;
+  const fresh = clean.slice(had);
+  const insert = db.prepare(`INSERT INTO convo_messages (id, convo_id, role, kind, text, meta, created_at) VALUES (?,?,?,?,?,?,?)`);
+  const t0 = Date.now();
+  fresh.forEach((m, i) => insert.run(randomUUID(), convo.id, m.role, 'chat', m.text, meta, new Date(t0 + i).toISOString()));
+  if (fresh.length) {
+    const n = db.prepare(`SELECT COUNT(*) AS n FROM convo_messages WHERE convo_id=? AND role='user' AND kind='chat'`).get(convo.id).n;
+    db.prepare(`UPDATE convos SET turns=?, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?`).run(n, convo.id);
+    broadcastAll('convos:updated', { convoId: convo.id, subjectType: 'open', subjectId });
+  }
+  return { ok: true, convoId: convo.id, added: fresh.length, total: had + fresh.length };
+}
