@@ -2545,3 +2545,42 @@ self-diagnostic, now given two names (Room, 2026-09-09), neither chosen yet:
 - **Reflexive** (meta-analogical): the system watches its own pattern-seeking — which analogies
   you reach for, which scales you always jump, what stays invisible. The shadow of the analogical
   layer.
+
+---
+
+## 27. The rendering-engine premise — time, fragmentation and free will (Antoine with Gemini, 2026-12-27, forming)
+
+From a Gemini conversation ("Vision App Concept"), where Antoine took technology as a metaphor for
+how reality itself works. **The premise:** reality is relational and simultaneous — everything
+happening at once, across scales — and **linear time is the rendering engine**: the interface
+that slows an overwhelming chord into single notes, one after another, so a nervous system can
+take it in. Consciousness is less a generator than a receiver: it tunes into what already moves
+through the field.
+
+**Antoine's step, which makes it part of the paradigm:** if time is rendered, then
+**fragmentation and integration decide how it is rendered.**
+
+- **Fragmentation is a frame-rate drop.** A consciousness split under pressure can process only
+  one survival-critical note at a time. The past bleeds forward; the future feels like a rail you
+  are only catching up to. Seen from inside a fractured system, **determinism is not a theory but
+  the lived physics of low bandwidth** — you cannot see the other notes, so the next one feels
+  inevitable. (This is the Echo in the three-layer reading: recognition misfiring, the past
+  rendered over the present.)
+- **Integration is decompression.** When split parts come back together, the receiver's bandwidth
+  rises: the moment stops being one flat frame pushing from behind and becomes **a thick present
+  with several exits in it**.
+- **Free will is navigational agency.** Not breaking the laws of the field, but **penetrating the
+  moment** deeply enough to see the whole chord, and choosing which note to lock into next. In
+  Antoine's words: when consciousness fractures, time is lived more and more linearly — that is
+  determinism; when it integrates, it becomes free will; integrated, we can navigate the future
+  and all moments by penetrating the moment.
+- **The future as echo.** If everything already is, what is lived may be the echo of a future
+  that has already happened, which one catches up to.
+- **Synchronicity as shared address.** Two people hitting the same relational beat on different
+  timelines are two points of the same web touching one structural address.
+
+**Where it meets the rest of the vision:** the story as movement from fragments toward wholeness
+becomes, in time, a movement **from determinism toward freedom**. The moment of change — the
+centre of the big picture — is exactly where the rendering thickens. And the mirror's "every way
+out" (the exits it shows from a relational beat) is the decompressed present made visible: a
+person locked in one note shown the rest of the chord.
