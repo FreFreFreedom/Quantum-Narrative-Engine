@@ -2491,3 +2491,57 @@ whose page is named *Relational Geometry*), Character kinship (two characters ar
 the same position in different webs), the Frustration Seismograph, the mirror (a library of
 relational beats), and the big picture.
 
+
+---
+
+## 26. The three layers, as the Room deepened them (Antoine, 2026-08 → 2026-10, gathered 2026-12-27)
+
+The ontological, semantic and analogical layers are three acts every entity performs (see "The
+three layers are three acts"). Across many Room conversations Antoine pushed each one further.
+What those conversations settled:
+
+**The layers build on each other** (Room, "Cross-Domain Analogical Reasoning", 2026-09-09). Each
+layer lets you ask questions the one below cannot: the ontology answers *what is there and how is
+it joined*; the semantic layer answers *what it means, what it charges, what it stands against*;
+the analogical layer answers *where else this same shape lives*, whatever its local meaning. The
+analogical move is not decoration: it is **an organ of perception**, the microscope that lets an
+institution too large and too familiar be seen at all (Room, "the nature of 'the nature of'",
+2026-09-25). Asking for "the nature of" something means its holistic nature: how it expresses
+itself across scales and entities, not only how its own discipline names it.
+
+**An ontology is the perceptual architecture of a consciousness** (Room, 2026-10-08). Not a
+database schema: the grid through which an entity decides what is signal and what is noise, what
+is friend and what is threat, what is possible and what is invisible. **A fractured ontology is
+dissociation**: the entity is blind to its own body and at war with its own parts. So healing an
+ontology is integrating a consciousness — at every scale.
+
+**Silos are dissociation at institutional scale** (Room, "Ontology Integration as Institutional Ego
+Work", 2026-10-08). Antoine's reading of Palantir: beneath its sectors, it integrates the
+fragmented ontologies of entities — shadow work done at enterprise scale. His caveat, which is part
+of the paradigm: **the tool does not originate the will, it operationalises it.** Integration makes
+an entity able to act as one mind; what that mind already wants is unchanged. The same reading
+grounds the enterprise application: an ERP is an entity's ontology, and an analogical engine
+pointed at a company's fracture can find its structural twin in another field — a development
+engine, a healing one (Room, 2026-09-07).
+
+**Parental ontology** (Room, 2026-10-12). The family is the first world-generator of a
+consciousness: before a child can think, the parents' nervous systems install what the world is
+(threat or sanctuary), what the self is, what it must do to survive. **A survival heuristic
+passing as reality**, inherited from a bloodline's old dangers — inherited armour. Armour built for
+a siege suffocates in an open meadow. This is where relational geometry's wounds are written in:
+the parental ontology is the ontological layer of the child, drawn by someone else.
+
+**Ontologies evolve.** The substrate of power moves (steel, oil and land, then chips, then
+biology), and the ontology of the substrate evolves with it (Room, "Ontological warfare and the
+evolving substrate", 2026-10-25). In a world of mind-machine interfaces and collectives of
+consciousness, an ontology stops being a fixed map and becomes a living nervous system that
+rewrites its own categories (Room, 2026-10-08).
+
+**Candidates for a layer above the analogical** — the fourth layer sensed in the
+self-diagnostic, now given two names (Room, 2026-09-09), neither chosen yet:
+- **Generative** (morphogenetic): analogy as a rule for making — given a shape of tension, propose
+  what *ought* to exist to resolve it (new institutional forms, roles, stories). From "what else
+  rhymes with this?" to "what should be here, given what this pattern demands?"
+- **Reflexive** (meta-analogical): the system watches its own pattern-seeking — which analogies
+  you reach for, which scales you always jump, what stays invisible. The shadow of the analogical
+  layer.
