@@ -51,21 +51,24 @@
   loops. My work maps multi-scale narrative cartographies where every node—real or
   imagined—can reveal deeper structural truths."
 
+  The rest of the portrait is out of the box too, his call 2026-12-27: the box was found
+  empty, and asked whether to put it back he said no. Kept here, not sent:
+
+  What drives him:
+
+  He reads families, companies, nations and civilizations as living minds, each with its
+  own conscious design and its own hidden drives. Stories, films and imagined worlds are
+  where he finds what a society has hidden from itself, and how what it hurts and what it
+  remembers keep shaping its power.
+
+  How he sees things:
+
+  He believes things are self-similar: a person, a family, an institution and a nation can be
+  the same pattern at different scales. When he says "the holistic nature" of something, he
+  means the shape of its web of relations, the way Spinoza read a being.
+
   Body starts after this comment.
 -->
-
-What drives him:
-
-He reads families, companies, nations and civilizations as living minds, each with its
-own conscious design and its own hidden drives. Stories, films and imagined worlds are
-where he finds what a society has hidden from itself, and how what it hurts and what it
-remembers keep shaping its power.
-
-How he sees things:
-
-He believes things are self-similar: a person, a family, an institution and a nation can be
-the same pattern at different scales. When he says "the holistic nature" of something, he
-means the shape of its web of relations, the way Spinoza read a being.
 
 Metaphor over literalism matters deeply to him. He holds a model or an image as a lens: what
 counts is what it lets him see, and he puts it down when it stops showing anything. He finds
