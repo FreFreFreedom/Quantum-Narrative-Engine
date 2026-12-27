@@ -9,6 +9,10 @@ future session develops the vision further, add to this file rather than re-deri
 chat. Anything here can be corrected; say so inline and date it, the way the rest of this
 repo does.
 
+**Its name: relational geometry.** Antoine's own name for the whole paradigm (2026-12). When he
+says "relational geometry", he means everything in this document — see the section "Relational
+geometry — the name of the paradigm" at the end.
+
 Companion docs: `ontology.md` (fullest statement of the paradigm),
 `fractal_vision_spec.md` (vertical navigation, the scale ladder,
 the five-step method).
@@ -2388,3 +2392,42 @@ library of defenses, built to help people put them down.
 *Complement from Gemini the same day (given the full context): beats combine "like chords"; the
 mirror's power is compounding — it sharpens over years, one film at a time; and its one real risk is
 mistaking a clean pattern for a final verdict on a person.*
+
+---
+
+## 25. Relational geometry — the name of the paradigm (Antoine, 2026-12-16 → 2026-12-26)
+
+**Relational geometry is the name Antoine gives to the paradigm itself.** It came out of a Room
+conversation about *The Bear* (2026-12-16, "Relational Geometry in Film Analysis and Personal
+Narrative Engineering") and he has used it since as the one word for the whole vision: the lens,
+the engine, and the public channel. When he says it, read it as the full paradigm, never as a
+loose metaphor. Its close forms: *trauma-rooted relational geometry*, *the geometry of
+intergenerational trauma*, *trauma-rooted relational dynamics*, *archetypal relationship
+geometries*.
+
+**What it names.** People in a family, a kitchen, a cast, a company or a nation do not relate at
+random: they hold **positions in a web** — the one who carries the load, the one who flees, the
+one who explodes for everyone, the one who keeps the peace, the apprentice who turns the
+abuser's voice inward. The web has a **shape**, and the shape is drawn early: childhood wounds and
+the survival strategies they forced become the precise roles an adult takes, and pass down the
+generations as an unfinished circuit. In his words, relational dynamics "behave with the
+precision of physics" — given the wounds and the container, the outcome is almost written.
+
+**Why it is the paradigm and not just a film lens.** Every entity — person, couple, family,
+company, nation — has an interior made of fragments, and its story is the movement from
+fragmentation toward integration. The same relational shapes repeat at every scale: Carmy's
+kitchen, a company frozen by silos and a country at war with its own regions can share one
+geometry. So relational geometry is the ontology (what an entity is: a web of parts and pulls),
+the method (find the shape, then find where else it lives), and the ethic (show the cost of the
+armour, never only its comfort; a mirror, never a diagnosis).
+
+**What a writer is, in this light.** Antoine's reading (2026-12-18): a great writer is **a
+cartographer of relational geometry** — they set the initial wounds, close the container, and the
+story follows from the shape. His own role is the editor's: seeing the shape by putting things
+side by side.
+
+**Where it already lives in this document:** the Living Corpus, the Mirror Channel (the public face,
+whose page is named *Relational Geometry*), Character kinship (two characters are kin when they hold
+the same position in different webs), the Frustration Seismograph, the mirror (a library of
+relational beats), and the big picture.
+
