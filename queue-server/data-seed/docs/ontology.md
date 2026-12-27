@@ -91,31 +91,25 @@ The expanded version, per this conversation: the recommendation engine should no
 
 This is what makes thread-click and fractal zoom (which you flagged as your favorites — rightly, they're the two navigation mechanics that make the analogical layer *feel* like exploration rather than a search bar) the actual interface language of the whole system: thread-click reorganizes the entire graph around one active pattern across every scale and era simultaneously; fractal zoom reveals that every node, at any scale, contains its own internal graph running the same structural logic. Together they *are* Scale Echo, made spatial and interactive rather than described in prose.
 
-### 4.1 Vertical navigation vs. entanglement jumps
+### 4.1 Vertical navigation
 
-Scale Echo actually has two distinct moves inside it, named precisely in a later
-extraction pass over the archive (`fractal_vision_spec.md`, `fractal_vision_passages.md`
-in this same folder — read those for the full sourced version):
+Scale Echo's navigation is named precisely in a later extraction pass over the archive
+(`fractal_vision_spec.md`, `fractal_vision_passages.md` in this same folder — read those
+for the full sourced version):
 
 - **Vertical navigation** is continuous transmission: tracing a pattern's actual descent
   scale by scale, generation by generation, through every real intermediate node —
   family, institution, era — down to (or up from) one instance today. It answers *"how
   did this get here?"* Every node on the path is visited and causal; nothing is skipped.
-- **Entanglement jumps** are discontinuous resonance: no path, no causation traversed,
-  just instant correspondence between two nodes anywhere in the graph that share the same
-  structural signature — "same bones, no lineage." It answers *"where else does this
-  pattern live?"*
+- **Horizontal** compares peers on the same rung: *"who else is here, and who is doing
+  it better?"* (`fractal_operational_core.md`, "The navigation moves").
 
-Their relationship: a jump finds kinship, a vertical proves it. A jump is a hypothesis of
-shared structure; the vertical is its demonstration — recognition versus genealogy.
+*The entanglement jump (kinship asserted with no path traced) was removed from the vision
+on 2026-12-26 (Antoine's decision). Do not reintroduce it.*
 
-**Where the code stands (2026-08-26):** the Content graph's `ent` edge (shared tags) is
-a crude version of an entanglement jump. Its `vert` edge is not vertical navigation at
-all — it measures shared authorship (a director/writer in common), which is a real
-signal but a production credit, not a traced pattern-descent. Real vertical navigation
-needs an ordered scale ladder between two entities' positions, which the schema doesn't
-have yet (`entities.scale` holds three unordered labels: `individual`, `film`,
-`national`). See `plans/vertical-vs-entanglement.md` and
+**Where the code stands:** the Content card's shared-author relation measures a
+director/writer in common — a production credit, not a traced pattern-descent. Real
+vertical navigation needs an ordered scale ladder between two entities' positions. See
 `plans/scale-as-an-ordered-ladder.md`.
 
 The scale ladder the paradigm actually uses, consistently, across the archive: **somatic
@@ -134,7 +128,7 @@ This is the frame that unifies everything above, and it goes deeper than the "st
 
 The system is not a recommendation engine that happens to be mythic. It is **a soul-cartography instrument that happens to use recommendation as its interface verb.** What it locates, at any given moment, is your current archetypal energetic signature — and then shows you that *same* signature expressed simultaneously across every scale (cell to cosmos) and every point in time (ancestral past through unrealized future), not sequentially, but as something closer to superposition: all expressions of the pattern existing at once, navigable rather than retrieved.
 
-What makes it *quantum* isn't literal quantum computing (though the archive plays seriously with that too) — it's that the three properties borrowed from quantum language are structurally real properties of the system you're describing: **simultaneity** (a pattern's expression at every scale is present at once, not sequentially searched), **nonlocality** (a pattern-instance in 12th-century mysticism and a pattern-instance in tomorrow's headline can be directly entangled with no intermediate steps, if they share structural DNA — an entanglement jump, §4.1), and **recursive causality** (locating a pattern and being shown its echoes is itself part of what integrates it — the act of navigation is the ritual, not separate from it).
+What makes it *quantum* isn't literal quantum computing (though the archive plays seriously with that too) — it's that the two properties borrowed from quantum language are structurally real properties of the system you're describing: **simultaneity** (a pattern's expression at every scale is present at once, not sequentially searched), and **recursive causality** (locating a pattern and being shown its echoes is itself part of what integrates it — the act of navigation is the ritual, not separate from it).
 
 Practically, this reframes what you're building at the top level: every technical piece in this document — the ontological/semantic/analogical layers, GraphRAG, embeddings, Scale Echo, the expanded recommendation engine — is infrastructure in service of *one* claim: **that a person's, or a civilization's, current position on the integration spectrum can be located, and then shown its living echoes at every scale and in every era simultaneously, as a form of healing in itself.** That's the sentence the whole platform is trying to make operational. Everything else is engineering.
 

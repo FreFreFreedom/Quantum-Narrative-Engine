@@ -2,7 +2,7 @@
 // Throwaway in-memory database, no network, no model, no credits.
 //
 // Four rules are being defended here, and each one fails silently if it breaks:
-//   1. a vertical relation may not skip a rung (else it is a jump with a false label)
+//   1. a vertical relation may not skip a rung (else it asserts a path it never traced)
 //   2. a horizontal relation is same-rung
 //   3. a medium (a film) sits on no rung and cannot be either end of vertical/horizontal
 //   4. every relation carries a source and a falsifier
@@ -69,8 +69,8 @@ const medium = ok({ from_id: 'movie', to_id: 'person', move: 'vertical', ...P })
 assert.match(medium, /sits on no rung/);
 assert.match(medium, /movie/, 'and it names WHICH end is the problem');
 assert.match(ok({ from_id: 'person', to_id: 'movie', move: 'horizontal', ...P }), /movie/);
-assert.equal(ok({ from_id: 'movie', to_id: 'person', move: 'jump', ...P }), null,
-  'but a jump asserts no path, so a medium may be one end of one');
+assert.match(ok({ from_id: 'movie', to_id: 'person', move: 'jump', ...P }), /move must be one of/,
+  'the jump move was removed from the vision (2026-12-26) and is refused');
 
 // ── legacy scale values resolve without migration ───────────────────────────
 assert.equal(ok({ from_id: 'usa', to_id: 'town', move: 'vertical', ...P }), null,

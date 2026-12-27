@@ -1,5 +1,5 @@
 {
- "_readme": "The first stored relations in this app — plans/civic-structures-and-loops.md Stage 4. Every one was written by hand from a named source and carries what would break it; none is generated, and nothing here may be added without both. `shape` is an opaque handle for the anatomy two entities share: it is for the matcher, never for a reader to draw meaning from, so it is a code and not a phrase (fractal_operational_core.md section 18). A vertical relation crosses exactly one rung and asserts a real path; a jump asserts structural kinship and no path at all. The seeder refuses anything that breaks either rule, which is why these were written against the ladder rather than against intuition. A relation may carry a `moment` — \"<entityId>#<fromBlock>-<toBlock>\" — pointing at the verified turns an anatomy run wrote to data-seed/interiors/. Every line reachable that way already passed a byte-for-byte check against the source file, which is why the Narrative Mirror cannot be handed an invented quote. Most relations have none, and that is normal: a claim about structure is not a claim about one moment.",
+ "_readme": "The first stored relations in this app — plans/civic-structures-and-loops.md Stage 4. Every one was written by hand from a named source and carries what would break it; none is generated, and nothing here may be added without both. `shape` is an opaque handle for the anatomy two entities share: it is for the matcher, never for a reader to draw meaning from, so it is a code and not a phrase (fractal_operational_core.md section 18). A vertical relation crosses exactly one rung and asserts a real path; a horizontal one compares peers on the same rung. The seeder refuses anything that breaks either rule, which is why these were written against the ladder rather than against intuition. A relation may carry a `moment` — \"<entityId>#<fromBlock>-<toBlock>\" — pointing at the verified turns an anatomy run wrote to data-seed/interiors/. Every line reachable that way already passed a byte-for-byte check against the source file, which is why the Narrative Mirror cannot be handed an invented quote. Most relations have none, and that is normal: a claim about structure is not a claim about one moment.",
  "shapes": {
   "sh_exile_to_hold": "The group pushes one of its own outside the boundary in order to keep the rest coherent.",
   "sh_load_down": "A decision taken at one rung is paid for at a lower one, by whoever cannot refuse it.",
@@ -39,29 +39,6 @@
    "source_kind": "witness",
    "source_ref": "plans/civic-structures-first-anatomy-findings.md",
    "falsifier": "A crew organised across the driving line would break this."
-  },
-  {
-   "from_id": "inst_pittsburgh_sanitation",
-   "to_id": "fam_maxson",
-   "move": "jump",
-   "shape": "sh_boundary_miscut",
-   "at": "1957",
-   "note": "The department draws its boundary by who drives; Troy draws his by who is inside the yard. The anatomy run on the household found the camp line falling between {Troy, Bono} and {Lyons, Rose} — Troy's ally is his workmate, not his kin. Same miscut, two rungs, and no traced path between them, which is why this is a jump and not a descent.",
-   "source_kind": "witness",
-   "source_ref": "plans/civic-structures-first-anatomy-findings.md — signed graph, balanced, frustration 0",
-   "falsifier": "A scene in which Troy's alliances follow the household rather than the crew would break this.",
-   "moment": "fam_maxson#355-479"
-  },
-  {
-   "from_id": "inst_nypd_manhattan_north",
-   "to_id": "fam_mccray",
-   "move": "jump",
-   "shape": "sh_load_down",
-   "at": "1989",
-   "note": "The precinct cannot hold the city's panic, so it is pressed into a room with a father and a fourteen-year-old until the father tells the son to sign. The load lands two rungs down, on the person who cannot refuse it.",
-   "source_kind": "witness",
-   "source_ref": "When They See Us (2019), episode 1",
-   "falsifier": "Evidence that a guardian was present and unpressured, or that the confession was not obtained in that room, would break this."
   },
   {
    "from_id": "inst_baltimore_pd",
@@ -106,28 +83,6 @@
    "source_kind": "witness",
    "source_ref": "Show Me a Hero (2015); United States v. Yonkers Board of Education",
    "falsifier": "The council absorbing the political cost itself would break this."
-  },
-  {
-   "from_id": "inst_provisional_ira",
-   "to_id": "fam_mcconville",
-   "move": "jump",
-   "shape": "sh_exile_to_hold",
-   "at": "1972",
-   "note": "A mother of ten is taken and disappeared so the movement can hold itself together, and the silence that follows is the same operation continued by everyone who keeps it.",
-   "source_kind": "witness",
-   "source_ref": "Say Nothing (2024); Patrick Radden Keefe, Say Nothing",
-   "falsifier": "Contemporaneous acknowledgement by the organisation would break the silence half of this."
-  },
-  {
-   "from_id": "inst_provisional_ira",
-   "to_id": "fam_price",
-   "move": "jump",
-   "shape": "sh_exile_to_hold",
-   "at": "1998",
-   "note": "The fighters the movement needed become an embarrassment to the party it becomes, and are exiled a second time — by their own side, into silence.",
-   "source_kind": "witness",
-   "source_ref": "Say Nothing (2024) — the post-Good-Friday chapters",
-   "falsifier": "Public acknowledgement of the operatives by the political wing in that period would break this."
   },
   {
    "from_id": "inst_pittsburgh_sanitation",

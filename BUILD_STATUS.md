@@ -129,7 +129,7 @@ brute-force implementation.
 
 **One unified app** (`fmcns_navigator.html`, Cowork artifact `fmcns-fractal-navigator`) — this is now the single app going forward, with three modes:
 
-1. **Content** — one live graph fetched from the backend, covering characters, films, and countries together. Diagonal edges (shared director/writer), entanglement edges (shared tags), and continuum-proximity bridges (cross-type only — the Scale Echo mechanism) all render on one canvas. Entity panel shows a pattern-lens description (not generic plot/country facts) and a book-recommendation button.
+1. **Content** — one live graph fetched from the backend, covering characters, films, and countries together. Diagonal edges (shared director/writer) and continuum-proximity bridges (cross-type only — the Scale Echo mechanism) all render on one canvas. Entity panel shows a pattern-lens description (not generic plot/country facts) and a book-recommendation button.
 2. **Map** — real country-boundary geography (Natural Earth data), merged in from the formerly-standalone map prototype. Reads live country entities and shares the same rich detail panel as Content mode (tags, continuum bars, connections, book recs) via a shared renderer keyed off which mode is active.
 3. **Core architecture** — formerly three separate tabs (Architecture Navigator, Queue, Travaux), now one `CORE ARCHITECTURE` tab with four sub-tabs in pipeline order — **Architecture** (the meta-view of QNE's own build: 4 territories, 12 components, 3 view modes Architecture/Development/Evolution, live NOW status, versioned Evolution paths, build history, Claude-generated "what's next" suggestions), **Seeds** (the Idées notebook, was Travaux → Idées), **Suggestion Engine** (Claude-generated suggestions, was Travaux → Suggestions), and **Dispatch Queue** (committed work + per-item conversation threads, was the Queue tab). A shared header (quota strip + queue-pause state) is now visible across all four instead of being scattered per-tab. Queuing a prompt from Architecture, accepting a suggestion, or promoting a Seed now refreshes the Dispatch Queue count and offers a one-click jump to the queued item instead of a dead-end "see the Queue tab" message.
 
@@ -251,7 +251,7 @@ The paragraph above described a file with no consumer. Both halves of that are f
 ## Open threads (from the vision doc, §7, and since)
 
 - ~~Build a queue UI~~ / ~~Archive-mine the remaining 10 clusters~~ — both done this round
-- Extract the entanglement/diagonal/bridge computation out of client-side JS into one shared backend service (still duplicated between Content mode's graph and Map mode, even within the now-unified app)
+- Extract the diagonal/bridge computation out of client-side JS into one shared backend service (still duplicated between Content mode's graph and Map mode, even within the now-unified app)
 - Formalize a first named Pattern (beyond tag-overlap) as a Pattern Engine proof of concept
 - ~~First version of GraphRAG (static community detection over existing tag/continuum data)~~ — done this round, see below
 - Scale Echo v1 — make continuum-proximity bridges scale-aware, not just axis-proximity

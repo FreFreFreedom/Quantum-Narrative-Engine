@@ -144,7 +144,7 @@ into the app's `knowledge_docs` on every boot (so the app's own AI reads the sam
 |---|---|---|---|
 | 1st | `ontology.md` (~20k) | The paradigm **described**: the ontological/semantic/analogical layers, Integration Continuum, Scale Echo, and what the platform is. | Any task touching the model. Start here if you have never seen this project's ideas. |
 | 2nd | `fractal_operational_core.md` (~66k) | The paradigm **operationalised**: what counts as an entity, why entity and event are one thing, the three layers as three *acts*, mechanisms for integration and shadow, the fractal reading, and the catalogue of mathematical instruments. 17 sections. | The main reference. Read the sections your task touches; it is long, so do not pull it whole without reason. |
-| 3rd | `fractal_vision_spec.md` (~6k) | Short, code-facing **corrections** from the archive extraction: vertical navigation vs. entanglement jumps, the scale ladder, the five-step method. | Before touching `computeEchoes`, scale, or the continuum code. |
+| 3rd | `fractal_vision_spec.md` (~6k) | Short, code-facing **corrections** from the archive extraction: vertical navigation, the scale ladder, the five-step method. | Before touching `computeEchoes`, scale, or the continuum code. |
 | ref | `fractal_vision_passages.md` (~254k) | The 206 sourced passages behind the spec. | Only to cite a specific claim by page. Never read whole. |
 | ref | `chatgpt_archive.md` (~3M) | The raw source archive. | Only to search a specific section. Never read whole. |
 
@@ -178,8 +178,8 @@ Skim these headings before any paradigm work; the detail is in the doc.
   three times, each pass feeding the next.** Direct consequence: the semantic layer is a rule,
   not a tag vocabulary — anything that reduces to attaching independent labels has abandoned
   the generator.
-- **A third navigation move, horizontal** (same scale, different entity), joining vertical and
-  entanglement.
+- **A second navigation move, horizontal** (same scale, different entity), joining vertical.
+  (The entanglement jump was removed from the vision 2026-12-26.)
 - **The fractal reading**: a fractal is a *process*, so the ontology is a generating rule
   rather than a schema; analogical strength is the number of consecutive scales a
   correspondence survives; the deepest matching compares *generating rules*, not structures.
@@ -617,8 +617,8 @@ descent** as the first of the three navigation moves to build.
 - **A rebuild kills a descent outright** (`buildGraph` clears it): every node object is
   replaced, so the held host would stop moving.
 
-The other two moves — horizontal, and the entanglement jump — are designed and not built.
-A throwaway demo of all three was made and deleted; the reasoning is in
+The other move — horizontal — is designed and not built (the entanglement jump was removed
+from the vision 2026-12-26). A throwaway demo of the moves was made and deleted; the reasoning is in
 `plans/ui-redesign-instrument-chrome.md`.
 
 ## Queue/runner mechanics worth knowing before dispatching work
@@ -920,9 +920,9 @@ theme clusters instead of 104, and `GET /api/ontology/tag-gaps` reports
   is never overwritten. `POST /api/ontology/tags/tensions/fill` restarts the background
   fill after a redeploy — 659 tags, slow, idempotent. `npm run tensions:selftest`.
 - In the page, `TENSIONS` loads with the facets; `heldTensions(e)` lists the pairs an
-  entity carries both poles of (the first measurable fragment inside an entity), and
-  `sharedPatterns(a, b)` — used by `computeEntanglement` — counts a shared tension as a
-  shared pattern. **Tensions must never sign a recorded-inside link**: the descent's rule
+  entity carries both poles of (the first measurable fragment inside an entity).
+  (`sharedPatterns`/`computeEntanglement` were removed with the entanglement jump,
+  2026-12-26.) **Tensions must never sign a recorded-inside link**: the descent's rule
   is that nothing is inferred there.
 - `grounded` is dead (was 1 on every row); provenance is `source`. The card has one
   relations block (`relationsBlockHtml`, scope remembered in `fmcns.relScope`) and one
@@ -1263,3 +1263,9 @@ CLAUDE.md), look for the pattern behind them, fix the prompts in `services/showL
 (bump the `read6:` cache prefix), then `POST /api/screen/reports/handled {ids:[…]}`.
 Automatic since 2026-10-19: every 30 min the server (`sweepReports`) files waiting reports as one
 queued task (three waiting, or one older than six hours) with a self-contained brief; nobody asks.
+
+**2026-12-26 — The entanglement jump is out of the vision, by Antoine's decision.** The navigation
+moves are vertical and horizontal only. Removed from the three vision docs, the qne-3-0 voice, the
+app's Relations card (`ent` kind, `computeEntanglement`), and the stored-relation move `jump` (the
+validator refuses it; boot soft-deletes old jump rows). Plans and saved conversations that mention
+it are history, left as written. Do not reintroduce it.

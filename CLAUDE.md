@@ -218,7 +218,7 @@ from `develop` — read them directly:
   internal fragmentation), why an event is an entity-state rather than its own node type,
   the three layers as three acts every entity performs, the platform as a prosthetic
   analogical layer, mechanisms for integration and shadow, the three navigation moves
-  (vertical / horizontal / entanglement), a grouped list of the real-world projects working
+  (vertical / horizontal — the entanglement jump was removed 2026-12-26), a grouped list of the real-world projects working
   each layer, a reference shelf of works with why each matters to the vision (including the
   metaphysical lineage: Indra's Net, the implicate order, morphic resonance, the four
   worlds), where the field is going — including why no general analogical search engine
@@ -230,7 +230,7 @@ from `develop` — read them directly:
 - `chatgpt_archive.md` — the ~750k-token source archive. Large: search or read
   specific sections, never pull it whole unless truly needed.
 - `fractal_vision_spec.md` — a distilled, code-facing spec from a second, marker-indexed
-  extraction of the archive: vertical navigation vs. entanglement jumps, the cell-to-cosmos
+  extraction of the archive: vertical navigation, the cell-to-cosmos
   scale ladder, the per-scale vocabulary translation table, and the five-step method the
   pattern engine is meant to automate. Read before touching `computeEchoes` or the
   scale-echo/continuum code.
@@ -378,7 +378,7 @@ whole thing).
 
 - **`fmcns_navigator.html`** — the current, single actively-maintained app
   (Cowork artifact `fmcns-fractal-navigator`). Five modes/tabs: Content (unified
-  graph of characters/films/countries with vertical/entanglement/continuum-bridge
+  graph of characters/films/countries with shared-author/continuum-bridge/deep-connection
   edges), Map (real country-boundary geography), Architecture Navigator (the
   meta-view of QNE's own build), Queue, Travaux. Talks to the deployed backend
   via a hardcoded `API_BASE` / `FMCNS_CHAT_SERVER` constant near the top of the

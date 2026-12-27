@@ -1,13 +1,12 @@
 // The horizontal move — plans/civic-structures-and-loops.md's third navigation move, and
 // the last of the three to get anything that FINDS it.
 //
-// The paradigm names three moves (fractal_operational_core.md §9). Vertical traces a real
-// path down or up the scale ladder, every rung visited. An entanglement jump asserts
-// structural kinship across scale AND domain with no path at all. Horizontal compares peers
-// on the same rung: *who else is here, and who is doing it better?* All three can be
-// STORED as relations and the validator enforces each one's rule — but until now only
-// vertical and jump had anything that looked for them, and horizontal had exactly one
-// instance in the whole corpus, put there by hand.
+// The paradigm names two moves (fractal_operational_core.md §9). Vertical traces a real
+// path down or up the scale ladder, every rung visited. Horizontal compares peers on the
+// same rung: *who else is here, and who is doing it better?* Both can be STORED as
+// relations and the validator enforces each one's rule — but until now only vertical had
+// anything that looked for it, and horizontal had exactly one instance in the whole
+// corpus, put there by hand.
 //
 // WHY THIS ONE IS CHEAP, AND THE HEALING SEARCH IS NOT. Comparing a gut to a police
 // department needs a domain-free, label-free way to say two structures match — an
@@ -47,11 +46,10 @@ function alikeness(mine, theirs) {
 
 function profileOf(db, entityId) {
   const rows = relationsFor(db, entityId);
-  const p = { total: rows.length, down: 0, up: 0, horizontal: 0, jump: 0, inLoop: false, shapes: [] };
+  const p = { total: rows.length, down: 0, up: 0, horizontal: 0, inLoop: false, shapes: [] };
   for (const r of rows) {
     if (r.move === 'vertical') p[r.direction === 'down' ? 'down' : 'up'] += 1;
     else if (r.move === 'horizontal') p.horizontal += 1;
-    else p.jump += 1;
     if (r.shape) p.shapes.push(r.shape);
   }
   p.shapes = [...new Set(p.shapes)];

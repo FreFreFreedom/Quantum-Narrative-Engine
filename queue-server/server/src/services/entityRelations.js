@@ -8,15 +8,13 @@
 // Four rules live here rather than in the caller, because a rule enforced only by
 // convention is a rule that will be broken by the second caller:
 //
-//   1. A VERTICAL RELATION MAY NOT SKIP A RUNG. The paradigm's whole distinction between
-//      vertical navigation and an entanglement jump is that the vertical one visits every
+//   1. A VERTICAL RELATION MAY NOT SKIP A RUNG. Vertical navigation visits every
 //      intermediate node — "neither direction skips a rung" (fractal_operational_core.md
 //      §9). A claim that a national law produced a broken family, with nothing in between,
-//      is a jump wearing a vertical label. Rejected.
+//      asserts a path it never traced. Rejected.
 //   2. A HORIZONTAL RELATION IS SAME-RUNG, by definition. Rejected otherwise.
 //   3. A MEDIUM HAS NO RUNG, so it cannot be either end of a vertical or horizontal
 //      relation. A film testifies about entities; it does not sit above or beside them.
-//      (It may still be one end of a jump — nothing about structural kinship needs a rung.)
 //   4. EVERY RELATION CARRIES ITS PROVENANCE. A source reference and a falsifier are
 //      required, because §11 says provenance costs almost nothing at birth and cannot be
 //      reconstructed later — and the one time this project skipped it, a fabricated pattern
@@ -33,7 +31,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rungOf, rungDirection, SCALE_LADDER } from './scaleLadder.js';
 
-export const MOVES = ['vertical', 'horizontal', 'jump'];
+// The 'jump' move (kinship asserted with no path) was removed from the vision 2026-12-26.
+export const MOVES = ['vertical', 'horizontal'];
 export const SOURCE_KINDS = ['self', 'witness'];
 
 function scaleOf(db, id) {
@@ -56,14 +55,12 @@ export function validateRelation(db, { from_id, to_id, move, source_ref, falsifi
   if (!source_ref) return 'source_ref is required — which testimony produced this claim.';
   if (!falsifier) return 'falsifier is required — what observation would break this claim.';
 
-  if (move === 'jump') return null; // a jump asserts no path, so no rung constraint applies
-
   const a = rungOf(fromScale);
   const b = rungOf(toScale);
   if (a === null || b === null) {
     // Rule 3. Naming the offending side makes this actionable instead of cryptic.
     const which = a === null ? `${from_id} (scale ${fromScale || 'none'})` : `${to_id} (scale ${toScale || 'none'})`;
-    return `${which} sits on no rung, so it cannot be one end of a ${move} relation. A film is a medium, not an entity with a scale. Use move 'jump', or relate the entity the film testifies about.`;
+    return `${which} sits on no rung, so it cannot be one end of a ${move} relation. A film is a medium, not an entity with a scale. Relate the entity the film testifies about.`;
   }
   if (move === 'horizontal' && a !== b) {
     return `A horizontal relation compares peers on one rung, but these are ${Math.abs(a - b)} rungs apart.`;
@@ -73,7 +70,7 @@ export function validateRelation(db, { from_id, to_id, move, source_ref, falsifi
     const skipped = SCALE_LADDER.slice(Math.min(a, b) + 1, Math.max(a, b)).map((r) => r.key);
     return Math.abs(a - b) === 0
       ? 'A vertical relation crosses a rung; these two sit on the same one. Use move \'horizontal\'.'
-      : `A vertical relation may not skip a rung — these are ${Math.abs(a - b)} apart, skipping ${skipped.join(', ')}. Assert the intermediate steps as their own relations, or use move 'jump' if there is no path to trace.`;
+      : `A vertical relation may not skip a rung — these are ${Math.abs(a - b)} apart, skipping ${skipped.join(', ')}. Assert the intermediate steps as their own relations.`;
   }
   return null;
 }

@@ -10,7 +10,7 @@ chat. Anything here can be corrected; say so inline and date it, the way the res
 repo does.
 
 Companion docs: `ontology.md` (fullest statement of the paradigm),
-`fractal_vision_spec.md` (vertical navigation vs. entanglement jumps, the scale ladder,
+`fractal_vision_spec.md` (vertical navigation, the scale ladder,
 the five-step method).
 
 **What the Room has arrived at since:** every conversation Antoine has in the app is
@@ -174,7 +174,7 @@ This one keeps yielding, which is evidence rather than elegance.
   in another, symmetry in a third, none speaking. So the branch this vision needs is a
   *reconciliation*, not a theorem.
 - The **instrument recommender is the analogical layer** pointed at the platform's own
-  construction (§17) — an entanglement jump between a problem's shape and an instrument's.
+  construction (§17) — a match between a problem's shape and an instrument's.
 - The **platform has the same three layers as the things it studies** (§6), which is what makes
   the diagnostic reading possible at all.
 - The **standing self-diagnosis of QNE** (§14b): the ontological layer is the failing one.
@@ -233,7 +233,7 @@ past has a failed analogical layer. A person who cannot see that their family pa
 their workplace pattern are one pattern has a failed analogical layer. An institution
 convinced its crisis is unprecedented has a failed analogical layer.
 
-**The failure to make the analogical jump is itself the pathology** — the entity
+**The failure to make the analogical leap is itself the pathology** — the entity
 experiences itself as unique and therefore repeats what it cannot recognise.
 
 ### The ontological layer sets a ceiling, it does not supply intelligence
@@ -366,21 +366,19 @@ decomposed into the micro-scale dynamics feeding it.
 already specified in `fractal_vision_spec.md`, including a worked example (the
 guilt/asceticism pattern traced both ways). The rule that matters is the one stated there:
 **neither direction skips a rung** — every intermediate node is real, visited, causal.
-That is what separates it from an entanglement jump, which asserts kinship without tracing
-a path.
 
-### The three navigation moves
+### The navigation moves
 
-Vertical and entanglement were already named. A third move — **horizontal** — was named
-2026-08-28 and completes the grammar:
+Vertical was named first. **Horizontal** was named 2026-08-28. *The entanglement jump — a
+third move asserting kinship across scale and domain with no path traced — was removed from
+the vision on 2026-12-26 (Antoine's decision); do not reintroduce it.*
 
 | Move | What varies | What is traced |
 |---|---|---|
 | **Vertical** | scale | a real path — every rung visited, causal. *How did this get here?* |
 | **Horizontal** | the entity, at the same scale | comparison between peers. *Who else is here, and who is doing it better?* |
-| **Entanglement jump** | scale **and** domain | nothing — pure structural resonance, no path. *Where else does this pattern live?* |
 
-**Horizontal is the cheapest of the three**, and the only one that needs no interpretation
+**Horizontal is the cheaper of the two**, and the only one that needs no interpretation
 to get started: same-scale entities already share units and fields, so two countries'
 policy metrics or two cities' housing numbers compare as raw data. It gets more
 interesting one layer up — not *"which city spends more"* but *"which cities are enacting
@@ -497,7 +495,7 @@ re-deriving it. Grouped by layer; one line each on what they actually do.
 |---|---|
 | **Dedre Gentner — Structure-Mapping** | The theoretical root. The rule to keep: **a real analogy maps relations, not attributes.** Solar system / atom works because "orbits, held by attraction" holds in both, not from any surface likeness. |
 | **Douglas Hofstadter** | *Copycat* (a program that makes analogies rather than retrieving them) and *Surfaces and Essences*, which argues analogy is not a feature of cognition but its engine. Likely the single most resonant thinker for this project. |
-| **Every Cure / Recursion / BenevolentAI** | Drug repurposing — find an existing compound structurally matched to a disease it was never designed for. A working entanglement jump, in chemistry. |
+| **Every Cure / Recursion / BenevolentAI** | Drug repurposing — find an existing compound structurally matched to a disease it was never designed for. A working cross-domain analogy, in chemistry. |
 | **AskNature (Biomimicry Institute)** | Biological strategies indexed **by the function they perform**, so an engineer can ask "how does nature handle water repellency?" A browsable cross-domain analogy engine with a real interface. |
 | **TRIZ** | The closest existing thing to *analogy as an operator*: abstract your problem into generic parameters, then apply the inventive principle that solved a structurally identical problem in an unrelated industry. Worth studying before designing our own. |
 | **Turchin / cliodynamics; Ray Dalio** | Analogy as forecasting — match the present to structurally similar past societies and use their trajectories as hypotheses. |
@@ -572,9 +570,9 @@ reading *about an entity in the corpus*. This shelf is for the paradigm itself.
 
 | Work | Why it matters here |
 |---|---|
-| **Indra's Net** (Avatamsaka Sutra / Huayan Buddhism) | An infinite net with a jewel at every knot, each jewel reflecting every other jewel, and every reflection containing all the reflections. **This is the entanglement jump as metaphysics** — total, instantaneous correspondence with no path traversed. The purest image the vision has of what its own analogical layer is reaching for. |
+| **Indra's Net** (Avatamsaka Sutra / Huayan Buddhism) | An infinite net with a jewel at every knot, each jewel reflecting every other jewel, and every reflection containing all the reflections. **Correspondence as metaphysics** — every part reflecting every other. An image of what the analogical layer is reaching for. |
 | **David Bohm — *Wholeness and the Implicate Order*** | The enfolded order: every region of reality contains the whole enfolded within it, the way every fragment of a hologram holds the entire image. **Fractal ontology stated as physics.** If the same pattern genuinely lives at every scale, this is the account of *why* it could. |
-| **Rupert Sheldrake — morphic resonance** | Patterns repeating across instances by resonance rather than by causal transmission — form propagating without a physical path. **Precisely the entanglement jump proposed as a mechanism of nature.** Whether or not it stands as science, it is the boldest existing statement that structural resonance is a real force and not a way of reading. |
+| **Rupert Sheldrake — morphic resonance** | Patterns repeating across instances by resonance rather than by causal transmission — form propagating without a physical path. Whether or not it stands as science, it is the boldest existing statement that structural resonance is a real force and not a way of reading. |
 | **Plotinus — emanation** | Reality as nested levels, each proceeding from the one above and each containing its pattern in a lower key. A scale ladder built as metaphysics, running from the One down to matter. |
 | **Kabbalah — the four worlds and the Tree of Life** | The same structure recurring at four levels of reality, so that one diagram reads simultaneously as cosmos, society, psyche and body. **A working per-scale translation table, held sacred rather than tabulated** — the thing *the event vocabulary* (§3) is trying to build, already built in a different key. |
 | **The hermetic axiom — "as above, so below"** | The seed sentence of the whole enterprise: a claim that pattern at one scale corresponds to pattern at another. This platform is an attempt to *compute* it. |
@@ -695,14 +693,14 @@ never installed.
 
 **Analogical layer — one real move, everything else starved by the layer below.** The
 scale-echo bridge (same axis position, different rung) is the app's first genuine cross-scale
-recognition. The entanglement edge is still a count of shared labels — and it *cannot* become
+recognition. The shared-tag edge is still a count of shared labels — and it *cannot* become
 recognition of a shared generating rule until the labels carry tension, because a count of
 matching words has nothing else to match on. Two moves shipped since 09-01 point the layer
 inward and are the fold working: the *gap measure* (where the corpus fails to connect — the
 app seeing its own holes) and the *horizontal move* (who else stands on this rung).
 
 **Nothing drawn twice, said of the model.** The same three relations — shared author,
-entanglement, bridge — are computed in two separate places, once for the card's echoes over
+shared tags, bridge — are computed in two separate places, once for the card's echoes over
 the whole corpus and once for the card's sections over the filtered pool, and the same
 relation carries two names depending on which computed it (*scale echo* in one, *Continuum
 bridge* in the other). *Corrected later the same day:* what the Room learned shows on two
@@ -730,7 +728,7 @@ is the exact pathology §7 names.
 
 1. **Give tags their opposition.** Each pattern named by what it stands against, as a pair
    or a tension, not a bare label — this is the cheapest change that turns the semantic
-   layer from vocabulary into a rule, and it is the precondition for the entanglement edge
+   layer from vocabulary into a rule, and it is the precondition for the shared-tag edge
    to ever mean more than word-matching. Free now, expensive after another thousand
    independent tags are written.
 2. **Put something on the empty rungs**, starting with the immune case at *cell*: the
@@ -743,7 +741,7 @@ is the exact pathology §7 names.
 **Acted on, 2026-09-10 (same day).** All four decisions are in the app: every tag is being
 given the tag it stands against (model-written, hand-editable, and an entity carrying both
 poles now shows that it *holds* the tension — the first measurable fragment inside an
-entity; entanglement counts a shared tension as a shared pattern); the grounded flag is
+entity; a shared tension counts as a shared pattern); the grounded flag is
 gone; the immune system and its three parts stand on the cell rung; and QNE sits at the
 institution rung with its six territories inside, so the descent opens on both. The
 civilisation rung is still empty.
@@ -1171,7 +1169,7 @@ own field. Search as navigation, where the walking is the understanding.
 If reality is fractal in earnest — if one act generated all of it — then an analogy is not a
 bridge built between two separate things.
 
-> **The analogy is not discovered. It is remembered.** The jump does not create a connection;
+> **The analogy is not discovered. It is remembered.** Recognition does not create a connection;
 > it perceives one that was always there, hidden only by the assumption of separateness.
 
 Which sharpens what *what the platform is* (§7) claims. The platform is not manufacturing
@@ -1254,7 +1252,7 @@ how confidently.
 
 | Instrument | What it does | What it does here |
 |---|---|---|
-| **Category theory** | An entire branch whose only subject is *same shape, different stuff*. It refuses to care what things are made of, looking solely at how they relate and at the maps carrying one world's structure faithfully into another. | **The entanglement jump, formalised — as its literal subject matter, not as metaphor.** Used for algebra and computation; sitting sharpened and aimed the wrong way. |
+| **Category theory** | An entire branch whose only subject is *same shape, different stuff*. It refuses to care what things are made of, looking solely at how they relate and at the maps carrying one world's structure faithfully into another. | **Same shape, different stuff, formalised — as its literal subject matter, not as metaphor.** Used for algebra and computation; sitting sharpened and aimed the wrong way. |
 | **Persistence across resolution** | Takes a shape, sweeps the resolution you view it at, and records which features survive and which dissolve. Persistent features are real; fleeting ones are noise. | **Exactly *analogical strength equals scales survived* — already built, already rigorous.** In use in biology and materials science. Never aimed at a pattern running from a body to a nation. |
 | **Renormalisation** | The mathematics of what stays the same when you blur the level below. | The lie detector for cross-scale claims; see the falsification test in *the fractal reading* (§16). |
 | **Graph spectra** | A way of reading a network that yields a **signature of its shape**, derived entirely from how it is connected and referring to nothing by name. Two networks with similar signatures have similar structure even when nothing in them shares a label. | **The most concrete instrument that exists for *compare anatomies, not labels*.** Its decisive property: it needs **no alignment** — you never have to decide which part of A corresponds to which part of B, which is the expensive, ambiguous step that makes structural matching intractable. It also gives every anatomy a position in a shared space, so arcs become paths and fragmentation becomes readable directly off the shape. **Antoine: implement eventually (2026-09-01).** Known limit: different structures can share a signature, so a spectral match is a **candidate for confirmation**, never a verdict — which suits it exactly to the propose/verify pipeline in §14c. |
@@ -1276,7 +1274,7 @@ full of structures built for their own sake, perfectly sharpened, aimed at no do
 > ***"what structure am I trying to hold, and what already holds that structure?"***
 
 And note what such a recommender *is*: matching the shape of a problem to the shape of an
-instrument across domains sharing nothing else. **That is an entanglement jump.** The
+instrument across domains sharing nothing else. **That is cross-domain analogy.** The
 recommender is this platform's own analogical layer, turned around and pointed at the
 platform's own construction.
 
@@ -1510,7 +1508,7 @@ reason the work is a translation rather than an invention.
 
 ### The other register
 
-The reference shelf keeps Indra's Net as the purest image of the entanglement jump: an infinite
+The reference shelf keeps Indra's Net as the purest image of correspondence: an infinite
 net, a jewel at every knot, each jewel reflecting every other, every reflection containing all
 the reflections. This addition is that image with the mysticism burned off and the mechanism
 left standing — because the image was never vague. It says exactly this: **the jewel has no
@@ -1922,10 +1920,9 @@ importing* as its live question. This conversation attacks exactly that:
 Horizontal stays true for **measurement** — two cities' numbers side by side. It is disqualified for
 **remedy**. The importable mechanism comes from a foreign domain at a foreign scale.
 
-### A fourth move: the graft
+### Another move: the graft
 
-Not vertical (no rung path), not horizontal (different domain), not a jump (a jump only asserts
-kinship). The graft **moves a mechanism and predicts its rejection**:
+Not vertical (no rung path), not horizontal (different domain). The graft **moves a mechanism and predicts its rejection**:
 
 > These become not just metaphors, but operable blueprints… beware — these are the institutional
 > antibodies likely to be activated. Here's how, in another place, the experiment was destroyed by
@@ -1951,7 +1948,7 @@ nephew, and terminating as a knot in that nephew's stomach in a prison library. 
 as the acceptance test for any vertical navigation feature.** Anything that skips a rung is not the
 feature.
 
-And the jump gets a better statement than §9's: patterns in favelas and Rust Belt cities **never
+And the analogical layer gets a better statement: patterns in favelas and Rust Belt cities **never
 copied, only called forth by the same pressure.**
 
 ### Two sentences to keep as rhetoric and never as a specification
@@ -2041,9 +2038,9 @@ some judgments cannot be held sharply at the same time.
 - **Incompatible readings are where great characters live.** "Carmy as victim" and "Carmy as
   abuser" cannot both be sharp at once. A character whose readings are incompatible in this
   strict sense is a richer entity than one whose readings merely disagree.
-- **Entanglement gets a model behind the word.** Carmy and Richie cannot be described
-  separately — each one's state only makes sense through the other. That is the third
-  navigation move (entanglement), and quantum cognition supplies a way to say *how much*.
+- **Inseparable characters get a model.** Carmy and Richie cannot be described
+  separately — each one's state only makes sense through the other, and quantum cognition
+  supplies a way to say *how much*.
 
 **The instrument.** Feed a cast in as a small network of parts and pulls (fear, loyalty, guilt,
 the conflicting demands each relationship makes). The machine returns: the stable arrangements
@@ -2059,7 +2056,7 @@ one network holds thousands of mutually pulling parts — every character of the
 joined by shared wounds and roles, asking which families of patterns hold together best.
 
 **Layer and anchor.** Ontological (the undecided self) with a door into the analogical (the same
-entangled shapes across films and scales). Anchors: quantum-cognition labs model choices in the
+shapes across films and scales). Anchors: quantum-cognition labs model choices in the
 laboratory; D-Wave and IBM teams simulate frustrated magnets on real quantum machines. **Nobody
 has pointed either at characters, scenes or narrative — that part is unbuilt.**
 

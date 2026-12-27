@@ -221,7 +221,7 @@ const NOW_COMPUTERS = {
     const tagRows = db.prepare(`SELECT COUNT(*) as n FROM entity_tags`).get().n;
     const taggedEntities = db.prepare(`SELECT COUNT(DISTINCT entity_id) as n FROM entity_tags`).get().n;
     return {
-      text: `Prototype. Computed client-side on every render — tag-overlap entanglement (${tagRows} tag rows across ${taggedEntities} tagged entities) and cross-type continuum-proximity bridges. Not a stored graph, not backed by embeddings.`,
+      text: `Prototype. Computed client-side on every render — cross-type continuum-proximity bridges, over ${tagRows} tag rows across ${taggedEntities} tagged entities. Not a stored graph, not backed by embeddings.`,
       status: 'Prototype',
     };
   },
@@ -265,7 +265,7 @@ const NOW_COMPUTERS = {
     };
   },
   'thread-click': () => ({
-    text: 'Working. Click any connection (vertical/entanglement/bridge) or node to jump to it, shared between Content and Map mode via one renderer now that the apps are unified.',
+    text: 'Working. Click any relation row or node to go to it, shared between Content and Map mode via one renderer now that the apps are unified.',
     status: 'Working',
   }),
   'fractal-zoom': () => ({

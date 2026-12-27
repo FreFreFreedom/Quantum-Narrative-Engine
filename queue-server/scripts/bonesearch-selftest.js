@@ -28,7 +28,7 @@ db.exec(`CREATE TABLE entity_tags (entity_id TEXT, tag TEXT, PRIMARY KEY (entity
 const add = (id, type, scale) => db.prepare(`INSERT INTO entities (id,name,type,scale) VALUES (?,?,?,?)`).run(id, id, type, scale);
 const rel = (from_id, to_id, shape) => db.prepare(`
   INSERT INTO entity_relations (id, from_id, to_id, move, shape, source_ref, falsifier)
-  VALUES (?,?,?,?,?,?,?)`).run(crypto.randomUUID(), from_id, to_id, 'jump', shape, 'test', 'test');
+  VALUES (?,?,?,?,?,?,?)`).run(crypto.randomUUID(), from_id, to_id, 'horizontal', shape, 'test', 'test');
 const tag = (id, t) => db.prepare(`INSERT INTO entity_tags VALUES (?,?)`).run(id, t);
 
 // A household in one city, an institution in another — no domain in common, no rung in

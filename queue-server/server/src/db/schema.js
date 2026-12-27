@@ -936,11 +936,10 @@ export function initOntologySchema(db) {
   //
   // What each column is for, and the rule it enforces:
   //
-  //   move    the paradigm's three navigation moves (fractal_operational_core.md §9).
+  //   move    the paradigm's navigation moves (fractal_operational_core.md §9).
   //           'vertical' crosses ONE rung and asserts a real, causal, visited path;
-  //           'horizontal' compares peers on the same rung; 'jump' asserts structural
-  //           kinship with no path at all. The service refuses a vertical relation that
-  //           skips a rung — that is exactly what separates it from a jump.
+  //           'horizontal' compares peers on the same rung. The service refuses a
+  //           vertical relation that skips a rung. ('jump' was removed 2026-12-26.)
   //   shape   an opaque id for the anatomy the two share. NOT a name. A name that re-enters
   //           the comparison is a tag with extra ceremony (§18), so this is a handle the
   //           matcher may use and a human may not read meaning into.

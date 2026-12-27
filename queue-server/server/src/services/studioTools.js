@@ -363,7 +363,7 @@ export function dispatchStudioTool(db, name, input) {
       const slim = (p) => ({
         name: p.name, id: p.id,
         axes: p.axes.map((a) => `${a.name}: ${a.mine} → ${a.theirs} (${a.delta > 0 ? '+' : ''}${a.delta}, ${a.direction})`),
-        relations: `${p.relationProfile.total} stored (${p.relationProfile.down} down, ${p.relationProfile.up} up, ${p.relationProfile.horizontal} across, ${p.relationProfile.jump} jump)${p.relationProfile.inLoop ? ', in a loop' : ''}`,
+        relations: `${p.relationProfile.total} stored (${p.relationProfile.down} down, ${p.relationProfile.up} up, ${p.relationProfile.horizontal} across)${p.relationProfile.inLoop ? ', in a loop' : ''}`,
         postures: p.postures.map((x) => x.name),
         sharedShapes: p.sharedShapes,
         sharedTags: p.sharedTags,

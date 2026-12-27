@@ -1872,7 +1872,6 @@ body, .left, .right, .graph-controls, .rail-inner, .arch-toolbar, .tv-toolbar, .
 .legend .section-label:first-child { margin-top:0; }
 .legend .row { display:flex; align-items:center; gap:7px; margin-bottom:4px; }
 .legend .swatch { width:18px; height:0; border-top:2.5px solid var(--c-amber); flex-shrink:0; }
-.legend .swatch.e { border-top:2.5px dashed var(--c-plot-5); }
 .legend .swatch.b { border-top:2px dotted var(--c-brand); }
 .legend .dotswatch { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
 /* The Landscape view's "parked" mark, in legend form: the same hollow circle the
@@ -1903,7 +1902,6 @@ body, .left, .right, .graph-controls, .rail-inner, .arch-toolbar, .tv-toolbar, .
 .continuum-poles { display:flex; justify-content:space-between; font-size:var(--fs-2xs); color:var(--c-ink-4); }
 .section-title { font-size:var(--fs-xs); text-transform:uppercase; letter-spacing:.04em; font-weight:600; margin:12px 0 6px; }
 .section-title.author { color:var(--c-warn); }
-.section-title.ent { color:var(--c-violet); }
 .section-title.bridge { color:var(--c-brand); }
 .section-title.deep { color:var(--c-info); }
 .relhead { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -1920,7 +1918,7 @@ body, .left, .right, .graph-controls, .rail-inner, .arch-toolbar, .tv-toolbar, .
 .conn { display:flex; align-items:flex-start; gap:6px; padding:6px 8px; border-radius:var(--r-sm); margin-bottom:4px; cursor:pointer; background:var(--c-surface); border:1px solid var(--c-border); font-size:var(--fs-sm); }
 .conn:hover { background:var(--c-surface-2); }
 .conn .dot { width:7px; height:7px; border-radius:50%; margin-top:3px; flex-shrink:0; }
-.dot.author { background:var(--c-amber); } .dot.ent { background:var(--c-plot-5); } .dot.bridge { background:var(--c-brand); } .dot.deep { background:var(--c-info); }
+.dot.author { background:var(--c-amber); } .dot.char { background:var(--c-plot-5); } .dot.bridge { background:var(--c-brand); } .dot.deep { background:var(--c-info); }
 .dot.film { background:var(--c-plot-2); }
 /* A dated rule an institution holds. The date carries the weight, so it leads. */
 .posture { display:flex; gap:8px; align-items:baseline; padding:5px 8px; border-radius:var(--r-sm); margin-bottom:4px;
@@ -2040,7 +2038,6 @@ body, .left, .right, .graph-controls, .rail-inner, .arch-toolbar, .tv-toolbar, .
 .echo-line:hover { color:var(--c-ink); }
 .echo-kind { font-size:var(--fs-2xs); padding:1px 5px; border-radius:var(--r-pill); flex-shrink:0; }
 .echo-kind.author { background:var(--c-warn-tint); color:var(--c-warn); }
-.echo-kind.ent { background:var(--c-violet-tint); color:var(--c-violet); }
 .echo-kind.bridge { background:var(--c-success-tint); color:var(--c-brand); }
 .echo-kind.deep { background:var(--c-info-tint); color:var(--c-info); }
 .echo-why { color:var(--c-ink-4); font-size:var(--fs-2xs); }
@@ -10062,7 +10059,7 @@ function selectCluster(code) {
   if (c && c.name && c.name.includes(',')) html += `<div class="note">${qEsc(c.name)}</div>`;
   html += `<div class="section-title" style="color:var(--c-ink-3);">Entities in this cluster (${members.length})</div>`;
   html += members.length
-    ? members.slice(0, 40).map(o => `<div class="conn" data-goto="${o.id}"><span class="dot ${o.type==='film'?'author':o.type==='country'?'bridge':'ent'}"></span>${o.name} <span style="opacity:.6;">(${o.type})</span></div>`).join('')
+    ? members.slice(0, 40).map(o => `<div class="conn" data-goto="${o.id}"><span class="dot ${o.type==='film'?'author':o.type==='country'?'bridge':'char'}"></span>${o.name} <span style="opacity:.6;">(${o.type})</span></div>`).join('')
     : '<div class="empty">None.</div>';
   if (members.length > 40) html += `<div class="empty">…and ${members.length-40} more.</div>`;
 
@@ -11023,7 +11020,7 @@ async function loadSavedMaps() {
 // direction, a date, where it came from, and what would prove it wrong. That last part is
 // the reason they are worth drawing differently — an echo is a resemblance the app noticed,
 // a relation is an assertion someone is answerable for.
-const MOVE_MARK = { vertical: '↓', horizontal: '↔', jump: '⤳' };
+const MOVE_MARK = { vertical: '↓', horizontal: '↔' };
 function relationLineHtml(r, selfId) {
   const otherId = r.role === 'from' ? r.to_id : r.from_id;
   const otherName = r.role === 'from' ? r.to_name : r.from_name;
@@ -11775,67 +11772,19 @@ function renderList() {
 // A tag used to be a bare label. The paradigm says a part means what it is in tension
 // with, so every tag now carries the tag it stands against (model-written, hand-editable).
 // Two things follow. An entity carrying both poles of one tension HOLDS it — the first
-// measurable fragment inside an entity. And two entities are entangled when they share a
-// tension, not only when they share a word: either pole of the same pair counts.
+// measurable fragment inside an entity.
 let TENSIONS = {};                       // tag -> { tag, against, why, source }
-// tag -> the pair keys that tag touches, by either pole, built once with the table.
-// tensionKeys used to walk EVERY tension row for every tag of every entity, and
-// sharedPatterns asks it twice for every pair of entities in the pool. At 700 rows and
-// 300 entities that is half a billion string sorts to draw the graph once — seconds of
-// frozen page on boot and on every filter click, growing worse as the tension table
-// filled itself in. An index and a memo turn the same answer into a lookup.
-let TENSION_PAIRS = new Map();
-let _tensionKeyCache = new WeakMap();    // an entity's tags array -> its pair keys
-const NO_TENSION_KEYS = new Set();
-function buildTensionIndex() {
-  TENSION_PAIRS = new Map();
-  const add = (tag, key) => {
-    const s = TENSION_PAIRS.get(tag);
-    if (s) s.add(key); else TENSION_PAIRS.set(tag, new Set([key]));
-  };
-  Object.values(TENSIONS).forEach(x => {
-    if (!x || !x.tag || !x.against) return;
-    const key = pairKey(x.tag, x.against);
-    add(x.tag, key); add(x.against, key);
-  });
-  // The memo is keyed on tags arrays, which survive a graph rebuild — so it has to be
-  // thrown away whenever the table behind it changes.
-  _tensionKeyCache = new WeakMap();
-}
 function setTensions(res) {
   TENSIONS = {};
   ((res && res.tensions) || []).forEach(t => { TENSIONS[t.tag] = t; });
-  buildTensionIndex();
 }
 function pairKey(a, b) { return [a, b].sort().join(' ↔ '); }
-// Every pair an entity touches, by either pole: tag→its against, and against→its tag.
-function tensionKeys(e) {
-  const tags = e.tags;
-  if (!tags || !tags.length) return NO_TENSION_KEYS;
-  let out = _tensionKeyCache.get(tags);
-  if (out) return out;
-  out = new Set();
-  tags.forEach(t => { const s = TENSION_PAIRS.get(t); if (s) s.forEach(k => out.add(k)); });
-  _tensionKeyCache.set(tags, out);
-  return out;
-}
 function heldTensions(e) {
   const tags = new Set(e.tags || []);
   return (e.tags || []).filter(t => TENSIONS[t] && tags.has(TENSIONS[t].against)).map(t => pairKey(t, TENSIONS[t].against));
 }
-// What two entities share: the tags they both carry, then the tensions they both touch
-// that no shared tag already explains. Pair labels read "x ↔ y".
-function sharedPatterns(a, b) {
-  const bt = new Set(b.tags || []);
-  const shared = (a.tags || []).filter(t => bt.has(t));
-  const covered = new Set(shared.flatMap(t => TENSIONS[t] ? [pairKey(t, TENSIONS[t].against)] : []));
-  const bk = tensionKeys(b);
-  tensionKeys(a).forEach(k => { if (bk.has(k) && !covered.has(k)) shared.push(k); });
-  return shared;
-}
-
 // One computation of the three relations. This used to reimplement shared author,
-// entanglement and bridge inline over ENTITIES while the card computed the same three over
+// shared tags and bridge inline over ENTITIES while the card computed the same three over
 // the filtered pool a few lines away — two definitions of "related" that drifted (one
 // checked `typeof ov === 'number'`, the other `ov !== undefined`). Now there is one: the
 // three helpers below, over whatever pool the caller names. Strength and wording are
@@ -11865,10 +11814,6 @@ function computeEchoes(e, limit = 8, pool = ENTITIES) {
     const shared = ((o.meta && o.meta.auteurs) || []).filter(a => auteurs.includes(a));
     out.push({ o, kind:'author', strength: 100 + shared.length, why:`shared author — ${shared[0]}` });
   });
-  computeEntanglement(e, pool, new Set(), Infinity).forEach(({ o, shared }) => out.push({
-    o, kind:'ent', strength: 10 + shared.length * 2,
-    why: `${shared.length} shared pattern${shared.length>1?'s':''} — ${shared.slice(0,2).join(', ')}`,
-  }));
   computeBridges(e, pool, Infinity).forEach(({ o, axis, delta, gap }) => {
     const ax = FACETS.axes.find(a => a.key === axis);
     out.push({
@@ -11885,7 +11830,7 @@ function computeEchoes(e, limit = 8, pool = ENTITIES) {
 
 // The three relations wear one name each, everywhere they appear: on the list card's
 // echoes, on the detail card, on a clicked edge.
-const RELATION_NAMES = { author: 'Shared author', ent: 'Entanglement', bridge: 'Scale echo', deep: 'Deep connection' };
+const RELATION_NAMES = { author: 'Shared author', bridge: 'Scale echo', deep: 'Deep connection' };
 
 // Which pool the card's relations block reads: the entities currently drawn, or the
 // whole corpus. Remembered, like every other switch a person can flip (AGENTS.md).
@@ -11902,7 +11847,7 @@ function relationsBlockHtml(e) {
       </span></div>`;
   html += `<div id="relBlock-${e.id}">`;
   if (!rels.length) html += `<div class="empty">${relScope === 'all' ? 'No relations anywhere in the corpus.' : 'No relations in this view.'}</div>`;
-  for (const kind of ['deep', 'author', 'ent', 'bridge']) {
+  for (const kind of ['deep', 'author', 'bridge']) {
     const rows = rels.filter(r => r.kind === kind);
     if (!rows.length) continue; // an empty section is worse than no section
     html += `<div class="section-title ${kind}">${RELATION_NAMES[kind]} (${rows.length})</div>`;
@@ -11964,19 +11909,11 @@ function toggleEchoes(id, btn) {
 // Shared director/writer. This was called "vertical" and is not: vertical navigation
 // traces a pattern's descent through every rung between two scales, and a production
 // credit traces nothing. Renamed rather than deleted — it is a real fact about the
-// territory, just not the one the paradigm means. See plans/vertical-vs-entanglement.md.
+// territory, just not the one the paradigm means.
 function computeSharedAuthor(e, pool) {
   const auteurs = (e.meta && e.meta.auteurs) || [];
   if (!auteurs.length) return [];
   return pool.filter(o => o.id!==e.id && ((o.meta&&o.meta.auteurs)||[]).some(a=>auteurs.includes(a)));
-}
-function computeEntanglement(e, pool, vertIds, cap = 3) { // top 3 by default — reduces visual noise
-  const tags = e.tags||[];
-  if (!tags.length) return [];
-  return pool.filter(o => o.id!==e.id && !vertIds.has(o.id))
-    .map(o => ({ o, shared: sharedPatterns(e, o) }))
-    .filter(x => x.shared.length)
-    .sort((a,b)=>b.shared.length-a.shared.length).slice(0, cap);
 }
 function computeBridges(e, pool, cap = 5) {
   const out = [];
@@ -12001,7 +11938,7 @@ function computeBridges(e, pool, cap = 5) {
 // whose mapped insides actually ring alike (SPECTRAL_EDGES, from graphSpectrum.js) — and
 // draws nothing between two entities neither of which has been mapped yet. That emptiness
 // is honest: most of the corpus has no deep connection recorded yet, not a bug to hide.
-// computeSharedAuthor/computeEntanglement/computeBridges are left in place — the Relations
+// computeSharedAuthor/computeBridges are left in place — the Relations
 // panel and echo list still use them directly; only the graph's own edges changed.
 function computeEdges(pool) {
   const ids = new Set(pool.map(e => e.id));
@@ -13954,7 +13891,6 @@ function renderLegend(){
   } else {
     html = '<div class="section-label">Connections</div>';
     html += '<div class="row"><span class="swatch"></span> Vertical (shared director/writer)</div>';
-    html += '<div class="row"><span class="swatch e"></span> Entanglement (shared tags)</div>';
     html += '<div class="row"><span class="swatch b"></span> Continuum bridge (cross-scale echo)</div>';
   }
   html += '<div class="section-label">Color key — ' + (colorMode==='type'?'entity type':colorMode==='cluster'?'cluster':(AXES[colorMode]?AXES[colorMode].name:colorMode)) + '</div>';
@@ -14801,7 +14737,7 @@ function wireTensionEdit(entity, tag) {
       if (!against || !why) return;
       try {
         const row = await apiWrite('/api/ontology/tags/' + encodeURIComponent(tag) + '/tension', 'PUT', { against, why });
-        if (row && row.tag) { TENSIONS[row.tag] = row; buildTensionIndex(); }
+        if (row && row.tag) { TENSIONS[row.tag] = row; }
         selectEntity(entity.id);
       } catch (err) { line.textContent = 'Could not save.'; }
     };
@@ -28669,7 +28605,7 @@ const ARCH_DATA = [
 
   { id:'semantic-layer', territory:'knowledge', layer:'semantic', name:'Semantic Layer',
     what:'Archetypal tags and pattern-lens descriptions attached to each entity.',
-    why:'Tags are the substrate entanglement and pattern-matching run on; without them an entity is just a name.',
+    why:'Tags are the substrate pattern-matching runs on; without them an entity is just a name.',
     input:'Entity + archive-grounded (or reasoned) interpretive reading', output:'Tag arrays + a written pattern-lens note/synopsis/description per entity',
     now:'Prototype-level. Fully grounded for clusters I & II (47 of 199 films / 51 characters), plus all 10 countries now carry archetypal tags (fixed this session — countries previously had none). The remaining 152 films (clusters III–XIII) are reasoned, not archive-grounded, and largely untagged at character granularity.',
     next:'Archive-mine cluster III (16 films) next, same methodology as I & II.',
@@ -28679,8 +28615,8 @@ const ARCH_DATA = [
   { id:'analogical-layer', territory:'knowledge', layer:'analogical', name:'Analogical Layer',
     what:'The mechanism that finds structurally-similar entities across type — same pattern, different scale or surface.',
     why:'This is where "civilizations and characters share a shadow" becomes a computable relationship instead of just a metaphor.',
-    input:'Tags + continuum positions across all entities', output:'Entanglement edges (shared tags) and continuum-proximity bridges (cross-type)',
-    now:'Prototype. Computed client-side in the navigator on every render — tag-overlap entanglement and cross-type continuum-proximity bridges (0.07 delta threshold). Not a stored graph, not backed by embeddings, recomputed from scratch each time.',
+    input:'Tags + continuum positions across all entities', output:'Continuum-proximity bridges (cross-type)',
+    now:'Prototype. Computed client-side in the navigator on every render — cross-type continuum-proximity bridges (0.07 delta threshold). Not a stored graph, not backed by embeddings, recomputed from scratch each time.',
     next:'Move this out of client-side JS into a real backend service with a stored pattern-instance graph (edges table), so the chat assistant, task queue, and navigator all read the same computed relationships instead of three separate reimplementations.',
     status:'Prototype', depends:['semantic-layer','integration-continuum'] },
 
@@ -28718,10 +28654,10 @@ const ARCH_DATA = [
     status:'Working', depends:['semantic-layer'] },
 
   { id:'thread-click', territory:'experience', layer:'analogical', name:'Thread Click',
-    what:'Clicking any connection (vertical / entanglement / bridge) on an entity jumps you to the connected entity.',
+    what:'Clicking any connection (shared author / scale echo / deep connection) on an entity jumps you to the connected entity.',
     why:'This is the basic unit of "following a thread" through the graph — the smallest interaction the whole navigation model depends on.',
     input:'A rendered connection row in the detail panel', output:'The graph refocuses and the detail panel re-renders on the new entity',
-    now:'Working in the Fractal Navigator (click any vertical/entanglement/bridge row, or any node). Not yet unified — the three older prototypes (map, film corpus, character navigator) each implement their own separate version of this.',
+    now:'Working in the Fractal Navigator (click any relation row, or any node). Not yet unified — the three older prototypes (map, film corpus, character navigator) each implement their own separate version of this.',
     next:'Unify click-through behavior across all four apps instead of four separate implementations.',
     status:'Working', depends:['analogical-layer','ontological-layer'] },
 

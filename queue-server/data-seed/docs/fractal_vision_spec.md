@@ -4,32 +4,30 @@ Distilled, code-facing version of the paradigm passages in `fractal_vision_passa
 (206 passages, full text, source page numbers). Read this first; go to that file only for
 the sourced quote behind a specific claim.
 
-## Vertical navigation vs. entanglement jumps
+## Vertical navigation
 
-The Content graph draws three kinds of edge (`computeEchoes` in `fmcns_navigator.html` /
-`queue-server/public/index.html`), and today two of them are named wrong.
+*The entanglement jump — a second move asserting kinship with no path traced — was removed
+from the vision on 2026-12-26 (Antoine's decision), and its `ent` edge from the app. Do not
+reintroduce it. The navigation moves are vertical and horizontal
+(`fractal_operational_core.md`, "The navigation moves").*
+
+The Content card shows computed relations (`computeEchoes` in `fmcns_navigator.html` /
+`queue-server/public/index.html`), and one of them was named wrong.
 
 | App calls it | What the code actually does | What the paradigm means by that word |
 |---|---|---|
-| `vert` "vertical" | shared director/writer (`meta.auteurs`) | tracing a pattern's **actual descent** — scale by scale, generation by generation. Every intermediate node is real, visited, causal. Answers *"how did this get here?"* |
-| `ent` "entanglement" | count of shared tags | discontinuous resonance — **no path, no causation traversed**, just instant correspondence between two nodes sharing a pattern-signature. Answers *"where else does this pattern live?"* |
+| `author` (formerly `vert` "vertical") | shared director/writer (`meta.auteurs`) | tracing a pattern's **actual descent** — scale by scale, generation by generation. Every intermediate node is real, visited, causal. Answers *"how did this get here?"* |
 | `bridge` "Scale Echo" | cross-type, `abs(Δ) < 0.07` on a shared continuum axis | a proximity coincidence standing in for "cross-scale" — not a named mechanism in the source |
 
-Shared authorship is a production credit, not pattern descent. **Real vertical navigation
-does not exist anywhere in this codebase yet.** `ent` is the right idea, crudely measured.
+Shared authorship is a production credit, not pattern descent.
 
-The source states the relationship between the two precisely (p.1097-1098, quoted in full
-in `fractal_vision_passages.md`):
+The source states vertical navigation precisely (p.1097-1098, quoted in full in
+`fractal_vision_passages.md`):
 
 > "Vertical navigation is continuous transmission: you trace the pattern's actual
 > descent — scale by scale, generation by generation — from Plessy through doctrine,
 > institution, family, into one body today. Every intermediate node is real, visited,
-> causal. It answers *how did this get here?* Entanglement jumps are discontinuous
-> resonance: no path, no causation traversed — just instant correspondence between two
-> nodes anywhere in the space that share the same pattern-signature. Same bones, no
-> lineage. Their relationship: the jump finds kinship; the vertical proves it. A jump is
-> a hypothesis of shared structure; the vertical is its demonstration, recognition versus
-> genealogy."
+> causal. It answers *how did this get here?*"
 
 ### Worked example from the source (p.1099-1101)
 
@@ -83,13 +81,11 @@ to automate:
    characters, or across a system.
 3. **Zoom out in scale** — see it not as isolated neurosis or plot device, but as an
    iteration of a pattern echoing at other scales (family, institution, nation, cosmos).
-4. **Seek resonance** — find the same pattern in other narratives, real or fictional. This
-   is the entanglement jump.
+4. **Seek resonance** — find the same pattern in other narratives, real or fictional.
 5. **Feel the mythic pulse** — treat the recognition as lived, not academic.
 
 Steps 1-2 are what `continuum_axes` / `entity_continuum` already encode (crudely — one
-float per axis, no split structure). Step 3 needs the scale ladder above. Step 4 is what
-`ent` edges attempt. Step 5 has no code analogue and is not this platform's job to encode.
+float per axis, no split structure). Step 3 needs the scale ladder above. Step 4 is the analogical layer's work. Step 5 has no code analogue and is not this platform's job to encode.
 
 ## What this corrects
 
@@ -97,5 +93,4 @@ The next time `computeEchoes` (`queue-server/public/index.html`, and its mirror 
 `fmcns_navigator.html`) is touched: the `vert` edge is misnamed. It measures shared
 authorship, which is a real and useful signal, but it is not vertical navigation as this
 paradigm defines the term. Building real vertical navigation requires the scale ladder
-above to exist first — see `plans/scale-as-an-ordered-ladder.md` and
-`plans/vertical-vs-entanglement.md`.
+above to exist first — see `plans/scale-as-an-ordered-ladder.md`.
