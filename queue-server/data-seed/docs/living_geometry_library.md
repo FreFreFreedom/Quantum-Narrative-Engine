@@ -1,6 +1,6 @@
 A map of thinkers whose visions touch Antoine's own: the universe as one living fractal, geometry that is alive, higher dimensions as minds. Read as pure exploration. Everything here is a lens and an image, never offered as established science (see "Metaphor over literalism" in fractal_operational_core.md).
 
-**What has been read:** Grayham Forscutt's three sites, every page that opened (328 pages, 2026-12-30). Dan Winter: 30 pages chosen as the richest among about 600 collected; Winter's sites hold many more. Itzhak Bentov: the full transcript of one long talk, "From Atom to Cosmos", mostly told by a narrator presenting his work; his two books are not read yet. All the ideas, with links, are in `forscutt_idea_cards.md`, `winter_idea_cards.md` and `bentov_idea_cards.md`.
+**What has been read:** Grayham Forscutt's three sites, every page that opened (328 pages, 2026-12-30). Dan Winter: 30 pages chosen as the richest among about 600 collected; Winter's sites hold many more. Itzhak Bentov: the full transcript of one long talk, "From Atom to Cosmos", mostly told by a narrator presenting his work, and his two books, *Stalking the Wild Pendulum* and *A Cosmic Book*. All the ideas, with links, are in `forscutt_idea_cards.md`, `winter_idea_cards.md` and `bentov_idea_cards.md`.
 
 ---
 
@@ -171,89 +171,131 @@ Read more: [solarfeeling](https://www.goldenmean.info/solarfeeling/index.html)
 ## Soul and self
 
 **We do not have souls; a soul has us.** People take the soul out of the closet on Sunday and put it back until next week. Bentov turns it around. The soul is the driver and the body is the car. The car wears out, the driver takes another, and what was learned stays with the driver.  
-Watch: [14:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=867s)
+Source: Talk [14:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=867s)
 
 **Separate below, overlapping above.** At the level of bodies, you sit there and I sit here. One level up, souls touch at the edges. Higher still, they overlap more. At the highest level everyone overlaps everyone, and each one is everywhere.  
-Watch: [15:40](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=936s)
+Source: Talk [15:40](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=936s)
 
 **The one you find at the top is yourself.** At the end of the last journey there is a tunnel of light that makes a U-turn. At its end sits an exact copy of you, paying no attention. You back into it slowly, as into a tight garage, and you become the void that never left.  
-Watch: [104:27](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=6263s)
+Source: Talk [104:27](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=6263s)
+
+**A game of hide-and-seek.** The one Self, alone in the void, wants to play. It covers a part of itself with a blanket of ego, then of ignorance, thought and feeling, and last a thick physical one. The hidden part forgets who it is. The Self keeps lifting a corner to say hello.  
+Source: *A Cosmic Book*, p. 85
 
 ## Higher minds
 
 **A larger mind contains the smaller ones.** Consciousness is modular, like boxes that fit in boxes. A cell knows only its small job. The kidney is the sum of its cells, and you can speak with it. So it continues upward: body, planet, sun, universe.  
-Watch: [97:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5832s)
+Source: Talk [97:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5832s)
 
 **Every body has a mind of its own, and a visitor.** One mind is the sum of the parts: it breathes for you while you sleep. Another uses the body as a dwelling and can come and go. Bentov sees the same two in the Earth, in the Sun, and at every level above.  
-Watch: [96:48](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5804s)
+Source: Talk [96:48](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5804s)
 
 **A Creator who is still growing.** The universe has a mind at its centre, and the universe is its body. It is to its universe as an acorn is to an oak: it holds the plan. Yet it learns through every part that goes around, and grows with each turn.  
-Watch: [84:08](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5044s)
+Source: Talk [84:08](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5044s)
 
 **You understand a higher mind by merging with it.** Minds at higher levels appear as abstract shapes. A likeness of a face may appear, only so that you know you can speak with it. To understand what it says, you merge with it.  
-Watch: [96:28](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5784s)
+Source: Talk [96:28](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5784s)
+
+**The ant colony is one large ant.** One ant is not clever. The great intelligence belongs to all of them together, and Bentov calls that being a deva. If you want to bargain with it, the currency is love, because even a deva is still growing.  
+Source: *A Cosmic Book*, p. 33
+
+**A higher mind is still learning too.** Ask a great being if it is holy, and it sends you to someone greater: I only work here. Angels, gods and creators are on the way, as we are. All of them are inside the same whole that is inside us.  
+Source: *A Cosmic Book*, p. 5
+
+**To meet a galaxy, become its size.** Let your body be the empty space and the stars be points on your skin. When you are as wide as the galaxy, move a little. The whole web trembles, and the mind of the galaxy comes to see who is there.  
+Source: *A Cosmic Book*, p. 35
+
+**Higher up, a shape says everything at once.** Our words need a long time. On higher levels one simple form is given to you, and at once you know what would take hours to explain. The larger the mind, the simpler its language.  
+Source: *A Cosmic Book*, p. 60
+
+**Rising means more ways to answer.** A stone has few answers to what touches it. A plant has more, an animal more again. For Bentov a higher level is a wider freedom to respond, and to shape one's own world.  
+Source: *Stalking the Wild Pendulum*, ch. 5
+
+**The Creator is looking for an equal.** The Creator makes every kind of being and lets them live every kind of life. The work is complete when one of them has grown into his equal. Seeing that one, he knows himself at last.  
+Source: *Stalking the Wild Pendulum*, ch. 10
 
 ## Living geometry
 
 **The universe breathes through a donut.** It did not explode in all directions. It opened on one side, like a balloon pricked by a needle. A stream comes out of a white door, spreads, curves around, and falls back through a black door. The two doors stand back to back.  
-Watch: [73:14](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4390s)
-
-**Each trip around makes matter finer.** What falls into the dark door is pressed to its limit, becomes light, and starts again. Bentov calls the donut a distilling column: with every round, consciousness comes out clearer.  
-Watch: [79:50](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4786s)
+Source: Talk [73:14](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4390s)
 
 **Inside the donut is a memory of everything.** Every speck on its surface sends out news of itself. All those waves cross in the hollow and weave one pattern. Bentov calls it the universal mind. Whoever tunes to it can know any part of the whole.  
-Watch: [78:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4707s)
+Source: Talk [78:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4707s)
 
 **Three pebbles, one pattern.** Drop three pebbles in a pan of water and freeze the ripples. Light through the ice brings back the pebbles. Break the ice, and even a small piece still shows all three. We are such pebbles, and humanity is one crossing of ripples.  
-Watch: [60:45](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3641s)
+Source: Talk [60:45](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3641s)
 
 **Holy letters are crossings of living waves.** High up he saw shapes that looked like Hebrew letters, and later Sanskrit ones. He was told that they are not letters. They are patterns made where great energies cross. Ancient seers saw them and built alphabets from them.  
-Watch: [86:45](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5201s)
+Source: Talk [86:45](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5201s)
 
-**Cosmoses press together like frog's eggs.** Outside one cosmos there are more, packed close, each held in a larger sphere. New ones form in the hollow centre, ripen toward the surface, then gather outside and begin another. Creation grows like a living tissue.  
-Watch: [92:47](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5563s)
+**Sand finds the still places.** Put sand on a metal plate and make the plate sing. The sand leaves the parts that shake and gathers where it is calm. A figure appears. It is the hidden shape of the sound.  
+Source: *Stalking the Wild Pendulum*, ch. 1
+
+**The seed is closer to the source than the tree.** In the seed, the whole tree and its seasons are folded in one point. The tree is the same thing, spread out in time.  
+Source: *Stalking the Wild Pendulum*, ch. 9
 
 ## Consciousness
 
 **Reality blinks.** A pendulum swings, stops, and swings again. At each stop, Bentov says, it is nowhere in particular, and so it is everywhere. We do the same. We touch total rest so quickly that we come back as if nothing had happened.  
-Watch: [51:50](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3106s)
+Source: Talk [51:50](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3106s)
 
-**Infinite speed is perfect rest.** Make a wave faster and its still points move closer. At infinite speed they touch, and the wave becomes a straight line. The fullest movement and the deepest rest are one state, and everything rises from it.  
-Watch: [49:41](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=2977s)
+**We are sponges in one ocean.** The emptiness between the stars is the same emptiness inside our atoms. Picture a thin sponge moving in the sea. The water passes through it and was never separate from it. There is one ocean, and it thinks in all of us.  
+Source: *A Cosmic Book*, p. 21
 
-**A clear mind brings others into tune.** Pluck one violin and another begins to sound without being touched. A mind in harmony does the same. It draws the minds around it toward its own order, without force.  
-Watch: [34:17](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=2053s)
+**We all meet in the pauses.** Everything that vibrates slips out of the solid world many times a second. So everything must meet there. Bentov sees all creation in constant touch, in the gaps between its own movements.  
+Source: *Stalking the Wild Pendulum*, ch. 5
 
 ## Death and travel
 
-**Sleep is a preview.** The level beside ours is the level of feeling. We visit it each night, and Bentov jokes that it is a preview of coming attractions, because it is also where we go when we die.  
-Watch: [58:23](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3499s)
-
 **A customs officer between the levels.** To enter the level of thought, fear and anger must be left at the border. Love is not on the forbidden list. It is the glue of the universe, and nobody climbs higher without it.  
-Watch: [58:42](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3518s)
+Source: Talk [58:42](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3518s)
 
 ## Time
 
 **A flash of insight is a long stay elsewhere.** Time is wider on higher levels. You may study a thing there at length. When you carry it back down, all that time folds into one instant, and you say: aha.  
-Watch: [59:43](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3579s)
+Source: Talk [59:43](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3579s)
+
+**Time does not flow; we do.** Time is not a river. It simply is. Matter moves around the great shape, and that journey is what we feel as time passing.  
+Source: *Stalking the Wild Pendulum*, ch. 8
 
 ## Creation and cosmos
 
-**The first sound is two halves longing to meet.** In the still void, opposites rest together. To create, they must be pulled apart, and they do not want it. The pull becomes too strong, one side reaches the other, and a sound fills creation. Bentov calls it the first word.  
-Watch: [82:49](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4965s)
+**The Creator is two who long for each other.** To begin a universe, the one Creator becomes two and moves to opposite ends of the cosmic egg. The egg shakes with their longing. They meet, there is a sound like thunder, and time and matter begin to flow.  
+Source: *A Cosmic Book*, p. 38
+
+**Creation is a flute played by the void.** The great sphere is covered with turning letters. The silent void passes between them as breath passes through a flute, and becomes sound. The sound becomes light, and the light becomes form.  
+Source: *A Cosmic Book*, p. 62
+
+**The dream pulls the world forward.** An ideal is like a carrot that hangs from your own head. You walk toward it, and it moves. For Bentov this is not a trick against us. It is how creation keeps going.  
+Source: *A Cosmic Book*, p. 77
+
+**We pass through the crack of paradox.** If every rule were final, nothing could move. Life goes through the small opening where two opposite things are both true.  
+Source: *A Cosmic Book*, p. 78
+
+**How a rock becomes a spirit.** A small creature shelters under a rock and is grateful, and the rock feels it. A bird nests there, and the rock wakes a little more. One day it understands that its work is to protect. Being needed made it someone.  
+Source: *Stalking the Wild Pendulum*, ch. 6
 
 ## The broken shape
 
 **Evil is the right letters in the wrong order.** On its bright side the great light shows its signs in sequence. On its dark side are the same signs, mixed. Nothing is added and nothing is missing. For Bentov evil is not a force. It is not knowing the order.  
-Watch: [89:20](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5356s)
+Source: Talk [89:20](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5356s)
 
 **From love to will, or from will to love.** The same signs can be read two ways. Going from love toward will, they say: go. Going from will before love, they say: destruction. The direction of reading decides.  
-Watch: [91:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5472s)
+Source: Talk [91:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5472s)
+
+**Perfect bliss can be a dead end.** He finds people on shining thrones, in complete peace, and no one there sees anyone else. The snake at the gate explains that this is a blind alley. They have earned it, but they stop growing.  
+Source: *A Cosmic Book*, p. 71
+
+**Those who sit outside in the dark.** Others could have entered that peace and did not. They sit in the void and let its flow pass through them, adding a small turn of kindness for their worlds. In time they go further than those who chose bliss.  
+Source: *A Cosmic Book*, p. 72
 
 ## Practice
 
 **Ask, and the page turns.** His journeys went like a guided tour. He asked a question and was shown a picture. When he understood, the picture changed. When he met an edge, he asked what was beyond it.  
-Watch: [81:19](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4875s)
+Source: Talk [81:19](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4875s)
+
+**Enter the mouth of what guards the door.** A huge snake guards the gate and shows its teeth. The traveller asks it to open wider, then jumps in and comes out in the light. Later they become friends.  
+Source: *A Cosmic Book*, p. 68
 
 ---
 
@@ -295,6 +337,7 @@ Watch: [81:19](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4875s)
 - What nests, lasts.
 - **Coming back is the proof.** Forscutt: a journey is complete when you can return. Winter: the soul is the ink that reappears. Bentov: everything leaves the centre and comes home, and the one waiting there is you.
 - **Letters are traces of living shapes.** Forscutt: shadows of a golden solid. Winter: shadows of a spiral on a donut. Bentov: patterns where great energies cross.
+- **Peace is not the end of the road.** Forscutt: a peak is complete only when you can come back. Bentov: perfect bliss can be a dead end, and those who stay to help others go further.
 - The large does not erase the small. This is strongest in Forscutt and Bentov.
 
 # Where they pull apart
