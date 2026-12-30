@@ -318,7 +318,7 @@ Read more: [modules 28 30](https://sites.google.com/view/recursivephasearchitect
 **The same nesting is one self, one life, one shared memory.** Seen from outside, 12, 144 and 1728 are shells of geometry. Lived from inside, they are a single self, then a whole life path, then a memory that many share.  
 Read more: [module 52](https://sites.google.com/view/recursivephasearchitecture/the-modules/metaphysical-integration/module-52)
 
-**The oversoul is an archive that wakes up.** At first it is like an empty crystal library. Each soul fills it with love, service and understanding, and it comes alive. (A reading of the Ra material.)  
+**The oversoul is an archive that wakes up.** At first it is like an empty crystal. Each soul fills it with love, service and understanding, and it comes alive. (A reading of the Ra material.)  
 Read more: [multidimensional psychology](https://galacticastrologyacademy.com/multidimensional-psychology)
 
 **Your guide may be you, later.** The helpers met on inner journeys can turn out to be your own future selves, reaching back. (From Robert Monroe.)  
