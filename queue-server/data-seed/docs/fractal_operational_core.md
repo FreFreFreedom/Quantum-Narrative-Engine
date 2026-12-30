@@ -2634,3 +2634,6 @@ an entity is a web of parts and pulls. This carries the same sentence upward: if
 and a nation are living geometries, the ladder does not have to stop at the scales we can see. The
 question at every rung stays the same: what shape lives here, what holds it together, and how does
 it touch the rung below?
+
+**Who else walks here:** `living_geometry_library.md` gathers the thinkers whose visions touch this one
+(Forscutt, Winter, Bentov), in plain words, with what they share and what they leave open.
