@@ -1,8 +1,6 @@
-# The living geometry library
-
 A map of thinkers whose visions touch Antoine's own: the universe as one living fractal, geometry that is alive, higher dimensions as minds. Read as pure exploration. Everything here is a lens and an image, never offered as established science (see "Metaphor over literalism" in fractal_operational_core.md).
 
-**What has been read:** Grayham Forscutt's three sites, every page that opened (328 pages, 2026-12-30). Dan Winter: only a few pages so far. Itzhak Bentov: parts of the transcript of one long talk, "From Atom to Cosmos". The full set of Forscutt ideas, with links, is in `forscutt_idea_cards.md`.
+**What has been read:** Grayham Forscutt's three sites, every page that opened (328 pages, 2026-12-30). Dan Winter: 30 pages chosen as the richest among about 600 collected; Winter's sites hold many more. Itzhak Bentov: parts of the transcript of one long talk, "From Atom to Cosmos". All the ideas, with links, are in `forscutt_idea_cards.md` and `winter_idea_cards.md`.
 
 ---
 
@@ -89,16 +87,95 @@ Read more: [grounding](https://sites.google.com/view/the-144-crystal/the-144-ind
 
 ---
 
+# Dan Winter, in simple words
+
+Winter's pages are wild and mixed. Theories about peoples and bloodlines, politics and health claims were left out on purpose. What stays is the geometry and the vision.
+
+## Nesting
+
+**What nests, lives.** A small wave that fits inside a bigger one, from the inside out, keeps its life. A wave that cannot fit crashes and fades. For Winter this one rule explains gravity, life, love and survival after death.  
+Read more: [holarchy](http://www.goldenmean.info/holarchy) · [perception](http://goldenmean.info/perception)
+
+**The golden ratio is how waves live together without fighting.** Think of leaves on a stem: each gets light, none blocks the others. Winter sees the golden ratio as that same kindness between waves.  
+Read more: [introduction](https://www.goldenmean.info/introduction/index.html) · [eterna](https://www.goldenmean.info/eternal/eterna.htm)
+
+**Sacred means: a shape that can last.** Not holy by decree. Sacred is simply the shape that lets waves come back again and again.  
+Read more: [introduction](https://www.goldenmean.info/introduction/index.html)
+
+**Matter is light that learned to turn.** Light in a straight line is energy. Light bent into a circle stays, and we call that staying matter.  
+Read more: [introduction](https://www.goldenmean.info/introduction/index.html) · [BraidingDNA](https://www.goldenmean.info/braidingDNA/BraidingDNA.html)
+
+**A dimension is one more way of turning.** Each new dimension is a new spin that fits around the old ones without breaking them. A cube turns and becomes a twelve-sided form, which winds into a spiral, which winds into something larger.  
+Read more: [dnamanifesto](http://www.goldenmean.info/dnamanifesto/) · [immortality](http://www.goldenmean.info/immortality) · [physicsofphi](https://www.goldenmean.info/physicsofphi/index.html)
+
+## Mind and feeling
+
+**Any wave that folds into itself wakes up.** The human body is only one container for awareness. A planet, a star or a storm of light could be another.  
+Read more: [orionheart](https://www.goldenmean.info/orion/orionheart.html)
+
+**A self grows by stepping outside itself.** You are angry. Then you notice you are angry. Then you notice that you noticed. Each step out gives more room to steer.  
+Read more: [introduction](https://www.goldenmean.info/introduction/index.html)
+
+**Compassion is being pressed without breaking.** To take in what another feels, as if it were inside you, without damaging its shape or yours.  
+Read more: [introduction](https://www.goldenmean.info/introduction/index.html)
+
+**Fear burns, compassion lets it through.** The same wave arrives. If you resist, it turns to heat. If you open from the inside, it turns into knowing.  
+Read more: [TIMESTAR](http://www.goldenmean.info/TIMESTAR/TIMESTAR.html) · [merkabbah](https://www.goldenmean.info/merkabbah/merkabbah.html)
+
+**To symbolize is to embed.** A symbol works when one shape can sink into a larger one and hold there. Letters are shadows of one golden spiral wrapped on a donut, seen from different sides.  
+Read more: [dnaring](https://www.goldenmean.info/dnaring/index.html)
+
+**Time is how fast you spin.** Like a skater who pulls in their arms: change the spin, and time itself feels different. Coincidence is when two spins lock together.  
+Read more: [coincidence](http://www.goldenmean.info/coincidence)
+
+## Death and travel
+
+**The soul is the ink that comes back.** Drop ink in oil and turn the drum. The ink thins to a thread and seems to vanish. Turn the drum back: if the drop returns, there was a soul.  
+Read more: [soulretrieval](http://www.goldenmean.info/soulretrieval)
+
+**Only what can be shared passes through.** Death is a narrow turning tunnel. Memories that could belong to everyone go through whole. Closed, private ones fall away.  
+Read more: [heaven](https://www.goldenmean.info/heaven/index.html) · [eterna](https://www.goldenmean.info/eternal/eterna.htm) · [immortality](http://www.goldenmean.info/immortality)
+
+**Your field is a boat you can steer.** In dreams and after death you travel in a donut of light. Its tilt sets the direction, and attention is the hand on the wheel.  
+Read more: [dnaring](https://www.goldenmean.info/dnaring/index.html)
+
+**A dream is a shape you can hold.** Keep the shape steady while you wake, and more of the dream comes with you. The same skill may carry memory through death.  
+Read more: [dnaring](https://www.goldenmean.info/dnaring/index.html) · [introduction](https://www.goldenmean.info/introduction/index.html)
+
+## Greater beings
+
+**Angels are storms the size of stars.** Living bodies of light, like great tornadoes. Nobody commands them. You can only steer one by letting your own field nest inside it.  
+Read more: [ophanim](http://www.goldenmean.info/ophanim)
+
+**Angel names are instructions for turning.** Each letter tells a body of light how to tilt. A name is a dance, not a label. (With Vincent Bridges.)  
+Read more: [dnaring](https://www.goldenmean.info/dnaring/index.html) · [orionheart](https://www.goldenmean.info/orion/orionheart.html)
+
+**The heart of the sun is a door.** Inside the fire there is a still pull. A coherent soul could pass through it, as through a slingshot, toward other stars.  
+Read more: [solarfeeling](https://www.goldenmean.info/solarfeeling/index.html) · [dnaring](https://www.goldenmean.info/dnaring/index.html)
+
+## The broken shape
+
+**A whole that is cut up loses its life.** An apple is not apple sauce. When a living weave is chopped into pieces, the pieces do not add up to it again. Winter calls this the opposite of fractal.  
+Read more: [introduction](https://www.goldenmean.info/introduction/index.html)
+
+**A feeling you cannot feel is a hole in your blanket.** The skin between self and world is woven from waves that sing together. Lose one feeling, and there is a hole in the weave.  
+Read more: [introduction](https://www.goldenmean.info/introduction/index.html)
+
+**Sin is failure to embed.** Not a moral stain. It is a wave that has lost its way of nesting in anything larger.  
+Read more: [solarfeeling](https://www.goldenmean.info/solarfeeling/index.html)
+
+---
+
 # One question, three voices
 
 **What is a soul?**
 - Forscutt: a centre that notices it holds together.
-- Winter: a nested, glowing donut of plasma that can travel, and that needs a sacred, well-nested place to survive death.
+- Winter: a glowing donut of light that nests in itself and can travel. Its sign is that it comes back.
 - Bentov: one level in a ladder of minds, where the bigger mind contains the smaller ones.
 
 **What is a higher mind?**
 - Forscutt: many whole selves around one heart, none erased.
-- Winter: a field of ancestors, reached through DNA whose waves nest well.
+- Winter: a living storm of light, as big as a star. You join it by nesting inside it.
 - Bentov: a mind whose body is a whole universe, and who grows by living through it.
 
 **Why does shape matter?**
@@ -109,22 +186,29 @@ Read more: [grounding](https://sites.google.com/view/the-144-crystal/the-144-ind
 **What is time?**
 - Forscutt: each shell has its own clock, and the future calls the present.
 - Bentov: one trip around the donut. Seen from outside, the whole trip is there at once.
-- Winter: not read enough yet.
+- Winter: how fast something spins. Two spins that lock together make a coincidence.
+
+**What is a broken shape?**
+- Forscutt: a lost thread between your moments. If you only hold on tightly, you become a brittle shell.
+- Winter: a cut weave, a missing feeling, a wave with nothing larger to nest in.
+- Bentov: nothing found yet.
 
 **How do you go there?**
 - Forscutt: build the shape, enter it, come home.
-- Winter: calm the heart and the breath until the waves nest.
+- Winter: open the heart until its waves nest, then steer the field like a boat.
 - Bentov: quiet the body, and the nervous system learns to hear higher levels.
 
 # Where they meet
 
 - The way in is through a centre.
 - What nests, lasts.
+- **Coming back is the proof.** Forscutt: a journey is complete when you can return. Winter: the soul is the ink that reappears. Bentov: everything leaves the centre and comes home.
 - The large does not erase the small. This is strongest in Forscutt and Bentov.
 
 # Where they pull apart
 
 - **Wave or self?** Forscutt answers Winter directly: Winter shows how the wave folds, and leaves open who stays "me" inside it. [Forscutt's comparison](https://sites.google.com/view/the-144-crystal/the-144-index-library/consciousness/9)
+- **What survives death?** For Winter, only what can be shared; the private part falls away. For Forscutt, each self keeps its own address, and nobody melts.
 - **Which shape comes first?** For Bentov the donut is the body of the universe. For Forscutt the donut is what a returning path becomes, so it comes later.
 - **Which shape is the heart?** Winter treats the twelve-sided solid, grown into a star, as the perfect one. Forscutt calls it one part inside a larger pattern.
 
@@ -132,7 +216,7 @@ Read more: [grounding](https://sites.google.com/view/the-144-crystal/the-144-ind
 
 A reading, open to correction. These are questions the three leave mostly open, in what has been read so far:
 
-- **What does a wounded shape look like?** All three mostly describe wholeness. Forscutt names fragmentation as a lost thread, but does not stay there. Antoine's vision begins there: what happens to a living geometry when it splits, and how it finds its way back.
+- **How does a wounded shape heal?** Forscutt and Winter both say what a break is. Winter gives a hint: feel the missing feeling, and the hole closes (a reading, Winter does not say it this way). Neither follows a wounded shape step by step on its way home. That path is where Antoine's vision begins.
 - **Can a story be a shape?** They map stars, souls and, with Forscutt, whole communities. A character in a film, a family at dinner or a nation in crisis, read as the same living geometry, is still open ground.
 - **What does the higher mind need from us?** Bentov comes closest: the larger mind grows by living through the small ones. What it feels when a small one breaks is left open.
 
