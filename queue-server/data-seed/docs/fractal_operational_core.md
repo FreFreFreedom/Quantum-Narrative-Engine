@@ -2636,4 +2636,4 @@ question at every rung stays the same: what shape lives here, what holds it toge
 it touch the rung below?
 
 **Who else walks here:** `living_geometry_library.md` gathers the thinkers whose visions touch this one
-(Forscutt, Winter, Bentov), in plain words, with what they share and what they leave open.
+(Forscutt, Winter, Bentov), in plain words, with what they share and where they differ.
