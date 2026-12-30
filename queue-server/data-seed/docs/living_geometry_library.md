@@ -1,6 +1,6 @@
 A map of thinkers whose visions touch Antoine's own: the universe as one living fractal, geometry that is alive, higher dimensions as minds. Read as pure exploration. Everything here is a lens and an image, never offered as established science (see "Metaphor over literalism" in fractal_operational_core.md).
 
-**What has been read:** Grayham Forscutt's three sites, every page that opened (328 pages, 2026-12-30). Dan Winter: 30 pages chosen as the richest among about 600 collected; Winter's sites hold many more. Itzhak Bentov: parts of the transcript of one long talk, "From Atom to Cosmos". All the ideas, with links, are in `forscutt_idea_cards.md` and `winter_idea_cards.md`.
+**What has been read:** Grayham Forscutt's three sites, every page that opened (328 pages, 2026-12-30). Dan Winter: 30 pages chosen as the richest among about 600 collected; Winter's sites hold many more. Itzhak Bentov: the full transcript of one long talk, "From Atom to Cosmos", mostly told by a narrator presenting his work; his two books are not read yet. All the ideas, with links, are in `forscutt_idea_cards.md`, `winter_idea_cards.md` and `bentov_idea_cards.md`.
 
 ---
 
@@ -166,17 +166,108 @@ Read more: [solarfeeling](https://www.goldenmean.info/solarfeeling/index.html)
 
 ---
 
+# Itzhak Bentov, in simple words
+
+## Soul and self
+
+**We do not have souls; a soul has us.** People take the soul out of the closet on Sunday and put it back until next week. Bentov turns it around. The soul is the driver and the body is the car. The car wears out, the driver takes another, and what was learned stays with the driver.  
+Watch: [14:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=867s)
+
+**Separate below, overlapping above.** At the level of bodies, you sit there and I sit here. One level up, souls touch at the edges. Higher still, they overlap more. At the highest level everyone overlaps everyone, and each one is everywhere.  
+Watch: [15:40](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=936s)
+
+**The one you find at the top is yourself.** At the end of the last journey there is a tunnel of light that makes a U-turn. At its end sits an exact copy of you, paying no attention. You back into it slowly, as into a tight garage, and you become the void that never left.  
+Watch: [104:27](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=6263s)
+
+## Higher minds
+
+**A larger mind contains the smaller ones.** Consciousness is modular, like boxes that fit in boxes. A cell knows only its small job. The kidney is the sum of its cells, and you can speak with it. So it continues upward: body, planet, sun, universe.  
+Watch: [97:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5832s)
+
+**Every body has a mind of its own, and a visitor.** One mind is the sum of the parts: it breathes for you while you sleep. Another uses the body as a dwelling and can come and go. Bentov sees the same two in the Earth, in the Sun, and at every level above.  
+Watch: [96:48](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5804s)
+
+**A Creator who is still growing.** The universe has a mind at its centre, and the universe is its body. It is to its universe as an acorn is to an oak: it holds the plan. Yet it learns through every part that goes around, and grows with each turn.  
+Watch: [84:08](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5044s)
+
+**You understand a higher mind by merging with it.** Minds at higher levels appear as abstract shapes. A likeness of a face may appear, only so that you know you can speak with it. To understand what it says, you merge with it.  
+Watch: [96:28](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5784s)
+
+## Living geometry
+
+**The universe breathes through a donut.** It did not explode in all directions. It opened on one side, like a balloon pricked by a needle. A stream comes out of a white door, spreads, curves around, and falls back through a black door. The two doors stand back to back.  
+Watch: [73:14](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4390s)
+
+**Each trip around makes matter finer.** What falls into the dark door is pressed to its limit, becomes light, and starts again. Bentov calls the donut a distilling column: with every round, consciousness comes out clearer.  
+Watch: [79:50](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4786s)
+
+**Inside the donut is a memory of everything.** Every speck on its surface sends out news of itself. All those waves cross in the hollow and weave one pattern. Bentov calls it the universal mind. Whoever tunes to it can know any part of the whole.  
+Watch: [78:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4707s)
+
+**Three pebbles, one pattern.** Drop three pebbles in a pan of water and freeze the ripples. Light through the ice brings back the pebbles. Break the ice, and even a small piece still shows all three. We are such pebbles, and humanity is one crossing of ripples.  
+Watch: [60:45](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3641s)
+
+**Holy letters are crossings of living waves.** High up he saw shapes that looked like Hebrew letters, and later Sanskrit ones. He was told that they are not letters. They are patterns made where great energies cross. Ancient seers saw them and built alphabets from them.  
+Watch: [86:45](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5201s)
+
+**Cosmoses press together like frog's eggs.** Outside one cosmos there are more, packed close, each held in a larger sphere. New ones form in the hollow centre, ripen toward the surface, then gather outside and begin another. Creation grows like a living tissue.  
+Watch: [92:47](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5563s)
+
+## Consciousness
+
+**Reality blinks.** A pendulum swings, stops, and swings again. At each stop, Bentov says, it is nowhere in particular, and so it is everywhere. We do the same. We touch total rest so quickly that we come back as if nothing had happened.  
+Watch: [51:50](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3106s)
+
+**Infinite speed is perfect rest.** Make a wave faster and its still points move closer. At infinite speed they touch, and the wave becomes a straight line. The fullest movement and the deepest rest are one state, and everything rises from it.  
+Watch: [49:41](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=2977s)
+
+**A clear mind brings others into tune.** Pluck one violin and another begins to sound without being touched. A mind in harmony does the same. It draws the minds around it toward its own order, without force.  
+Watch: [34:17](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=2053s)
+
+## Death and travel
+
+**Sleep is a preview.** The level beside ours is the level of feeling. We visit it each night, and Bentov jokes that it is a preview of coming attractions, because it is also where we go when we die.  
+Watch: [58:23](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3499s)
+
+**A customs officer between the levels.** To enter the level of thought, fear and anger must be left at the border. Love is not on the forbidden list. It is the glue of the universe, and nobody climbs higher without it.  
+Watch: [58:42](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3518s)
+
+## Time
+
+**A flash of insight is a long stay elsewhere.** Time is wider on higher levels. You may study a thing there at length. When you carry it back down, all that time folds into one instant, and you say: aha.  
+Watch: [59:43](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3579s)
+
+## Creation and cosmos
+
+**The first sound is two halves longing to meet.** In the still void, opposites rest together. To create, they must be pulled apart, and they do not want it. The pull becomes too strong, one side reaches the other, and a sound fills creation. Bentov calls it the first word.  
+Watch: [82:49](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4965s)
+
+## The broken shape
+
+**Evil is the right letters in the wrong order.** On its bright side the great light shows its signs in sequence. On its dark side are the same signs, mixed. Nothing is added and nothing is missing. For Bentov evil is not a force. It is not knowing the order.  
+Watch: [89:20](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5356s)
+
+**From love to will, or from will to love.** The same signs can be read two ways. Going from love toward will, they say: go. Going from will before love, they say: destruction. The direction of reading decides.  
+Watch: [91:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5472s)
+
+## Practice
+
+**Ask, and the page turns.** His journeys went like a guided tour. He asked a question and was shown a picture. When he understood, the picture changed. When he met an edge, he asked what was beyond it.  
+Watch: [81:19](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4875s)
+
+---
+
 # One question, three voices
 
 **What is a soul?**
 - Forscutt: a centre that notices it holds together.
 - Winter: a glowing donut of light that nests in itself and can travel. Its sign is that it comes back.
-- Bentov: one level in a ladder of minds, where the bigger mind contains the smaller ones.
+- Bentov: the driver, not the car. We do not have a soul; a soul has us, and higher up all souls overlap.
 
 **What is a higher mind?**
 - Forscutt: many whole selves around one heart, none erased.
 - Winter: a living storm of light, as big as a star. You join it by nesting inside it.
-- Bentov: a mind whose body is a whole universe, and who grows by living through it.
+- Bentov: a mind that contains smaller minds. The greatest have a whole universe as their body, and grow by living through it.
 
 **Why does shape matter?**
 - Forscutt: shape decides who can stay "me" while joining something larger.
@@ -191,23 +282,24 @@ Read more: [solarfeeling](https://www.goldenmean.info/solarfeeling/index.html)
 **What is a broken shape?**
 - Forscutt: a lost thread between your moments. If you only hold on tightly, you become a brittle shell.
 - Winter: a cut weave, a missing feeling, a wave with nothing larger to nest in.
-- Bentov: nothing found yet.
+- Bentov: the right letters in the wrong order. Will that acts before love.
 
 **How do you go there?**
 - Forscutt: build the shape, enter it, come home.
 - Winter: open the heart until its waves nest, then steer the field like a boat.
-- Bentov: quiet the body, and the nervous system learns to hear higher levels.
+- Bentov: quiet the body, ask, and look. When you meet a higher mind, merge with it to understand it.
 
 # Where they meet
 
 - The way in is through a centre.
 - What nests, lasts.
-- **Coming back is the proof.** Forscutt: a journey is complete when you can return. Winter: the soul is the ink that reappears. Bentov: everything leaves the centre and comes home.
+- **Coming back is the proof.** Forscutt: a journey is complete when you can return. Winter: the soul is the ink that reappears. Bentov: everything leaves the centre and comes home, and the one waiting there is you.
+- **Letters are traces of living shapes.** Forscutt: shadows of a golden solid. Winter: shadows of a spiral on a donut. Bentov: patterns where great energies cross.
 - The large does not erase the small. This is strongest in Forscutt and Bentov.
 
 # Where they pull apart
 
 - **Wave or self?** Forscutt answers Winter directly: Winter shows how the wave folds, and leaves open who stays "me" inside it. [Forscutt's comparison](https://sites.google.com/view/the-144-crystal/the-144-index-library/consciousness/9)
-- **What survives death?** For Winter, only what can be shared; the private part falls away. For Forscutt, each self keeps its own address, and nobody melts.
+- **What survives death?** For Winter, only what can be shared; the private part falls away. For Forscutt, each self keeps its own address, and nobody melts. For Bentov, the soul keeps what it learned, and at the very end it finds it was always the whole.
 - **Which shape comes first?** For Bentov the donut is the body of the universe. For Forscutt the donut is what a returning path becomes, so it comes later.
 - **Which shape is the heart?** Winter treats the twelve-sided solid, grown into a star, as the perfect one. Forscutt calls it one part inside a larger pattern.
