@@ -4920,7 +4920,14 @@ ul > .se-chap, ol > .se-chap { list-style:none; margin-left:calc(12% - 1.5em); }
 .se-compose .se-kw.is-on::before { content:'Keywords'; order:2; font:600 11px/1 var(--font-ui); letter-spacing:.02em; }
 .se-compose .se-kw:not(.is-on) { opacity:.7; }
 .se-compose .se-kw:not(.is-on):hover { opacity:1; }
-.se-kw .ic { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+.se-vq { position:relative; flex:none; align-self:center; width:28px; height:28px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+  border:0; background:transparent; color:var(--c-ink-5); border-radius:var(--r-sm); cursor:pointer; opacity:.7; }
+.se-vq:hover { color:var(--c-ink); background:var(--c-hover-wash); opacity:1; }
+.se-vq.is-on { width:auto; padding:0 10px 0 8px; gap:5px; border-radius:var(--r-pill); opacity:1; white-space:nowrap;
+  background:var(--c-accent); color:var(--c-bg); box-shadow:0 0 0 1px var(--c-accent); }
+.se-vq.is-on:hover { background:color-mix(in srgb, var(--c-accent) 85%, var(--c-ink)); color:var(--c-bg); }
+.se-vq.is-on::before { content:'Vision quest'; order:2; font:600 11px/1 var(--font-ui); letter-spacing:.02em; }
+.se-kw .ic, .se-vq .ic { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
 .se-kw[data-n]:not([data-n=""])::after { content:attr(data-n); position:absolute; top:-4px; right:-4px; min-width:14px; height:14px; padding:0 3px; border-radius:7px;
   background:var(--c-ink); color:var(--c-bg); font:600 9.5px/14px var(--font-ui); text-align:center; }
 .se-turn.is-kw .se-body li.se-kwli { cursor:pointer; border-radius:var(--r-sm); transition:background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
@@ -5076,6 +5083,9 @@ ul > .se-chap, ol > .se-chap { list-style:none; margin-left:calc(12% - 1.5em); }
 .room-convo .se-compose.is-multi .se-input { order:-1; flex:1 0 100%; width:100%; }
 .room-convo .se-compose.is-multi .se-lanewrap { margin-left:auto; }
 @container draft (max-width: 460px) {
+  /* A narrow column has no room for the name: the filled colour alone says it is on. */
+  .se-vq.is-on { width:28px; padding:0; }
+  .se-vq.is-on::before { display:none; }
   .room-convo .se-compose { flex-wrap:wrap; row-gap:2px; }
   .room-convo .se-input { order:-1; flex:1 0 100%; width:100%; }
   .room-convo .se-lanewrap { margin-left:auto; }
@@ -32428,6 +32438,7 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
     var carriedAttachments = carried && carried.attachments && carried.attachments.length ? carried.attachments.slice() : null;
     if(carriedQuotes?.some(q=>q.reference))e.referenceFlight={body:typed,quotes:carriedQuotes};
     var attachmentMeta = carriedAttachments ? carriedAttachments.map(function(a){ return { name: a.name, mimeType: a.mimeType || '' }; }) : null;
+    var vqOn = !!e.vq;
     var kwOn = !!e.kw, kwPicks = (e.kwPicks || []).slice();
     e.kwPicks = [];
     e.msgs.push({ role: 'user', kind: 'chat', text: text,
@@ -32474,6 +32485,7 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
         var payload = { text: text };
         if(carriedQuotes){ payload.quotes = carriedQuotes; payload.body = typed; }
         if(kwOn) payload.keywords = true;
+        if(vqOn) payload.vision = true;
         if(kwPicks.length) payload.picks = kwPicks;
         if(carriedAttachments){
           payload.attachments = attachmentMeta;
@@ -33474,6 +33486,7 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
               : '')
         +     ((opts.type === 'open' || opts.type === 'side')
               ? '<button type="button" class="se-kw" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h6M2.5 8h9M2.5 12h4.5M12.5 10.5l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z"/></svg></button>'
+              + '<button type="button" class="se-vq" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l5.6 3.25v6.5L8 14.5l-5.6-3.25v-6.5zM8 4.6l3.4 5.6H4.6zM8 1.5v3.1M13.6 11.25l-2.2-1.05M2.4 11.25l2.2-1.05"/></svg></button>'
               : '')
         +     '<textarea class="se-input" rows="1" placeholder="…"></textarea><span class="se-quill" aria-hidden="true"></span>'
         +     '<button type="button" class="se-fold" title="Shrink the box" aria-label="Shrink the box" aria-expanded="true"></button>'
@@ -33807,6 +33820,13 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
     if(kwBtn) kwBtn.onclick = function(){
       e.kw = !e.kw;
       try { if(e.kw) localStorage.setItem('qne.kw.' + e.subjectId, '1'); else localStorage.removeItem('qne.kw.' + e.subjectId); } catch(_){}
+      repaint();
+    };
+    // Vision quest, the twin of the button on Gemini (his ask, 2026-12-30): pure sci-fi imagination.
+    var vqBtn = host.querySelector('.se-vq');
+    if(vqBtn) vqBtn.onclick = function(){
+      e.vq = !e.vq;
+      try { if(e.vq) localStorage.setItem('qne.vq.' + e.subjectId, '1'); else localStorage.removeItem('qne.vq.' + e.subjectId); } catch(_){}
       repaint();
     };
     var attachBtn = host.querySelector('.se-attach');
@@ -37011,6 +37031,14 @@ body.qp-open .studio-overlay { right: var(--qp-w, 420px); }
       kwBtnF.setAttribute('aria-pressed', e.kw ? 'true' : 'false');
       kwBtnF.title = (e.kw ? 'Keywords on — answers come as keyword phrases' : 'Keywords — answers as keyword phrases') + (nPick ? ' · ' + nPick + ' picked for the next message' : '');
       kwBtnF.setAttribute('data-n', nPick ? String(nPick) : '');
+    }
+
+    var vqBtnF = host.querySelector('.se-vq');
+    if(vqBtnF){
+      if(e.vq === undefined){ try { e.vq = localStorage.getItem('qne.vq.' + e.subjectId) === '1'; } catch(_){ e.vq = false; } }
+      vqBtnF.classList.toggle('is-on', !!e.vq);
+      vqBtnF.setAttribute('aria-pressed', e.vq ? 'true' : 'false');
+      vqBtnF.title = vqBtnF.ariaLabel = e.vq ? 'Vision quest on' : 'Vision quest';
     }
 
     var cmds = host.querySelector('.se-cmds');

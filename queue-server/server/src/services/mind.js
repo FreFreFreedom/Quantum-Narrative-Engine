@@ -15,6 +15,7 @@
 // (after the HARVEST_AFTER_TURNS watermark) using the existing `summary` feature
 // lane, which is free in practice (second Claude account first, then free models).
 
+import { withoutVisionQuests } from './visionQuest.js';
 import { randomUUID } from 'node:crypto';
 import { KEPT_SIDE_ONLY_SQL } from './pairSql.js';
 import { generateText } from './ai/text.js';
@@ -553,9 +554,10 @@ async function runHarvest(convoId, force) {
   // the watermark has always meant and what the trigger counts — but the slice
   // handed to the model runs from his first unseen message to the end, answers
   // included, so the pass sees what the conversation actually worked out.
-  const all = db.prepare(`SELECT id, role, text FROM convo_messages WHERE convo_id=? AND kind='chat' AND role IN ('user','assistant') AND ${KEPT_SIDE_ONLY_SQL} ORDER BY created_at`).all(convoId);
+  const all = db.prepare(`SELECT id, role, text, meta FROM convo_messages WHERE convo_id=? AND kind='chat' AND role IN ('user','assistant') AND ${KEPT_SIDE_ONLY_SQL} ORDER BY created_at`).all(convoId);
   const userCount = all.filter((m) => m.role === 'user').length;
-  const newTurns = unseenTurns(all, convo.mind_seen_turns || 0);
+  const newTurns = withoutVisionQuests(unseenTurns(all, convo.mind_seen_turns || 0));
+  if (!newTurns.length) return;
   if (!force && newTurns.filter((m) => m.role === 'user').length < HARVEST_AFTER_TURNS) return;
 
   const factList = listFacts({ activeOnly: true }).map((f) => ({ id: f.id, text: f.text, kind: f.kind }));

@@ -318,6 +318,12 @@ keeps only what he thinks, from his own words — never how to answer him, never
 ideas filed as his — and a fact rides into any prompt only when he is on its subject, like
 Teach. Code: `isHisThinking` and `renderMindBlockFrom` in `services/mind.js`.
 
+**Vision quest (2026-12-30).** A switch beside Keywords, twin of the one on Gemini: one
+paragraph (`services/visionQuest.js`) rides with that message and nothing else. His portrait,
+his paradigm, taught ideas, the web and the "build this" detector stay out, and the talk never
+becomes memory. The paragraph is word for word the extension's; never add style or context to
+it, every addition made the answers dry.
+
 **Where the rules kept hiding (audit 2026-09-30 — he still preferred a fresh model).** Five
 back doors, all closed; do not reopen any of them:
 - **The Mac's own Claude setup.** Room answers on either Claude account run through the

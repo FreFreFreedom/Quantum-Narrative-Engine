@@ -57,6 +57,7 @@ import { bindPersonNotes, namedPeople, PEOPLE_V } from './personNotes.js';
 import { answerPictures, bindAnswerPictures, PICTURES_V } from './answerPictures.js';
 import { bindAnswerKeywords, wantsKeywords, writeKeywords } from './answerKeywords.js';
 import { webBlockFor } from './webSearch.js';
+import { withVisionQuest, isVision } from './visionQuest.js';
 import { bindConvoImages, saveConvoImages, dropMessageImages } from './convoImages.js';
 import { linksIn, readLinksBlock, stripLinkPages } from './linkReader.js';
 
@@ -2370,7 +2371,10 @@ function buildTurnPrompt({ convo, ctx, instruction = null, includeProjectContext
   // to the question — never the answer already given, nor anything said after it.
   const allMsgs = threadMessages(convo.id);
   const upto = uptoId ? allMsgs.findIndex((m) => m.id === uptoId) : -1;
-  const msgs = upto >= 0 ? allMsgs.slice(0, upto + 1) : allMsgs;
+  const asked = upto >= 0 ? allMsgs.slice(0, upto + 1) : allMsgs;
+  const msgs = withVisionQuest(asked);
+  // On a vision quest his portrait, his paradigm and what he taught stay out (his call).
+  const vision = isVision(asked.filter((m) => m.role === 'user' && m.kind === 'chat').pop());
   const depth = !brevity;
   const talk = (historyWindow) => `\n=== THE CONVERSATION SO FAR ===\n${transcriptOf(convo, msgs, historyWindow) || '(nothing yet)'}`;
   const repoBlock = repoFacts
@@ -2394,11 +2398,11 @@ function buildTurnPrompt({ convo, ctx, instruction = null, includeProjectContext
   // own words stay inside the cached prefix.
   // What he taught (plan conversation-thinking-recall, Teach part): read once per
   // prompt, not once per rung of the size ladder below.
-  const taught = depth ? taughtForRoom(hisRecentWords(convo.id)) : null;
+  const taught = depth && !vision ? taughtForRoom(hisRecentWords(convo.id)) : null;
   const roomParts = ({ withMap, historyWindow, turns = false }) => [
     withMap && repoFacts ? projectMapBlock() : '',
     ROOM_LINE,
-    studioPersona() ? `\n=== WHO HE IS ===\n${studioPersona()}` : '',
+    studioPersona() && !vision ? `\n=== WHO HE IS ===\n${studioPersona()}` : '',
     ctx.mode === 'open' ? '' : `\n=== WHAT THIS CONVERSATION IS ABOUT ===\n${ctx.contextText}`,
     parentTranscriptFor(convo),
     linkedConversationsBlock(convo.id),
@@ -2842,7 +2846,7 @@ async function runBlankTurn(convoId, userId, convo, turn, { onToken, onStatus, s
   if (!BLANK_PROVIDERS.has(lane.provider)) return { error: 'blank_unsupported' };
   const maxTokens = turnMaxTokens(convoId);
   const since = convo.compacted_at ? threadMessages(convoId).filter((m) => m.created_at > convo.compacted_at) : threadMessages(convoId);
-  const messages = blankMessages(since, convo.compacted_at ? convo.recap : null,
+  const messages = blankMessages(withVisionQuest(since), convo.compacted_at ? convo.recap : null,
     promptCharBudget({ feature: 'studio', provider: lane.provider, maxTokens }));
   if (!messages.length) return { error: 'empty_message' };
   let spentUsd = 0, spentIn = 0, spentOut = 0;
@@ -2985,7 +2989,7 @@ async function runChatTurnStreaming(convoId, userId, onToken, turn, onStatus = n
 // second pick in the composer (or "ask another model beside it") gets here.
 async function runPairTurn(convoId, userId, { turn, laneB, onToken, onStatus, signal, images, userMessageId, text }) {
   const pairId = randomUUID();
-  const turnB = await resolveTurn({ convoId, text, lastAssistantText: lastUserText(convoId), override: laneB });
+  const turnB = await resolveTurn({ convoId, text, vision: isVision(listMessages(convoId).find((m) => m.id === userMessageId)), lastAssistantText: lastUserText(convoId), override: laneB });
   const forSide = (cb, side) => (cb ? (x) => cb(x, side) : null);
   const runOne = (t, side, kept) => runChatTurnStreaming(
     convoId, userId, forSide(onToken, side), t, forSide(onStatus, side), signal, images,
@@ -3033,7 +3037,7 @@ export async function pairAnswerBeside(convoId, { messageId, lane = null, onToke
   const before = row.meta;
   existing.pair = pairId; existing.side = 'a'; existing.pair_of = ask.id; existing.kept = true; existing.kept_once = true;
   db.prepare('UPDATE convo_messages SET meta=? WHERE id=?').run(JSON.stringify(existing), messageId);
-  const turn = await resolveTurn({ convoId, text: ask.text, lastAssistantText: null, override: lane || null });
+  const turn = await resolveTurn({ convoId, text: ask.text, vision: isVision(ask), lastAssistantText: null, override: lane || null });
   const out = await runChatTurnStreaming(
     convoId, convo.created_by || 'antoine',
     onToken ? (t) => onToken(t, 'b') : null, turn,
@@ -3749,7 +3753,7 @@ Respond with ONLY this JSON object and nothing else:
 // onToken, when supplied by the route, turns the ordinary text turn into a
 // streamed one. Slash commands stay non-streamed: they are structured actions
 // (plan, handoff, fold) whose value is the finished artefact, not the typing.
-export async function sendMessage(convoId, { text, userId = 'antoine', onToken = null, onStatus = null, override = undefined, overrideB = undefined, signal = null, quotes = null, body = null, images = null, attachments = null, keywords = false, picks = null } = {}) {
+export async function sendMessage(convoId, { text, userId = 'antoine', onToken = null, onStatus = null, override = undefined, overrideB = undefined, signal = null, quotes = null, body = null, images = null, attachments = null, keywords = false, vision = false, picks = null } = {}) {
   if (!db) return { error: 'no_db' };
   const convo = getConvo(convoId);
   if (!convo) return { error: 'not_found' };
@@ -3841,7 +3845,7 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
   // except for one tiny tie-break judge call; it never dispatches a coding task
   // (that is the owner's click, on an implement proposal).
   if (onStatus) { try { onStatus('Working out where to send this…'); } catch {} }
-  const turn = await resolveTurn({ convoId, text: trimmed, lastAssistantText: lastUserText(convoId), override: effectiveOverride });
+  const turn = await resolveTurn({ convoId, text: trimmed, vision, lastAssistantText: lastUserText(convoId), override: effectiveOverride });
   // Typed references belong to a discussion, never an implicit code-read/build action.
   if(hasReferences && ['implement','code_read'].includes(turn.intent))turn.intent='chat';
 
@@ -3872,7 +3876,7 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
   // The web, read before answering when the question needs facts newer than the
   // models know (services/webSearch.js). Room conversations only.
   let web = null;
-  if ((convo.subject_type === 'open' || convo.subject_type === 'side') && !linkBlock && !trimmed.startsWith('/')) {
+  if ((convo.subject_type === 'open' || convo.subject_type === 'side') && !vision && !linkBlock && !trimmed.startsWith('/')) {
     if (onStatus) { try { onStatus('Checking the web…'); } catch {} }
     try { web = await webBlockFor(trimmed); } catch (e) { console.error('[web] search failed:', e?.message || e); }
     if (web) sendText += web.block;
@@ -3916,6 +3920,7 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
   if (web) { meta.web = { q: web.query, sources: web.sources }; if (typeof meta.body !== 'string') meta.body = shownText; }
   if (attachmentMeta.length) meta.attachments = attachmentMeta;
   if (keywords) meta.keywords = true;
+  if (vision) meta.vision = true;
   if (pickList.length) meta.picks = pickList;
   if ((keywords || pickList.length) && typeof meta.body !== 'string') meta.body = shownText;
   const userMeta = Object.keys(meta).length ? JSON.stringify(meta) : null;

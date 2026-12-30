@@ -151,7 +151,7 @@ function brainstormIntent(why, noticeReason = null) {
 }
 
 // ─── Public entry ───────────────────────────────────────────────────────────
-export async function resolveTurn({ convoId, text, lastAssistantText, override = null } = {}) {
+export async function resolveTurn({ convoId, text, lastAssistantText, override = null, vision = false } = {}) {
   const raw = String(text || '');
   const trimmed = raw.trim();
 
@@ -167,7 +167,8 @@ export async function resolveTurn({ convoId, text, lastAssistantText, override =
   if (aboutPhrase && !candidates.paths.length && !candidates.identifiers.length) {
     candidates = { paths: [], identifiers: phraseKeywords(own) };
   }
-  const hasAppSignal = candidates.paths.length || candidates.identifiers.length || aboutPhrase;
+  // Vision quest: "build dimensional mobility" is imagining, never a task or a question about the app.
+  const hasAppSignal = !vision && (candidates.paths.length || candidates.identifiers.length || aboutPhrase);
 
   // The repo probe is free — it is git on the Mac, not a model — so grounding is
   // never the thing a lane choice should cost. Pinning ChatGPT or Gemini used to
@@ -254,6 +255,8 @@ export async function resolveTurn({ convoId, text, lastAssistantText, override =
       why: 'about_app -> cheap repo-grounded lane (git)',
     };
   }
+
+  if (vision) return brainstormIntent('vision quest');
 
   // 3. implement — only this free heuristic (or the owner's own click) may produce
   //    it. The judge above can never return it, so a confused message is safe.

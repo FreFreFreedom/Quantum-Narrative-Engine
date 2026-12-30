@@ -896,7 +896,7 @@ export function conversationsRoutes() {
         : null);
 
     if (!wantsStream) {
-      const out = await convos.sendMessage(req.params.id, { text: req.body?.text, userId: req.user?.id, override, overrideB, quotes: req.body?.quotes, body: req.body?.body, images: req.body?.images, attachments: req.body?.attachments, keywords: !!req.body?.keywords, picks: req.body?.picks });
+      const out = await convos.sendMessage(req.params.id, { text: req.body?.text, userId: req.user?.id, override, overrideB, quotes: req.body?.quotes, body: req.body?.body, images: req.body?.images, attachments: req.body?.attachments, keywords: !!req.body?.keywords, vision: !!req.body?.vision, picks: req.body?.picks });
       if (out.error && !out.ok) return res.status(statusFor(out.error)).json(out);
       return res.json(out);
     }
@@ -940,6 +940,7 @@ export function conversationsRoutes() {
         images: req.body?.images,
         attachments: req.body?.attachments,
         keywords: !!req.body?.keywords,
+        vision: !!req.body?.vision,
         picks: req.body?.picks,
         signal: cancel.signal,
         // `side` is present only when two models are answering at once, so an
