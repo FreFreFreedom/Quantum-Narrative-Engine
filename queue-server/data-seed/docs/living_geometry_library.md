@@ -4,6 +4,263 @@ A map of thinkers whose visions touch Antoine's own: the universe as one living 
 
 ---
 
+# The anatomy of the universe
+
+How the structure is built, from three sides. The lines "side by side" are connections made while reading, not something the three said together.
+
+**What is a dimension?**
+- Forscutt: a wider shell around you, or a finer one within. Never a floor above.
+- Winter: one more way of turning. A shape rises when it can hold a new spin without breaking the others.
+- Bentov: a width of seeing. It is one world, and the slit through which we look opens. Inner time stretches until it becomes space.
+- Side by side: a wider shell, a new turn, a wider view. Three sides of one step.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/key-concepts/spiritual-teachings) [2](https://sites.google.com/view/the-144-crystal/the-144-index-library/core-architecture/rt-rh-shells); Winter [1](http://www.goldenmean.info/dnamanifesto/) [2](http://www.goldenmean.info/immortality); Bentov talk [7:23](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=439s) · *Stalking the Wild Pendulum*, ch. 6 · *Stalking the Wild Pendulum*, ch. 4
+
+**What is there before any shape?**
+- Forscutt: permission. First, which relations can hold. Then what fits. Then form. Creation is a selection, not an explosion.
+- Winter: one medium that can be squeezed, full of waves. The beginning is a spin that learns to turn inside out.
+- Bentov: a still void that is pure awareness and holds everything as possibility. A pattern of light is drawn in it, and matter comes to fill the pattern.
+- Side by side: for Forscutt and Bentov the pattern is there before the matter.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/the-modules/sub-planck-operators/module-10) [2](https://sites.google.com/view/the-144-crystal/the-144-index-library/cosmo-genetics/reality-architecture) [3](https://sites.google.com/view/recursivephasearchitecture/the-modules/metaphysical-integration/module-57); Winter [1](https://www.goldenmean.info/introduction/index.html) [2](https://www.goldenmean.info/dnaring/index.html); Bentov *Stalking the Wild Pendulum*, ch. 5 · *Stalking the Wild Pendulum*, ch. 9 · *Stalking the Wild Pendulum*, ch. 8
+
+**What are the first stones?**
+- Forscutt: one square cut by the golden ratio, then golden pyramids nested without end, then a vessel with thirty faces where a flow can live without leaking away.
+- Winter: a cube that tilts and becomes a twelve-sided form, which winds into a spiral, which winds into something larger.
+- Bentov: spheres pressed close, which settle into a small pyramid. A diamond repeats it.
+- Side by side: the small pyramid is a first stone for Forscutt and Bentov. The golden ratio is shared by Forscutt and Winter.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/core-architecture/square-construction) [2](https://galacticastrologyacademy.com/starship-orb) [3](https://sites.google.com/view/recursivephasearchitecture/simple-version/modules-15-16); Winter [1](https://www.goldenmean.info/braidingDNA/BraidingDNA.html) [2](http://www.goldenmean.info/immortality); Bentov talk [93:07](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5583s)
+
+**What is the donut?**
+- Forscutt: what a returning path becomes. First a loop, then a donut, then a knot.
+- Winter: the form of a field that can live. Atoms are nests of donuts, and the light around a person is one too.
+- Bentov: the whole universe. It pours out of a bright door, bends around, and falls back through a dark one.
+- Side by side: one form at every size: atom, person, universe. It is the shape of leaving and coming back.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/core-architecture/loops-knots-toroids) [2](https://sites.google.com/view/recursivephasearchitecture/origin/loopknot-pathways); Winter [1](https://www.goldenmean.info/dnaring/index.html); Bentov talk [73:14](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4390s) · *Stalking the Wild Pendulum*, ch. 8
+
+**What is at the centre?**
+- Forscutt: a turning point. Every shell is tied to it, whatever its size. A path that arrives there turns, or crosses into the other half.
+- Winter: the place toward which all waves lean, and that leaning is gravity. At the heart of the sun it is a door.
+- Bentov: two doors back to back, dark and bright, where a universe ends and begins. The mind of the universe sits there.
+- Side by side: nothing stops at the centre. It is where in becomes out.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/the-modules/geometric-closure-systems/module-15) [2](https://sites.google.com/view/the-144-crystal/the-144-index-library/core-architecture/loops-knots-toroids); Winter [1](http://www.goldenmean.info/coincidence) [2](https://www.goldenmean.info/dnaring/index.html); Bentov *Stalking the Wild Pendulum*, ch. 8 · talk [84:08](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5044s)
+
+**How do worlds hold worlds?**
+- Forscutt: twelve around one heart, then 144, then 1728. It grows outward and folds inward at the same time, and no gap opens.
+- Winter: waves inside waves, moving as one. The same nest is found at every size.
+- Bentov: universes on a spiral, seven to a turn, forty-nine in one cosmos. Cosmoses pressed like frog's eggs in a greater sphere. Seven shells in all.
+- Side by side: each larger whole keeps the small ones complete.
+
+Source: Forscutt [1](https://galacticastrologyacademy.com/multidimensional-psychology) [2](https://sites.google.com/view/recursivephasearchitecture/the-modules/scale-bridging/module-22) [3](https://sites.google.com/view/the-144-crystal/the-144-index-library/core-architecture/rt-rh-shells); Winter [1](http://www.goldenmean.info/holarchy) [2](https://www.goldenmean.info/merkabbah/merkabbah.html); Bentov talk [86:08](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5164s) · talk [92:47](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5563s) · *A Cosmic Book*, p. 59
+
+**What holds it all together?**
+- Forscutt: fit. Paths cross over and under, so that many can share one space without breaking. That is a knot.
+- Winter: the golden ratio, the one measure that lets waves meet, add and fold inward without destroying each other.
+- Bentov: every part sends out waves, and where they cross the whole is written in each part. Love is the glue.
+- Side by side: a weave, a measure, a memory.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/origin/origin-of-loops-and-knots) [2](https://sites.google.com/view/recursivephasearchitecture/origin/cia-meaning-of-phase); Winter [1](https://www.goldenmean.info/eternal/eterna.htm) [2](https://www.goldenmean.info/physicsofphi/index.html); Bentov talk [60:45](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3641s) · talk [78:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4707s) · talk [58:42](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3518s)
+
+**What is the empty space?**
+- Forscutt: the other half of the form. Each shape leaves a hollow that completes it, and the memory of souls may rest there.
+- Winter: the grail: a cup inside a cup without end, where you are never fully inside or outside.
+- Bentov: one ocean. The void between the stars is the void inside our atoms, and the hollow of the donut remembers everything.
+- Side by side: for Forscutt and Bentov the memory of the whole is kept in the hollow.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/core-architecture/e-tetra) [2](https://sites.google.com/view/recursivephasearchitecture/origin/subplanck-explained) [3](https://sites.google.com/view/recursivephasearchitecture/key-concepts/spiritual-teachings/edgar-cayce); Winter [1](http://www.goldenmean.info/kundalini); Bentov *A Cosmic Book*, p. 21 · talk [78:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4707s)
+
+**What is below the smallest thing?**
+- Forscutt: more pattern. The smallest size we can measure is a window, not a floor.
+- Winter: a nest that can be squeezed without end, because each part holds a copy of the whole.
+- Bentov: no thing at all. A particle is a ripple on a calm sea. Solid matter blinks, in and out of a rest that is everywhere.
+- Side by side: Forscutt and Winter go down without end. Bentov goes down and finds stillness.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/the-modules/modules-1-8-pre-geometric) [2](https://sites.google.com/view/recursivephasearchitecture/key-concepts/planck-threshold); Winter [1](https://www.goldenmean.info/introduction/index.html) [2](http://www.goldenmean.info/caughtinthematrix); Bentov *Stalking the Wild Pendulum*, ch. 5 · talk [51:50](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3106s)
+
+**How can far things be joined?**
+- Forscutt: they are two parts of one whole that was never cut. No message passes between them.
+- Winter: likeness of shape is enough for one thing to touch another. (After Rupert Sheldrake.)
+- Bentov: everything slips out of the solid world many times a second, and everything meets there.
+- Side by side: distance belongs to the outside of the shape, not to its inside.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/galactic-center/entanglement) [2](https://sites.google.com/view/recursivephasearchitecture/the-modules/geometric-closure-systems/module-16c); Winter [1](https://www.goldenmean.info/introduction/index.html); Bentov *Stalking the Wild Pendulum*, ch. 5
+
+**How does one pass from shell to shell?**
+- Forscutt: through gates that open both ways. You become matched to a place, and the same gate brings you home.
+- Winter: by folding inward without breaking. The braid of life is a ladder, and each new braid adds a dimension.
+- Bentov: by widening until you are the size of what you want to know. When inner time lies flat along space, you are already there.
+- Side by side: no one travels by force. You change shape, and the place opens.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/oversoul/oversoul-routing) [2](https://sites.google.com/view/the-144-crystal/the-144-index-library/galactic-center/local-network); Winter [1](https://www.goldenmean.info/solarfeeling/index.html) [2](https://www.goldenmean.info/physicsofphi/index.html); Bentov *A Cosmic Book*, p. 35 · talk [54:36](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3272s)
+
+**What is time in this body?**
+- Forscutt: each shell has its own clock, fast when small, slow when large. A later whole decides which present can last.
+- Winter: how fast something spins. When two spins lock, we call it coincidence.
+- Bentov: the distance travelled around the donut. Seen from outside, the whole trip is there at once.
+- Side by side: many clocks, and none of them outside the shape.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/the-modules/galactic-extragalactic/module-33) [2](https://sites.google.com/view/recursivephasearchitecture/the-modules/metaphysical-integration/module-57); Winter [1](http://www.goldenmean.info/coincidence); Bentov *Stalking the Wild Pendulum*, ch. 8 · talk [79:18](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4754s)
+
+**Is the structure alive? Does it grow?**
+- Forscutt: yes, and there is no last wall. The place where you stop building is only where you stopped.
+- Winter: any wave that folds into itself wakes up, in a body, a planet or a star.
+- Bentov: it is a growing being. New cosmoses form in the hollow centre, ripen, and gather outside to begin another.
+- Side by side: a mind is not inside the structure as a guest. The structure, folded enough, is the mind.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/core-architecture/rt-rh-shells) [2](https://sites.google.com/view/recursivephasearchitecture/the-modules/scale-bridging/module-22); Winter [1](https://www.goldenmean.info/orion/orionheart.html); Bentov talk [92:47](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5563s) · talk [84:08](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5044s)
+
+**Does it have an edge?**
+- Forscutt: no. It continues outward and inward.
+- Winter: the nest looks the same at any size, so nothing marks a last one.
+- Bentov: all that exists is one shining sphere, and around it an endless dark that is awareness itself. The sphere keeps growing into it.
+- Side by side: here they differ. Only Bentov sees the whole from outside.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/core-architecture/rt-rh-shells); Winter [1](https://www.goldenmean.info/merkabbah/merkabbah.html) [2](http://www.goldenmean.info/caughtinthematrix); Bentov *A Cosmic Book*, p. 59 · talk [102:34](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=6150s)
+
+**One walk through the whole body**
+
+Stillness, which holds everything as possibility (Bentov). In it, some relations can hold and others cannot (Forscutt). A movement begins, and only the one that comes back to itself stays (Forscutt). It bends into a donut and has a centre (all three). Around the centre, others gather without melting: twelve, then twelve times twelve (Forscutt). They can fold into one another because their measure is golden (Winter). Each new fold is a new way of turning, a dimension (Winter). Where a fold is deep enough to hold itself, it wakes (Winter), and notices that it holds together (Forscutt). That waking is a mind, and larger minds have it as one of their cells (Bentov). The largest is still growing (Bentov).
+
+---
+
+# One question, three voices
+
+**What is a soul?**
+- Forscutt: a centre that notices it holds together.
+- Winter: a glowing donut of light that nests in itself and can travel. Its sign is that it comes back.
+- Bentov: the driver, not the car. We do not have a soul; a soul has us, and higher up all souls overlap.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/consciousness/1); Winter [1](http://www.goldenmean.info/soulretrieval) [2](https://www.goldenmean.info/dnaring/index.html); Bentov talk [14:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=867s) · talk [15:40](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=936s)
+
+**What is a higher mind?**
+- Forscutt: many whole selves around one heart, none erased.
+- Winter: a living storm of light, as big as a star. You join it by nesting inside it.
+- Bentov: a mind that contains smaller minds. The greatest have a whole universe as their body, and are still learning.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/the-modules/oversoul-clusters-identity/module-28) [2](https://sites.google.com/view/the-144-crystal/the-144-index-library/oversoul/rh-12-rt); Winter [1](http://www.goldenmean.info/ophanim); Bentov talk [97:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5832s) · talk [84:08](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5044s) · *A Cosmic Book*, p. 5
+
+**How do you meet one?**
+- Forscutt: by matching its shape, not by sending a louder signal.
+- Winter: by letting your own field nest inside it. Its name is an instruction for turning.
+- Bentov: by merging with it. A face may appear, only to say: you can speak with me.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/evidence-and-tests/interstellar-communication); Winter [1](http://www.goldenmean.info/ophanim) [2](https://www.goldenmean.info/dnaring/index.html); Bentov talk [96:28](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5784s) · *A Cosmic Book*, p. 54
+
+**What is matter?**
+- Forscutt: a shape that stays because it stays coherent.
+- Winter: light that learned to turn in a circle.
+- Bentov: awareness in movement. When the movement stops, nothing is lost.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/key-concepts/dematerialisationrematerialisation); Winter [1](https://www.goldenmean.info/braidingDNA/BraidingDNA.html); Bentov *Stalking the Wild Pendulum*, ch. 5 · *A Cosmic Book*, p. 22
+
+**What is gravity?**
+- Forscutt: the pull of a later whole that can hold.
+- Winter: waves folding toward one centre without end.
+- Bentov: the call of the centre that bends everything back into the dark door.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/key-concepts/recursive-phase-space); Winter [1](http://www.goldenmean.info/coincidence) [2](http://www.goldenmean.info/holarchy); Bentov talk [73:14](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4390s)
+
+**What is memory?**
+- Forscutt: the thread that keeps your moments within reach.
+- Winter: a wave that comes back in the same shape. A far memory is reached by likeness.
+- Bentov: the crossing of all waves. Nothing ever learned is out of reach.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/consciousness/2) [2](https://sites.google.com/view/recursivephasearchitecture/the-modules/sub-planck-operators/module-11); Winter [1](http://www.goldenmean.info/holarchy) [2](https://www.goldenmean.info/eternal/eterna.htm); Bentov talk [78:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4707s) · *Stalking the Wild Pendulum*, ch. 9
+
+**What is love?**
+- Forscutt: love moves, and compassion holds the link through time.
+- Winter: taking in every spin without resistance. Compassion is being pressed without breaking.
+- Bentov: the law. From love to will, life goes on. From will before love, it breaks.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/key-concepts/spiritual-teachings/invitation-to-teachers); Winter [1](https://www.goldenmean.info/merkabbah/merkabbah.html) [2](https://www.goldenmean.info/introduction/index.html); Bentov talk [91:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5472s) · talk [58:42](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3518s)
+
+**What does fear do?**
+- Forscutt: it is a trap on the way, beside false authority.
+- Winter: it resists, and the wave turns to heat.
+- Bentov: it is stopped at the border. No one carries it into the world of thought.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/community/galactic-etiquette); Winter [1](http://www.goldenmean.info/TIMESTAR/TIMESTAR.html); Bentov talk [58:42](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3518s)
+
+**What is light?**
+- Forscutt: one brilliance before colour, which opens into twelve.
+- Winter: a donut of spins. Each colour is one tilt of it.
+- Bentov: a ripple of the void, that reaches our eyes as small grains.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/community); Winter [1](https://www.goldenmean.info/7arrows); Bentov *Stalking the Wild Pendulum*, ch. 6
+
+**What is sound?**
+- Forscutt: geometry comes first, and sound lets us hear it.
+- Winter: the voice of the heart, winding the braid of life.
+- Bentov: the first word. The void passes through turning letters as breath through a flute.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/key-concepts/theory-of-everything/tesla); Winter [1](http://www.goldenmean.info/immortality); Bentov *A Cosmic Book*, p. 62
+
+**What are letters?**
+- Forscutt: shadows of one golden solid.
+- Winter: shadows of a golden spiral on a donut, seen from different sides.
+- Bentov: patterns made where great energies cross.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/theory-of-everything); Winter [1](https://www.goldenmean.info/dnaring/index.html); Bentov talk [86:45](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5201s)
+
+**What is a dream?**
+- Forscutt: one of the things that can wake the memory of where you come from.
+- Winter: a shape of light you can hold and steer.
+- Bentov: a visit to the next level, where feeling rules.
+
+Source: Forscutt [1](https://galacticastrologyacademy.com/starseed); Winter [1](https://www.goldenmean.info/introduction/index.html) [2](https://www.goldenmean.info/dnaring/index.html); Bentov talk [58:23](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=3499s)
+
+**What happens at death?**
+- Forscutt: a passage that asks for care. The self keeps its address, and later wholes keep it as inner structure.
+- Winter: a narrow turning. What can be shared goes through whole.
+- Bentov: the driver leaves the car and continues, on a level as real as this one.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/community/galactic-etiquette) [2](https://sites.google.com/view/the-144-crystal/the-144-index-library/cosmo-genetics/cosmic-logos); Winter [1](https://www.goldenmean.info/eternal/eterna.htm); Bentov *Stalking the Wild Pendulum*, ch. 6 · talk [14:31](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=867s)
+
+**What is freedom?**
+- Forscutt: choosing among the paths a shape allows.
+- Winter: making your own light, from your own centre. (Jana Dixon, on Winter's page.)
+- Bentov: having more ways to answer. It widens with each level.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/the-modules/metaphysical-integration/module-55); Winter [1](http://www.goldenmean.info/soulretrieval); Bentov *Stalking the Wild Pendulum*, ch. 5
+
+**What is a broken shape?**
+- Forscutt: a lost thread between your moments, or a shell that never closed.
+- Winter: a cut weave, a missing feeling, a wave with nothing larger to nest in.
+- Bentov: the right letters in the wrong order. Will that acts before love.
+
+Source: Forscutt [1](https://sites.google.com/view/recursivephasearchitecture/key-concepts/spiritual-teachings/a-course-in-miracles) [2](https://sites.google.com/view/recursivephasearchitecture/the-modules/galactic-extragalactic/module-33); Winter [1](https://www.goldenmean.info/introduction/index.html) [2](https://www.goldenmean.info/solarfeeling/index.html); Bentov talk [89:20](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5356s) · talk [91:16](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=5472s)
+
+**How do you go there?**
+- Forscutt: build the shape, enter it, come home.
+- Winter: open the heart until its waves nest, then steer the field like a boat.
+- Bentov: quiet the body, ask, and look.
+
+Source: Forscutt [1](https://sites.google.com/view/the-144-crystal/the-144-index-library/lightbody) [2](https://sites.google.com/view/the-144-crystal/the-144-index-library/lightbody/earth-to-sun); Winter [1](https://www.goldenmean.info/introduction/index.html) [2](https://www.goldenmean.info/dnaring/index.html); Bentov talk [29:10](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=1746s) · talk [81:19](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4875s)
+
+---
+
+# Where they meet
+
+- The way in is through a centre.
+- What nests, lasts.
+- **Coming back is the proof.** Forscutt: a journey is complete when you can return. Winter: the soul is the ink that reappears. Bentov: everything leaves the centre and comes home, and the one waiting there is you.
+- **Letters are traces of living shapes.** Forscutt: shadows of a golden solid. Winter: shadows of a spiral on a donut. Bentov: patterns where great energies cross.
+- **Peace is not the end of the road.** Forscutt: a peak is complete only when you can come back. Bentov: perfect bliss can be a dead end, and those who stay to help others go further.
+- The large does not erase the small. This is strongest in Forscutt and Bentov.
+
+# Where they pull apart
+
+- **Wave or self?** Forscutt answers Winter directly: Winter shows how the wave folds, and leaves open who stays "me" inside it. [Forscutt's comparison](https://sites.google.com/view/the-144-crystal/the-144-index-library/consciousness/9)
+- **What survives death?** For Winter, only what can be shared; the private part falls away. For Forscutt, each self keeps its own address, and nobody melts. For Bentov, the soul keeps what it learned, and at the very end it finds it was always the whole.
+- **Which shape comes first?** For Bentov the donut is the body of the universe. For Forscutt the donut is what a returning path becomes, so it comes later.
+- **Is there an edge?** For Forscutt there is no last wall. Bentov sees all that exists as one sphere growing in an endless dark.
+- **Which shape is the heart?** Winter treats the twelve-sided solid, grown into a star, as the perfect one. Forscutt calls it one part inside a larger pattern.
+
+---
+
 # Grayham Forscutt, in simple words
 
 ## The self
@@ -296,53 +553,3 @@ Source: Talk [81:19](https://www.youtube.com/watch?v=KMbeK_6ATxQ&t=4875s)
 
 **Enter the mouth of what guards the door.** A huge snake guards the gate and shows its teeth. The traveller asks it to open wider, then jumps in and comes out in the light. Later they become friends.  
 Source: *A Cosmic Book*, p. 68
-
----
-
-# One question, three voices
-
-**What is a soul?**
-- Forscutt: a centre that notices it holds together.
-- Winter: a glowing donut of light that nests in itself and can travel. Its sign is that it comes back.
-- Bentov: the driver, not the car. We do not have a soul; a soul has us, and higher up all souls overlap.
-
-**What is a higher mind?**
-- Forscutt: many whole selves around one heart, none erased.
-- Winter: a living storm of light, as big as a star. You join it by nesting inside it.
-- Bentov: a mind that contains smaller minds. The greatest have a whole universe as their body, and grow by living through it.
-
-**Why does shape matter?**
-- Forscutt: shape decides who can stay "me" while joining something larger.
-- Winter: the golden shape lets a wave fold inward without breaking.
-- Bentov: the donut is how everything leaves the centre and comes home.
-
-**What is time?**
-- Forscutt: each shell has its own clock, and the future calls the present.
-- Bentov: one trip around the donut. Seen from outside, the whole trip is there at once.
-- Winter: how fast something spins. Two spins that lock together make a coincidence.
-
-**What is a broken shape?**
-- Forscutt: a lost thread between your moments. If you only hold on tightly, you become a brittle shell.
-- Winter: a cut weave, a missing feeling, a wave with nothing larger to nest in.
-- Bentov: the right letters in the wrong order. Will that acts before love.
-
-**How do you go there?**
-- Forscutt: build the shape, enter it, come home.
-- Winter: open the heart until its waves nest, then steer the field like a boat.
-- Bentov: quiet the body, ask, and look. When you meet a higher mind, merge with it to understand it.
-
-# Where they meet
-
-- The way in is through a centre.
-- What nests, lasts.
-- **Coming back is the proof.** Forscutt: a journey is complete when you can return. Winter: the soul is the ink that reappears. Bentov: everything leaves the centre and comes home, and the one waiting there is you.
-- **Letters are traces of living shapes.** Forscutt: shadows of a golden solid. Winter: shadows of a spiral on a donut. Bentov: patterns where great energies cross.
-- **Peace is not the end of the road.** Forscutt: a peak is complete only when you can come back. Bentov: perfect bliss can be a dead end, and those who stay to help others go further.
-- The large does not erase the small. This is strongest in Forscutt and Bentov.
-
-# Where they pull apart
-
-- **Wave or self?** Forscutt answers Winter directly: Winter shows how the wave folds, and leaves open who stays "me" inside it. [Forscutt's comparison](https://sites.google.com/view/the-144-crystal/the-144-index-library/consciousness/9)
-- **What survives death?** For Winter, only what can be shared; the private part falls away. For Forscutt, each self keeps its own address, and nobody melts. For Bentov, the soul keeps what it learned, and at the very end it finds it was always the whole.
-- **Which shape comes first?** For Bentov the donut is the body of the universe. For Forscutt the donut is what a returning path becomes, so it comes later.
-- **Which shape is the heart?** Winter treats the twelve-sided solid, grown into a star, as the perfect one. Forscutt calls it one part inside a larger pattern.
