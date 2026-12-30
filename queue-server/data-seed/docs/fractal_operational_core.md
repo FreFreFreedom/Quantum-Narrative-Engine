@@ -2608,3 +2608,29 @@ Integration, here, is being able to live fully inside an image and still set it 
 **It sits beside the falsifiability rule, not against it.** A metaphor is judged by what it
 reveals. The moment an idea is offered as a fact about the world, or as a diagnosis of a real
 entity, it is judged as a claim, and that rule applies.
+
+---
+
+## 29. Fractal extraterrestrial physics — the living geometry of higher dimensions (Antoine, 2026-12-30, forming)
+
+Antoine's own idea, for pure speculative exploration. **The premise:** the universe has a
+multidimensional anatomy, and it is one living fractal. We are that fractal, at our scale.
+
+- **The higher dimensions are minds.** Going up a dimension is meeting a wider mind, not
+  reaching an emptier space.
+- **The geometries are alive.** A shape up there is somebody. The geometry of such a mind is its
+  body and its thought at once.
+- **They are what we call aliens.** Extraterrestrial here means native to another dimension, more
+  than arriving from another planet. Life expresses itself in every dimension, and in each one it
+  behaves according to the laws of that dimension.
+- **The physics is geometric.** Shape is the law. To learn how a being of another dimension moves,
+  thinks or meets us is to learn its geometry.
+
+**So extra-dimensional physics and extraterrestrial physics become one study:** how life behaves in
+each dimension, according to its laws.
+
+**Where it meets the rest of the vision** (a reading, open to correction): relational geometry says
+an entity is a web of parts and pulls. This carries the same sentence upward: if a person, a family
+and a nation are living geometries, the ladder does not have to stop at the scales we can see. The
+question at every rung stays the same: what shape lives here, what holds it together, and how does
+it touch the rung below?
