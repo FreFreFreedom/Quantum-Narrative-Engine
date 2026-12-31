@@ -117,7 +117,13 @@ function map() {
 // The paragraphs of a page that name a title, for "everything about X".
 function mentionsIn(text, title) {
   const re = new RegExp(`(^|[^\\p{L}])${esc(title)}($|[^\\p{L}])`, 'iu');
-  return text.split(/\n+/).filter((l) => re.test(l) && !/^#/.test(l)).map((l) => l.trim());
+  // Only the sentence or so around the name: whole paragraphs left room for six pages.
+  return text.split(/\n+/).filter((l) => re.test(l) && !/^#/.test(l)).map((l) => {
+    const at = l.search(re);
+    if (l.length <= 320) return l.trim();
+    const from = Math.max(0, at - 130);
+    return `${from ? '…' : ''}${l.slice(from, from + 320).trim()}…`;
+  });
 }
 
 const BROAD = /\b(everything|all|every|each|list|whole|overall|across|mentions?|connected|links?|related|toutes?|tous|tout)\b/i;
