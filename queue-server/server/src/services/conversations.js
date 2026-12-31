@@ -59,6 +59,7 @@ import { bindAnswerKeywords, wantsKeywords, writeKeywords } from './answerKeywor
 import { webBlockFor } from './webSearch.js';
 import { withVisionQuest, isVision } from './visionQuest.js';
 import { thinkersBlock } from './thinkers.js';
+import { glossaryBlock } from './glossary.js';
 import { bindConvoImages, saveConvoImages, dropMessageImages } from './convoImages.js';
 import { linksIn, readLinksBlock, stripLinkPages } from './linkReader.js';
 
@@ -2427,6 +2428,9 @@ function buildTurnPrompt({ convo, ctx, instruction = null, includeProjectContext
     // answer and were rules in all but name (2026-09-30).
     // His Library: a work he names, or the whole list when he points at it (libraryLookup.js).
     libraryContext(convo.created_by, ownWords(lastUserText(convo.id))),
+    // The Ascension Glossary, once he names it in this talk: only the passages that bear on his message.
+    glossaryBlock([...(convo.parent_convo_id ? threadMessages(convo.parent_convo_id) : []), ...asked],
+      ownWords(asked.filter((m) => m.role === 'user' && m.kind === 'chat').pop()?.text || '')),
     shelfContext(convo.created_by, lastUserText(convo.id), { onlyNamed: true }),
     watchingContext(lastUserText(convo.id)),
     repoBlock,
