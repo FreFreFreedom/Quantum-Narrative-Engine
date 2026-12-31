@@ -10,6 +10,7 @@ import { generateText, generateTextDirect } from './ai/text.js';
 import * as router from './ai/router.js';
 import { firstSentence, isAcronym } from './wordLookup.js';
 import { createHash } from 'node:crypto';
+import { searchMap, THINKERS } from './libraryMap.js';
 
 let db = null;
 export function bindShowLookup(database) {
@@ -275,8 +276,37 @@ meaning, and an invented slang meaning when the plain one already fits the scene
 meaning back into the sentence and its neighbours — does it fit what is actually happening
 there? If the plain sense fits, give it plainly, naming the place it belongs to.`;
 
+// Esoteric reading (his ask, 2026-12-31, reading Gemini Notebook answers on Dan Winter and
+// Grayham Forscutt): science words there carry the writers' own sense, and a textbook gloss
+// ("phase conjugation: waves that cancel") explains a hard word with harder ones and can say
+// the opposite of what Winter means. In that world the gloss follows the writers, in words a
+// child knows, a little longer, with the library map's notes on the word beside it.
+const LIVING_MARKS = /\b(dan\s+winter|forscutt|bentov|ascension|glossary|sacred|fractal|consciousness|merkaba|golden[- ](ratio|mean|spiral)|phi\b|implos\w*|chakras?|torus|toroidal|dimensions?|dimensional|biofield|aura|soul|astral|kundalini|metaphysic\w*|starseed|lightbody|tesseract|hypercube|ley\s+lines?|akashic|oversoul|vortex|vorticity|platonic|dodecahedr\w*|tetrahedr\w*|scalar|aether|ether|esoteric|galactic|astrolog\w*|ophanim|kabbalah?|gnostic)\b/i;
+export const livingWorld = (show, line, raw) => LIVING_MARKS.test(`${show || ''} ${line || ''} ${raw || ''}`);
+const LIVING = `
+This text is esoteric and fringe-science writing, or an AI summary of it — the world of Dan
+Winter, Grayham Forscutt, Itzhak Bentov and the Ascension Glossary. Science words are used
+there in the writers' own sense. Say what the word means as THESE writers use it, not the
+textbook definition, and never judge whether it is true. Use only words a twelve-year-old
+knows: never explain a hard word with another hard word (no "phase", "field", "frequency",
+"electromagnetic", "space-time", "particle" unless you say what it is in the same breath).
+A small picture from everyday life helps when it fits. Say what the word itself names —
+the sentence only chooses the sense; do not retell the sentence. If the notes below speak of
+this word, follow their sense.`;
+function livingNotes(raw) {
+  try {
+    const hit = searchMap(raw, { cols: [...THINKERS, 'glossary'], budget: 2600, bridges: false });
+    return hit.text ? `\n\n=== NOTES FROM THESE WRITERS THAT MAY SPEAK OF IT (use only if they do) ===${hit.text}` : '';
+  } catch { return ''; }
+}
+
 export function lookupPrompt({ base = WORD_PROMPT, raw, show, line, reading, opening, worldFirst, earlier = '' }) {
-  return (reading ? forReading(base) : base) + (worldFirst ? WORLD_FIRST : '')
+  const living = reading && livingWorld(show, line, raw);
+  const turned = reading ? forReading(base) : base;
+  const body = living
+    ? turned.replace(/about 10 words — never more than 14 —/g, 'about 16 words — never more than 24 —').replace(/at most 25 words in all/g, 'at most 40 words in all') + LIVING
+    : turned;
+  return body + (worldFirst ? WORLD_FIRST : '') + (living ? livingNotes(raw) : '')
     + `\n\n=== WHAT HE ASKED ABOUT ===\n${raw}` + context({ show, line, reading, opening })
     + (earlier ? `\n\n=== HOW THIS WORD READS IN THIS SAME BOOK (he corrected an earlier reading to this) ===\n${earlier}` : '');
 }
@@ -304,7 +334,7 @@ export async function lookupOnScreen({ show = '', term = '', line = '', reading 
   const acronym = words === 1 && isAcronym(raw);
   // Reading: the passage is part of the key, so a word met in two senses is read twice,
   // and a word with no passage is never kept (those readings were guesses).
-  const [showKey, termKey] = cacheKey((reading ? (/^[\d\s.,/#-]+$/.test(raw) ? 'read8n3: ' : 'read8: ') : WATCH) + show, raw);
+  const [showKey, termKey] = cacheKey((reading ? (/^[\d\s.,/#-]+$/.test(raw) ? 'read8n3: ' : livingWorld(show, line, raw) ? 'read8L: ' : 'read8: ') : WATCH) + show, raw);
   const lineKey = reading ? createHash('sha1').update(String(line || '')).digest('hex').slice(0, 10) : '';
   const keepIt = !reading || String(line || '').trim();
 
