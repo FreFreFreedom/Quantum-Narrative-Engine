@@ -187,9 +187,12 @@ export function searchMap(text, { cols = ['glossary'], budget = 26000, bridges =
   if (useGlossary && named.length) {
     const room = BROAD.test(text) ? budget * 0.9 : budget * 0.8;
     for (const t of named) {
-      for (const from of m.page.get(t).back) {
+      // The pages that speak of it most come first, not the first letters of the alphabet.
+      const ranked = m.page.get(t).back.map((from) => ({ from, lines: mentionsIn(m.page.get(from).x, t) }))
+        .filter((x) => x.lines.length).sort((a, b) => b.lines.length - a.lines.length);
+      for (const { from, lines: all } of ranked) {
         if (used > room) break;
-        const lines = mentionsIn(m.page.get(from).x, t).slice(0, 2);
+        const lines = all.slice(0, 2);
         if (lines.length) take(`m${from}>${t}`, `\n· ${from}: ${lines.join(' … ')}`, 'mentions');
       }
     }
