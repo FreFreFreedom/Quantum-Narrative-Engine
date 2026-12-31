@@ -77,7 +77,7 @@ export function openAiStudioBlockReason() {
 // child's environment, and a spawned CLI that found it could spend without any
 // of the three conditions above being met. OPENAI_ADMIN_KEY cannot buy anything
 // (it only reads cost data) but is scrubbed too — it should not leak either.
-const METERED_KEYS = ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'OPENAI_ADMIN_KEY'];
+const METERED_KEYS = ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'OPENAI_ADMIN_KEY', 'OPENROUTER_PAID_KEY'];
 
 export function scrubMeteredKeys(env) {
   if (meteredAllowed()) return env;
@@ -119,4 +119,17 @@ export function logBillingPosture() {
     ? ` Ignoring keys that would have billed: ${ignored.join(', ')}.`
     : (present.length ? '' : ' No pay-per-token keys are set.');
   console.log(`[billing] Anthropic metered API blocked — that fallback refuses to run.${tail} Subscriptions (Claude Code, OpenCode) are unaffected.${studioOn ? ' The OpenAI Idea Studio lane is separate and reported below.' : ''}`);
+}
+
+// ─── Which paid lane may spend (2026-12-31) ───────────────────────────────────
+// OpenAI keeps its own switch above. OpenRouter (the uncensored models he chose) has
+// its own key and its own switch, so turning one on never turns the other on. Both
+// spend against the one monthly cap (openaiSpend.js's ledger counts every metered call).
+export function paidLaneBlockReason(providerId) {
+  if (providerId === 'openrouter') {
+    if (!process.env.OPENROUTER_PAID_KEY) return 'no OPENROUTER_PAID_KEY is set';
+    if (process.env.ALLOW_OPENROUTER_PAID !== '1') return 'ALLOW_OPENROUTER_PAID is not set to 1';
+    return null;
+  }
+  return openAiStudioBlockReason();
 }

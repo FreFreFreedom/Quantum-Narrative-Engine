@@ -97,7 +97,12 @@ export function queueRoutes() {
       freeApi: listProviders({ availableOnly: true, includeMetered: false })
         .filter((p) => p.id !== 'google-ai-studio')
         .map((p) => ({ id: p.id, label: p.label, models: p.models.map((m) => ({ id: m.id, codingRank: m.codingRank })) }))
-        .filter((p) => p.models.length),
+        .filter((p) => p.models.length)
+        // The uncensored paid lane (2026-12-31), offered only when its switch is on.
+        .concat(process.env.OPENROUTER_PAID_KEY && process.env.ALLOW_OPENROUTER_PAID === '1'
+          ? listProviders({ includeMetered: true }).filter((p) => p.id === 'openrouter')
+            .map((p) => ({ id: p.id, label: p.label, models: p.models.map((m) => ({ id: m.id, codingRank: m.codingRank })) }))
+          : []),
     });
   });
 

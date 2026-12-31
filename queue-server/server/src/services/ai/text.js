@@ -11,7 +11,7 @@ import { getProviderCapability, getProviderModule, getDefaultModel, getFreeOpenC
 import * as router from './router.js';
 import { isMeteredProvider, getModelCatalog, getProviderCatalog } from './catalog.js';
 import { isSpendFree } from '../providers/index.js';
-import { openAiStudioEnabled, openAiStudioBlockReason } from '../billingGuard.js';
+import { openAiStudioEnabled, openAiStudioBlockReason, paidLaneBlockReason } from '../billingGuard.js';
 import { capStateSync, recordSpend } from '../openaiSpend.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -733,6 +733,12 @@ async function runAttempt({ provider: p, model: m, prompt, maxTokens, label, tim
   // Any catalogue (free OpenAI-compatible) provider
   const mod = getProviderModule(p);
   if (!mod) return { error: 'unknown_provider', message: p };
+  // A paid lane named outright still asks its switch and the monthly cap first.
+  if (isMeteredProvider(p)) {
+    const why = paidLaneBlockReason(p);
+    if (why) return { error: 'paid_lane_off', message: why };
+    if (capStateSync().blocked) return { error: 'paid_lane_at_cap', message: 'the monthly paid-lane budget is used up' };
+  }
   if (wantsTools && mod.chatCompletion) {
     return runCatalogueToolLoop({ mod, providerId: p, model: m, prompt, maxTokens, timeoutMs, tools, dispatchTool, maxRounds, toolResultCap, label, cacheKey });
   }
@@ -1634,8 +1640,9 @@ export async function generateTextStream({
   };
 
   const metered = isMeteredProvider(providerId);
-  const why = metered ? openAiStudioBlockReason() : null;
-  if (metered && (why || !openAiStudioEnabled())) return fallback(`the paid OpenAI lane is switched off (${why || 'not enabled'}), so this answer came from the free lane instead`);
+  const why = metered ? paidLaneBlockReason(providerId) : null;
+  const laneName = providerId === 'openrouter' ? 'uncensored (OpenRouter)' : 'OpenAI';
+  if (metered && why) return fallback(`the paid ${laneName} lane is switched off (${why}), so this answer came from the free lane instead`);
 
   // The monthly ceiling. Synchronous on purpose — a conversation turn must not
   // wait on a network call to OpenAI's cost API before it can start, and

@@ -191,6 +191,23 @@ export const PROVIDERS = [
       { id: 'gpt-4o', codingRank: 80, contextTokens: 128000, priceIn: 2.50, priceCached: 1.25, priceOut: 10.00 },
     ],
   },
+  // PAID, like the OpenAI entry above (his call, 2026-12-31: "pay per answer might be
+  // acceptable", for models that explore without breaking his bubble). Its own key so the
+  // free OpenRouter entry above stays untouched, its own switch in billingGuard.js, and the
+  // same monthly cap as every metered lane (the local ledger counts it). Prices are USD per
+  // 1M tokens from openrouter.ai/api/v1/models, 2026-12-31 — keep them current or the cap lies.
+  {
+    id: 'openrouter',
+    label: 'Uncensored (OpenRouter, paid)',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    apiKeyEnv: 'OPENROUTER_PAID_KEY',
+    metered: true,
+    limits: { rpm: 60, rpd: 2000 },
+    models: [
+      { id: 'moonshotai/kimi-k2.6', codingRank: 80, contextTokens: 256000, priceIn: 0.65, priceCached: 0.65, priceOut: 3.41 },
+      { id: 'deepseek/deepseek-v3.2', codingRank: 78, contextTokens: 128000, priceIn: 0.26, priceCached: 0.26, priceOut: 0.38 },
+    ],
+  },
   {
     id: 'zhipu',
     label: 'Zhipu (GLM, free tier)',
