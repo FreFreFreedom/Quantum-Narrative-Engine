@@ -114,7 +114,8 @@ export function logBillingPosture() {
   // ignored when the Idea Studio lane is on — saying so would make this line the
   // exact thing it exists to prevent: a confident, wrong statement about money.
   const studioOn = openAiStudioEnabled();
-  const ignored = present.filter((k) => !(studioOn && (k === 'OPENAI_API_KEY' || k === 'OPENAI_ADMIN_KEY')));
+  const routerOn = process.env.ALLOW_OPENROUTER_PAID === '1';
+  const ignored = present.filter((k) => !(studioOn && (k === 'OPENAI_API_KEY' || k === 'OPENAI_ADMIN_KEY')) && !(routerOn && k === 'OPENROUTER_PAID_KEY'));
   const tail = ignored.length
     ? ` Ignoring keys that would have billed: ${ignored.join(', ')}.`
     : (present.length ? '' : ' No pay-per-token keys are set.');
