@@ -58,6 +58,7 @@ import { answerPictures, bindAnswerPictures, PICTURES_V } from './answerPictures
 import { bindAnswerKeywords, wantsKeywords, writeKeywords } from './answerKeywords.js';
 import { webBlockFor } from './webSearch.js';
 import { withVisionQuest, isVision } from './visionQuest.js';
+import { thinkersBlock } from './thinkers.js';
 import { bindConvoImages, saveConvoImages, dropMessageImages } from './convoImages.js';
 import { linksIn, readLinksBlock, stripLinkPages } from './linkReader.js';
 
@@ -2413,6 +2414,8 @@ function buildTurnPrompt({ convo, ctx, instruction = null, includeProjectContext
     // conversation he links by hand still comes (linkedConversationsBlock).
     taught?.ideas || '',
     taught?.subjects || '',
+    // The three thinkers, once he has named one of them here or in the talk this one came from.
+    thinkersBlock([...(convo.parent_convo_id ? threadMessages(convo.parent_convo_id) : []), ...asked]),
     withMap && repoFacts ? liveListsBlock() : '',
     tools ? ROOM_TOOLS_LINE : '',
     ROOM_PASSAGES_LINE,
