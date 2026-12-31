@@ -182,7 +182,8 @@ export function searchMap(text, { cols = ['glossary'], budget = 26000, bridges =
     .filter(({ r }) => !/^see also/i.test(r.head || ''))
     .sort((a, b) => b.s - a.s);
 
-  const pageBudget = budget * (useGlossary ? 0.62 : 0.85);
+  // "Everything about X": fewer whole passages, more of the other pages that name it.
+  const pageBudget = budget * (!useGlossary ? 0.85 : named.length && BROAD.test(text) ? 0.35 : 0.62);
   for (const { r } of scored) {
     if (used > pageBudget) break;
     if (r.col === 'glossary') take(`${r.ref}#${r.pos}`, chunk(r), 'pages');
