@@ -2416,7 +2416,8 @@ function buildTurnPrompt({ convo, ctx, instruction = null, includeProjectContext
     taught?.ideas || '',
     taught?.subjects || '',
     // The three thinkers, once he has named one of them here or in the talk this one came from.
-    thinkersBlock([...(convo.parent_convo_id ? threadMessages(convo.parent_convo_id) : []), ...asked]),
+    thinkersBlock([...(convo.parent_convo_id ? threadMessages(convo.parent_convo_id) : []), ...asked],
+      ownWords(asked.filter((m) => m.role === 'user' && m.kind === 'chat').pop()?.text || '')),
     withMap && repoFacts ? liveListsBlock() : '',
     tools ? ROOM_TOOLS_LINE : '',
     ROOM_PASSAGES_LINE,

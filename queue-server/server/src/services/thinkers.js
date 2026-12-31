@@ -4,6 +4,7 @@
 // ~/edge-extensions/amazon-author-youtube/gemini-main.js (asksLibrary, LIB) does it. Never sent
 // otherwise: with every question it made answers summarise the authors instead of exploring.
 import { readFileSync } from 'node:fs';
+import { searchMap, THINKERS } from './libraryMap.js';
 
 const FILE = new URL('../../../data-seed/docs/living_geometry_library.md', import.meta.url);
 
@@ -27,8 +28,13 @@ function library() {
 }
 
 /** The library, when one of his messages in this conversation names them; otherwise nothing. */
-export function thinkersBlock(msgs) {
+export function thinkersBlock(msgs, latest = '') {
   const named = msgs.some((m) => m.role === 'user' && m.kind === 'chat' && namesThinkers(m.text));
   if (!named || !library()) return '';
-  return `\n=== LIVING GEOMETRY: the thought of Grayham Forscutt, Dan Winter and Itzhak Bentov, in short notes ===\nAntoine is asking about them here, so they are heard by name and woven together: where they touch, where they part, and what opens when their ideas meet.\n${library()}`;
+  // Beyond the joined notes: the idea cards that bear on his latest message, found through the
+  // library map (libraryMap.js), so a detail the short notes leave out can still answer him.
+  // When he names one or two of them, their own cards first.
+  const who = THINKERS.filter((k) => ({ forscutt: /forscutt|\bgra(y)?ham\b/i, winter: /\bdan\s+winter\b|\bWinter\b/, bentov: /bentov/i })[k].test(latest));
+  const cards = latest ? searchMap(latest, { cols: who.length ? who : THINKERS, budget: 9000, bridges: false }).text : '';
+  return (cards ? `\n=== THEIR IDEA CARDS CLOSEST TO HIS MESSAGE ===\n${cards}` : '') + `\n=== LIVING GEOMETRY: the thought of Grayham Forscutt, Dan Winter and Itzhak Bentov, in short notes ===\nAntoine is asking about them here, so they are heard by name and woven together: where they touch, where they part, and what opens when their ideas meet.\n${library()}`;
 }
