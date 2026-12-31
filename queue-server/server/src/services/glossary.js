@@ -17,7 +17,9 @@ export function glossaryBlock(msgs, latest) {
   if (!mine.some((m) => namesGlossary(m.text))) return '';
   // A short follow-up ("and what about him?") is searched with the message before it too.
   const q = wordCount(latest) >= 6 ? latest : mine.slice(-2).map((m) => m.text).join('\n');
-  const found = searchMap(q, { cols: ['glossary'] }).text;
+  // "Everything about X" gets a wider reading: every page that names it must have room.
+  const broad = /\b(everything|all|every|list|whole|connected|related|toutes?|tous|tout)\b/i.test(latest);
+  const found = searchMap(q, { cols: ['glossary'], budget: broad ? 45000 : 26000 }).text;
   if (!found) return '';
   return `\n=== THE ASCENSION GLOSSARY (ascensionglossary.com, Lisa Renee): what bears on his message ===\nHe is asking what the glossary says. Answer from these passages, faithful to what they say, and name the page a thing comes from. The short lines after the pages are every other page that speaks of what he named: use them when he asks about everything connected to it. If the passages do not cover it, say so plainly rather than filling in.\n${found}`;
 }
