@@ -3,18 +3,27 @@ import express, { Router } from 'express';
 import { createHash } from 'node:crypto';
 import { kindleSettings, saveKindleSettings, sendArticleToKindle, sendFileToKindle, checkKindle } from '../services/kindle.js';
 
-// The same thing twice in a row is refused (his ask, 2027-01-01: a double send by accident).
-// Kept for the last send only, in memory: a restart forgets it, which is harmless.
+// The same thing twice is refused (his ask, 2027-01-01). The words decide, never the title:
+// the title is written by a model and changes at every send. The last 60 sends are kept, in
+// memory: a restart forgets them, which is harmless.
 const SAME_WINDOW_MS = 12 * 60 * 60 * 1000;
-let last = null;   // { hash, at, pending }
+const sent = new Map();   // hash -> { at, pending }
 const fingerprint = (x) => createHash('sha256').update(x).digest('hex');
+const words = (html) => String(html || '').replace(/<[^>]+>/g, ' ').replace(/&[#\w]+;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// No words at all (a page of pictures): the page itself decides.
+export const articleKey = (a) => {
+  const body = [a.xhtml, ...(Array.isArray(a.chapters) ? a.chapters.map((c) => c?.xhtml || c?.html || '') : [])].join(' ');
+  return fingerprint(words(body) || JSON.stringify([a.xhtml || '', a.chapters || null]));
+};
 function claim(hash) {
-  if (last && last.hash === hash && (last.pending || Date.now() - last.at < SAME_WINDOW_MS)) return false;
-  last = { hash, at: Date.now(), pending: true };
+  const was = sent.get(hash);
+  if (was && (was.pending || Date.now() - was.at < SAME_WINDOW_MS)) return false;
+  sent.delete(hash); sent.set(hash, { at: Date.now(), pending: true });
+  if (sent.size > 60) sent.delete(sent.keys().next().value);
   return true;
 }
-const settle = (hash, ok) => { if (!last || last.hash !== hash) return; if (ok) { last.pending = false; last.at = Date.now(); } else last = null; };
-const ALREADY = { error: 'Already sent: this is the same as your last send.', duplicate: true };
+const settle = (hash, ok) => { if (ok) sent.set(hash, { at: Date.now(), pending: false }); else sent.delete(hash); };
+const ALREADY = { error: 'Already sent to your Kindle.', duplicate: true };
 
 export function kindleRoutes() {
   const router = Router();
@@ -29,7 +38,7 @@ export function kindleRoutes() {
   router.post('/send', async (req, res) => {
     const a = req.body?.article;
     if (!a || !(a.xhtml || (Array.isArray(a.chapters) && a.chapters.length))) return res.status(400).json({ error: 'No article came with the request.' });
-    const h = fingerprint(JSON.stringify([a.title || '', a.xhtml || '', a.chapters || null]));
+    const h = articleKey(a);
     if (!claim(h)) return res.status(409).json(ALREADY);
     try { const r = await sendArticleToKindle(a); settle(h, true); res.json(r); }
     catch (e) { settle(h, false); res.status(502).json({ error: e.message || 'Could not send.' }); }
