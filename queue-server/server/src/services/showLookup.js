@@ -304,6 +304,8 @@ there in the writers' own sense. Say what the word means as THESE writers use it
 textbook definition, and never judge whether it is true. Use only words a twelve-year-old
 knows: never explain a hard word with another hard word (no "phase", "field", "frequency",
 "electromagnetic", "space-time", "particle" unless you say what it is in the same breath).
+Simple words, but spoken to an adult: no "magic", no fairy-tale or childish words, and add
+nothing the text does not say (no promised benefits like youth or power it never names).
 A small picture from everyday life helps when it fits. Say what the word itself names —
 the sentence only chooses the sense; do not retell the sentence. If the notes below speak of
 this word, follow their sense.`;
@@ -349,7 +351,7 @@ export async function lookupOnScreen({ show = '', term = '', line = '', reading 
   const acronym = words === 1 && isAcronym(raw);
   // Reading: the passage is part of the key, so a word met in two senses is read twice,
   // and a word with no passage is never kept (those readings were guesses).
-  const [showKey, termKey] = cacheKey((reading ? (/^[\d\s.,/#-]+$/.test(raw) ? 'read8n3: ' : livingWorld(show, line, raw) ? 'read9L: ' : raw.split(' ').length >= PASSAGE_WORDS ? 'read9p: ' : 'read8: ') : WATCH) + show, raw);
+  const [showKey, termKey] = cacheKey((reading ? (/^[\d\s.,/#-]+$/.test(raw) ? 'read8n3: ' : livingWorld(show, line, raw) ? 'read10L: ' : raw.split(' ').length >= PASSAGE_WORDS ? 'read10p: ' : 'read8: ') : WATCH) + show, raw);
   const lineKey = reading ? createHash('sha1').update(String(line || '')).digest('hex').slice(0, 10) : '';
   const keepIt = !reading || String(line || '').trim();
 
