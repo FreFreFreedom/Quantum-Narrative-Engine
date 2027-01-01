@@ -55,7 +55,7 @@ import { bindBookContents } from './bookContents.js';
 import { bindWorkNotes } from './workNotes.js';
 import { bindPersonNotes, namedPeople, PEOPLE_V } from './personNotes.js';
 import { answerPictures, bindAnswerPictures, PICTURES_V } from './answerPictures.js';
-import { bindAnswerKeywords, wantsKeywords, writeKeywords } from './answerKeywords.js';
+import { bindAnswerKeywords, wantsKeywords, writeKeywords, PHRASE_FORM, PHRASE_MAX } from './answerKeywords.js';
 import { webBlockFor } from './webSearch.js';
 import { withVisionQuest, isVision } from './visionQuest.js';
 import { thinkersBlock } from './thinkers.js';
@@ -3922,9 +3922,9 @@ export async function sendMessage(convoId, { text, userId = 'antoine', onToken =
   // Keyword mode (his ask, 2026-12-09): the answer as a series of keyword phrases,
   // his own wording. The phrases he ticked on the last such answer ride with this
   // message only — a lean, never a fence — and one wildcard keeps the edge open.
-  const pickList = Array.isArray(picks) ? picks.map((p) => String(p || '').replace(/\s+/g, ' ').trim().slice(0, 140)).filter(Boolean).slice(0, 30) : [];
+  const pickList = Array.isArray(picks) ? picks.map((p) => String(p || '').replace(/\s+/g, ' ').trim().slice(0, PHRASE_MAX)).filter(Boolean).slice(0, 30) : [];
   if (pickList.length) sendText += `\n\n[The phrases I picked from your last answer — directions I lean toward, not a fence: ${pickList.join(' · ')}]`;
-  if (keywords) sendText += `\n\n[Answer only in keyword phrases — a series of keyword phrases whose whole, taken together, reflects what you think. Not phrases that are synonymous: each one a different idea. One per line, each line starting with "- ", nothing else. The last one starts with ✦ and deliberately steps outside the directions I lean toward.]`;
+  if (keywords) sendText += `\n\n[Answer only in keyword phrases — a series of keyword phrases whose whole, taken together, reflects what you think. Not phrases that are synonymous: each one a different idea. ${PHRASE_FORM} Write them in the language of my question. One per line, each line starting with "- ", nothing else. The last one starts with ✦ and deliberately steps outside the directions I lean toward.]`;
   const mid = randomUUID();
   // `text` keeps the carried passages folded in, so the model and every later
   // reader of the transcript see what the question was about. `meta` keeps the
