@@ -366,10 +366,30 @@ async function writeSmartTitle(convoId) {
 
 // A title for any text he sends somewhere (a voice lesson, a Kindle page), by the same
 // writer that names his conversations.
-export async function titleForText(text) {
+// short: for the Kindle, whose small screen cuts a long name (his ask, 2026-12-31).
+const SHORT_TITLE = 30;
+const SHORT_TITLE_PROMPT = `Name this text the way a short book is named on its cover: what it is ABOUT, concrete, in the text's own language.
+Two to four words, never more than ${SHORT_TITLE} characters, spaces counted. No colon, no subtitle, no quotation marks, no full stop. Never "Exploration", "Discussion", "Analysis" or "The nature of".
+Reply with the title alone.`;
+async function shortTitle(body) {
+  for (const lane of OFF_GEMINI_LANES) {
+    for (const more of ['', `\nYour last title was too long or unusable. Three words at most.`]) {
+      const out = await generateText({
+        ...lane, strictModel: true, maxAttempts: 1, prompt: `${SHORT_TITLE_PROMPT}${more}\n\n=== THE TEXT ===\n${body}`,
+        feature: 'summary', label: 'text:short-title', maxTokens: 300, timeoutMs: lane.provider === 'groq' ? 15_000 : 40_000,
+      }).catch(() => null);
+      const t = String(out?.text || '').trim().split('\n')[0].replace(/^(title|titre)\s*:\s*/i, '').replace(/^["'“”‘’«»*#\s]+|["'“”‘’«»*.\s]+$/g, '');
+      if (t.length >= 3 && t.length <= SHORT_TITLE) return t;
+    }
+  }
+  return null;
+}
+
+export async function titleForText(text, { short = false } = {}) {
   const t = String(text || '').trim();
   if (t.length < 40) return null;
   const body = t.length > 7000 ? `${t.slice(0, 4500)}\n\n(…)\n\n${t.slice(-2500)}` : t;
+  if (short) return shortTitle(body);
   return generateSmartTitle(`(Not a conversation this time: one text he is keeping. Name the text.)\n\n${body}`);
 }
 

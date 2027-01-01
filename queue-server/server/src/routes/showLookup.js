@@ -70,9 +70,9 @@ export function showLookupRoutes() {
     res.json(out);
   }));
 
-  // { text } — a name for a text he sends to his Kindle or has read in his voice.
+  // { text, short } — a name for a text he sends to his Kindle or has read in his voice.
   router.post('/title', asyncHandler(async (req, res) => {
-    res.json({ title: (await titleForText(req.body?.text)) || '' });
+    res.json({ title: (await titleForText(req.body?.text, { short: req.body?.short === true })) || '' });
   }));
 
   // { book, name, upto, mentions:[{page,text}], opening } — who a name is, up to his page.
