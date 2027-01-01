@@ -2,6 +2,7 @@
 // the Edge extension over the same token login the QNE extension already uses.
 import { Router } from 'express';
 import { lookupOnScreen, glossaryOnScreen, episodeGlossary, askOnScreen, nameChapter, characterOnPage, reportLookup, listReports, markReportsHandled, sweepReports } from '../services/showLookup.js';
+import { titleForText } from '../services/conversations.js';
 import { asyncHandler } from '../lib/asyncHandler.js';
 import { wordRoots } from '../services/wordRoots.js';
 
@@ -67,6 +68,11 @@ export function showLookupRoutes() {
     const out = await nameChapter({ text: req.body?.text || '', book: req.body?.book || '' });
     if (out.error) return res.status(out.error === 'too_short' ? 400 : 500).json(out);
     res.json(out);
+  }));
+
+  // { text } — a name for a text he sends to his Kindle or has read in his voice.
+  router.post('/title', asyncHandler(async (req, res) => {
+    res.json({ title: (await titleForText(req.body?.text)) || '' });
   }));
 
   // { book, name, upto, mentions:[{page,text}], opening } — who a name is, up to his page.

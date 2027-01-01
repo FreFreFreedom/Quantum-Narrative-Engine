@@ -364,6 +364,15 @@ async function writeSmartTitle(convoId) {
   return title;
 }
 
+// A title for any text he sends somewhere (a voice lesson, a Kindle page), by the same
+// writer that names his conversations.
+export async function titleForText(text) {
+  const t = String(text || '').trim();
+  if (t.length < 40) return null;
+  const body = t.length > 7000 ? `${t.slice(0, 4500)}\n\n(…)\n\n${t.slice(-2500)}` : t;
+  return generateSmartTitle(`(Not a conversation this time: one text he is keeping. Name the text.)\n\n${body}`);
+}
+
 async function generateSmartTitle(transcript) {
   // Off the 'summary' lane (Gemini, rationed, slow to give up): Groq answers a
   // title in well under a second; Haiku through the Mac runner is the fallback.
