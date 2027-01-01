@@ -115,6 +115,20 @@ ${COMMON}
 One or two short sentences, at most 40 words in all, and nothing after them.
 Do not begin by repeating the phrase.`;
 
+// A passage (his ask, 2027-01-01): fourteen words selected came back as a gloss of the one
+// term in them ("Golden Ratio"), because every prompt below is built around one word. A
+// selection of five words or more is now read as a whole: what it says, each hard part
+// unpacked in passing.
+const PASSAGE_WORDS = 5;
+const PASSAGE_PROMPT = `You explain a passage someone is reading. He selected a whole stretch of words, not
+one term: say in plain words what THIS STRETCH is saying, as a whole — every part of it,
+the claim it makes and how its parts connect — not the meaning of one word inside it.
+Unpack each hard term in a few simple words as you go, inside the sentence, not as a list.
+Use the text around it only to know what it refers to; do not explain the rest of the text.
+Two or three short sentences, at most 55 words in all, and nothing after them. No list, no
+heading, no markdown, no quotation marks. Do not begin by repeating the passage, nor with
+"This passage", "It says" or "It means".`;
+
 const ACRONYM_PROMPT = `You explain the jargon of what someone is watching, while it is paused. He gives an
 ACRONYM from the dialogue. Give what its letters stand for in THIS show: think of the
 expansions that fit this show's era, place and world, pick the one the scene supports
@@ -304,7 +318,8 @@ export function lookupPrompt({ base = WORD_PROMPT, raw, show, line, reading, ope
   const living = reading && livingWorld(show, line, raw);
   const turned = reading ? forReading(base) : base;
   const body = living
-    ? turned.replace(/about 10 words — never more than 14 —/g, 'about 16 words — never more than 24 —').replace(/at most 25 words in all/g, 'at most 40 words in all') + LIVING
+    ? turned.replace(/about 10 words — never more than 14 —/g, 'about 16 words — never more than 24 —').replace(/at most 25 words in all/g, 'at most 40 words in all')
+      + (base === PASSAGE_PROMPT ? LIVING.replace(/Say what the word itself names —\s*the sentence only chooses the sense; do not retell the sentence\. If the notes below speak of\s*this word, follow their sense\./, 'If the notes below speak of these terms, follow their sense.') : LIVING)
     : turned;
   return body + (worldFirst ? WORLD_FIRST : '') + (living ? livingNotes(raw) : '')
     + `\n\n=== WHAT HE ASKED ABOUT ===\n${raw}` + context({ show, line, reading, opening })
@@ -334,7 +349,7 @@ export async function lookupOnScreen({ show = '', term = '', line = '', reading 
   const acronym = words === 1 && isAcronym(raw);
   // Reading: the passage is part of the key, so a word met in two senses is read twice,
   // and a word with no passage is never kept (those readings were guesses).
-  const [showKey, termKey] = cacheKey((reading ? (/^[\d\s.,/#-]+$/.test(raw) ? 'read8n3: ' : livingWorld(show, line, raw) ? 'read8L: ' : 'read8: ') : WATCH) + show, raw);
+  const [showKey, termKey] = cacheKey((reading ? (/^[\d\s.,/#-]+$/.test(raw) ? 'read8n3: ' : livingWorld(show, line, raw) ? 'read9L: ' : raw.split(' ').length >= PASSAGE_WORDS ? 'read9p: ' : 'read8: ') : WATCH) + show, raw);
   const lineKey = reading ? createHash('sha1').update(String(line || '')).digest('hex').slice(0, 10) : '';
   const keepIt = !reading || String(line || '').trim();
 
@@ -343,12 +358,14 @@ export async function lookupOnScreen({ show = '', term = '', line = '', reading 
     if (hit && hit.text) return { ok: true, text: hit.text, expansion: hit.expansion || undefined, cached: true };
   }
 
-  const base = acronym ? ACRONYM_PROMPT : words === 1 ? WORD_PROMPT : PHRASE_PROMPT;
-  const worldFirst = reading && !acronym;
+  const passage = reading && words >= PASSAGE_WORDS;
+  const base = acronym ? ACRONYM_PROMPT : words === 1 ? WORD_PROMPT : passage ? PASSAGE_PROMPT : PHRASE_PROMPT;
+  const worldFirst = reading && !acronym && !passage;
   const earlier = reading ? correctionFor(show, raw) : '';
   const prompt = lookupPrompt({ base, raw, show, line, reading, opening, worldFirst, earlier })
     + (/^[\d\s.,/#-]+$/.test(raw) ? NUMBER_HINT : '');
-  const out = await quickText(prompt, { show: !reading });
+  // Esoteric reading goes to Gemini first: it knows these writers far better than the fastest lane.
+  const out = await quickText(prompt, { show: !reading || livingWorld(show, line, raw) });
   if (out.error || !out.text) return { error: out.error || 'generation_failed' };
 
   let text = '';
@@ -365,7 +382,7 @@ export async function lookupOnScreen({ show = '', term = '', line = '', reading 
       try { said = String(JSON.parse(out.text.replace(/^[^{]*/, '').replace(/[^}]*$/, ''))?.text || ''); }
       catch { said = out.text.replace(/^[\s\S]*"text"\s*:\s*"/, '').replace(/"\s*}?\s*$/, ''); }
     }
-    text = words === 1 ? firstSentence(said) : firstSentences(said, 2);
+    text = words === 1 ? firstSentence(said) : firstSentences(said, passage ? 3 : 2);
   }
   if (text.split(/\s+/).length < 5) return { error: 'too_short' };
 
