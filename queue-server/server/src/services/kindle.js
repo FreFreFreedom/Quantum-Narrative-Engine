@@ -9,6 +9,7 @@
 // Kindle owns line spacing, and a CSS line-height makes a page turn cut or repeat
 // a line. Indented paragraphs, no gaps between them, like a printed book.
 import zlib from 'node:zlib';
+import { keepOnShelf } from './kindleShelf.js';
 
 let db = null;
 const KEY = 'kindle';
@@ -229,7 +230,7 @@ const CONTAINER = `<?xml version="1.0" encoding="utf-8"?>
 const fileName = (title, ext) => (String(title).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) || 'Article') + '.' + ext;
 
 // ---------------------------------------------------------------- unzip
-function unzip(buf) {
+export function unzip(buf) {
   let e = buf.length - 22;
   while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
   if (e < 0) throw new Error('That file is not a real EPUB.');
@@ -311,6 +312,7 @@ export async function sendFileToKindle(buf, kind, name) {
   if (kind === 'epub') {
     const r = restyleEpub(buf);
     const title = r.title || String(name || 'Book').replace(/\.epub$/i, '');
+    keepOnShelf(buf, unzip(buf), title); // the Mac's copy keeps the publisher's own file
     if (!send) return { sent: false, need: 'setup' };
     const to = await send(title, title, { filename: fileName(title, 'epub'), content: r.buf, contentType: 'application/epub+zip' });
     return { sent: true, to, title, kb: Math.round(r.buf.length / 1024) };
@@ -326,6 +328,7 @@ export async function sendFileToKindle(buf, kind, name) {
 
 export async function sendArticleToKindle(article) {
   const epub = await buildEpub(article);
+  keepOnShelf(epub.buf, unzip(epub.buf), epub.title);
   const send = mailer();
   if (!send) return { sent: false, need: 'setup', filename: epub.filename };
   const to = await send(epub.title, article.url || epub.title, { filename: epub.filename, content: epub.buf, contentType: 'application/epub+zip' });
