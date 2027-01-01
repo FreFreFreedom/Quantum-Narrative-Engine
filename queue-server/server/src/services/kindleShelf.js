@@ -1,14 +1,14 @@
-// His books on the Mac (his ask, 2026-12-31): a copy of whatever goes to the Kindle waits here
-// until the Mac collects it into its "My books" folder (the extension's books-mac.js), then is
-// deleted. A waiting room, not a library: this volume is small and the database shares it.
-// Every road to the Kindle passes through kindle.js, so the copy is taken there.
+// His books on the Mac (his ask, 2026-12-31): whatever goes to the Kindle is kept here too,
+// and the extension's own reader (books.html) opens it. Every road to the Kindle passes
+// through kindle.js, so a copy is taken there and nothing has to be sent twice.
+// The files sit beside the database, on the durable volume, not inside it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { DB_PATH } from '../db/schema.js';
 
 const DIR = path.join(path.dirname(DB_PATH), 'shelf');
-const ROOM_LEFT = 120 * 1024 * 1024; // a book never takes the database's last space
+const ROOM_LEFT = 400 * 1024 * 1024; // the database shares this disk: a book never takes its last space
 let db = null;
 
 export function bindKindleShelf(database) {
